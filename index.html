@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zmVp2STOcI/Mj+5yNk7if0TZH1yvhaBH0tuj0J3jEsk='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O7Cjh5DpYLar6J9T1yy8YgpL9KEbG/6jXMhWLp5kijA='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -266,6 +266,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
   .play-side{flex:0 0 auto;flex-direction:row;align-items:center;gap:10px}
   .star{width:96px}
   .star-label{display:none}
+  #s-words{flex-direction:column;gap:10px}
+  #s-words .wside{flex:0 0 auto}
+  #s-words .wform{flex-wrap:wrap}#s-words .wlab{display:none}#s-words .win{flex:1 1 100%;height:56px;font-size:22px}#s-words .wgo{flex:1 1 100%;height:56px;justify-content:center}
+  #s-words .winsts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#s-words .winsts .preset{height:62px}
+  #s-words .wtile{min-width:46px;height:54px;font-size:24px;transform:translateY(calc(var(--up) * -9px))}#s-words .wtile.on{transform:translateY(calc(var(--up) * -9px - 6px)) scale(1.12)}
   .togglebtn{height:44px;font-size:13px;flex:1 1 100%}
   #s-doodle{flex-direction:column;gap:10px}
   #s-doodle .dboard{flex:1 1 auto;min-height:38vh;margin:8px}
@@ -410,6 +415,32 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 .dside .seno{justify-content:center;padding:0 24px 0 10px;font-size:28px}
 .dside .side-btn{justify-content:flex-start}
 .side-btn.armed{background:#e2412c;color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.we-face{background:#f6ecd2;background-image:none;flex-direction:column;gap:0}
+.we-a,.we-b{position:absolute;font-weight:800;color:#3b2312;font-size:clamp(16px,2.6vh,24px);line-height:1}.we-a{left:16%;top:14%}.we-b{right:16%;top:14%;color:#3f8fe0}
+.we-face svg{position:absolute;bottom:12%}
+#s-words{gap:20px}
+.wmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.wform{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.wlab{width:54px;height:54px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbf1df;color:#3b2312}
+.win{flex:1;min-width:0;height:64px;border-radius:18px;border:0;padding:0 18px;font:inherit;font-size:26px;font-weight:800;color:#3b2312;background:#f6ecd2;background-image:repeating-linear-gradient(0deg,rgba(150,110,60,.06) 0 1px,transparent 1px 5px);box-shadow:inset 0 3px 6px rgba(80,40,10,.3),0 0 0 6px #d4a66a,0 0 0 8px #7a4a26;-webkit-user-select:text;user-select:text}
+.win::placeholder{color:#a08a6a;font-weight:700;font-size:20px}
+.win:focus{outline:none;box-shadow:inset 0 3px 6px rgba(80,40,10,.3),0 0 0 6px #ffc531,0 0 0 8px #7a4a26}
+.wgo{height:64px;padding:0 22px 0 6px;font-size:22px;flex-shrink:0}.wgo .disc{width:52px;height:52px}
+.wstage{position:relative;flex:1;min-height:0;border-radius:20px;background:rgba(0,0,0,.25);box-shadow:inset 0 3px 10px rgba(0,0,0,.5);display:flex;align-items:center;padding:16px}
+.wtiles{flex:1;min-width:0;display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:20px 8px 10px;scroll-behavior:smooth;height:100%}
+.wtile{position:relative;flex:0 0 auto;min-width:58px;height:66px;padding:0 10px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:30px;transform:translateY(calc(var(--up) * -14px));box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.3),0 8px 14px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s,filter .15s;margin-bottom:auto;margin-top:auto}
+.wtile b{font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wtile.rest{opacity:.45;min-width:26px;background:transparent;box-shadow:inset 0 0 0 3px rgba(251,241,223,.25)}
+.wtile .wbeat{position:absolute;bottom:-12px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fbf1df;opacity:.7}
+.wtile.on{filter:brightness(1.25);transform:translateY(calc(var(--up) * -14px - 10px)) scale(1.15);box-shadow:0 0 0 4px #fbf1df,0 0 30px var(--c)}
+.wempty{color:#e8d3b0;font-size:20px;font-weight:800;margin:auto;text-align:center;line-height:1.6}
+.wmood{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:16px;font-size:15px;font-weight:800;color:#3b2312;background:#fbf1df}
+.wmood[hidden]{display:none}
+.wmood.m-happy{background:#ffe08a}.wmood.m-sad{background:#b9d4f2}.wmood.m-angry{background:#ffb0a0}.wmood.m-sleepy{background:#d4c6f2}
+.winsts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;flex-shrink:0}
+.winsts .preset{height:74px}
+.wside{flex:0 0 26%;display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}
 .sstart{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(20,12,6,.72);border-radius:18px}
 .playbig{width:min(40vh,200px);height:min(40vh,200px);border-radius:50%;color:#fff;background:radial-gradient(circle at 40% 35%,#ff8a62,#e2412c 70%);box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 60px rgba(255,90,74,.7),inset 0 -10px 0 rgba(120,20,0,.3);display:flex;align-items:center;justify-content:center;padding-left:8%}
 .synthstep{margin-left:10px}
@@ -460,7 +491,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
   .cheek{display:none}
 }
 @media (max-width:1500px){.synthstep span:last-child{display:none}.synthstep{padding:0 10px;margin-left:4px}}
+@media (max-width:430px){header{gap:3px}.step{padding:0 7px 0 3px}.step.on{padding-right:9px}.synthstep{padding:0 5px;margin-left:1px}.synthstep svg{width:22px;height:22px}.globe{width:36px;height:36px;flex-shrink:0}.globe svg{width:22px;height:22px}}
 @media (orientation:landscape) and (max-height:520px){
+  #s-words{flex-direction:row;gap:12px}
+  #s-rec .entries{flex-direction:row;gap:6px;justify-content:center}#s-rec .entries .synth-entry{gap:2px}#s-rec .entries .se-face{width:min(13vh,50px)}#s-rec .entries .se-lab{font-size:11px;padding:1px 6px}
+  #s-words .wside{flex:0 0 34%;justify-content:center;gap:8px}#s-words .wside .tempo{flex:0 0 auto}#s-words #wTape{flex:0 0 auto;height:46px;font-size:14px}
+  #s-words .wform{flex-wrap:nowrap}#s-words .win{flex:1 1 auto;min-width:0;height:48px;font-size:20px}#s-words .wgo{flex:0 0 auto;width:auto;order:0;height:48px;font-size:17px;padding:0 16px 0 5px}#s-words .wmood{top:4px;right:6px;padding:3px}#s-words .wmood span{display:none}#s-words .wtiles{padding-top:30px}#s-words .wgo .disc{width:38px;height:38px}#s-words .wlab{display:none}
+  #s-words .winsts{grid-template-columns:repeat(7,minmax(0,1fr))}#s-words .winsts .preset{height:52px}#s-words .winsts .preset span{display:none}
+  #s-words .wtile{min-width:38px;height:42px;font-size:20px;transform:translateY(calc(var(--up) * -6px))}#s-words .wstage{padding:6px}
   #s-doodle{gap:12px;flex-direction:row}
   #s-doodle .dside{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
   #s-doodle #ddTape{width:auto}
@@ -510,6 +548,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
     <section class="screen" id="s-song"></section>
     <section class="screen" id="s-synth"></section>
     <section class="screen" id="s-doodle"></section>
+    <section class="screen" id="s-words"></section>
   </main>
 </div>
 <div id="toast" class="brass" role="status" aria-live="polite"></div>
@@ -522,15 +561,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 
 /* ---------- i18n ---------- */
 var T = {
-  ja: { lang: 'にほんご', doodle: "らくがき さっきょく", ddPlay: "ならす", ddStop: "とめる", ddClear: "ぜんぶ けす", ddClearSure: "もういちど おすと けすよ", ddTape: "テープに する", ddKept: "テープに したよ！「きょく」で きけるよ", ddEmpty: "まだ なにも かいてないよ", ddErase: "けしゴム", ddVoice: "じぶんの こえ", shake: "ふって ならす", tilt: "かたむけ", clap: "トントンで はやさ", clapGo: "ここを 4かい トントンしてね", clapSet: "はやさを あわせたよ！", clapAgain: "もういちど ためしてね", noSensor: "この きかいでは つかえないよ", robot: 'ロボットごえ', robotHint: 'iPadを くちに ちかづけて、けんばんを おしながら しゃべってね', robotHowl: 'キーンと なりそうだから おとを さげたよ', synth: 'ぐりぐりシンセ', k_pitch: 'たかさ', k_thick: 'ぶあつさ', k_bright: 'あかるさ', k_reso: 'くせ', k_mywa: 'ミュワッ', k_attack: 'はじまり', k_release: 'おわり', k_lfoRate: 'ゆれのはやさ', k_lfoDepth: 'ゆれのふかさ', k_arp: 'ピロピロ', k_wave: 'かたち', k_pat: 'ならびかた', w_sawtooth: 'のこぎり', w_square: 'しかく', w_triangle: 'さんかく', w_sine: 'まる', p_up: 'あがる', p_down: 'さがる', p_random: 'ばらばら', s_reverb: 'ひろがり', b_src: 'おとのもと', b_col: 'おとのいろ', b_mov: 'おとのうごき', chaos: 'ぐちゃぐちゃ', resetSound: 'もとにもどす', start: 'はじめる', fxTitle: 'こえの へんしん', fx_normal: 'ふつう', fx_robot: 'ロボット', fx_mouse: 'ねずみ', fx_bear: 'くま', fx_echo: 'やまびこ', fx_reverse: 'さかさま', reset: 'はじめから つくる', resetSure: 'もういちど おすと ぜんぶ けすよ', welcome: 'おかえり！ つづきから あそべるよ', localOnly: 'このiPad・スマホの なかだけに ほぞんしているよ', help: 'つかいかた', ok: 'わかった！', langTitle: 'ことば', tempo: 'はやさ', slower: 'ゆっくり', faster: 'はやく', tapStop: 'もういちど おすと とまるよ', recFull: 'おとが いっぱいだよ。いらないのを けしてね', rec: 'ろくおん', play: 'えんそう', song: 'きょく', hold: 'おすと 4つ かぞえて ろくおん', holdSub: 'こえ・ものおと・なんでも OK', mine: 'とったおと', mineEmpty: 'まだ ないよ。マイクを おしてみて！', drawer: 'ひきだしのおと', drawerSub: 'ろくおんしなくても あそべるよ', playThis: 'このおとで えんそう', listening: 'きいてるよ', keep: 'テープに ろくおん！', ready: 'よーい…', recNow: 'ろくおんちゅう！', cancel: 'やめる', toSong: 'きょくにする', addRec: 'もう1ぽん ろくおん', save: 'できた！ ほぞん', seno: 'せーの！', stop: 'ストップ', recording: 'ろくおんちゅう…', nothing: 'なにも きこえなかったよ', noMic: 'マイクが つかえないよ', again: 'もういちど おしてね', kept: 'テープに のこしたよ！', full: 'テープが いっぱいだよ', rackEmpty: '⭐ を おすと 4つ かぞえて\n2しょうせつ ろくおん するよ', deckEmpty: 'まだ テープが ないよ\n「えんそう」で ⭐ を おしてね', saved: 'ほぞんしたよ！', saving: 'ほぞんちゅう…', sound: 'おと', del: 'けす', muteOn: 'おとをけす', muteOff: 'おとをだす', vol: 'おおきさ', back: 'もどる',
+  ja: { lang: 'にほんご', words: "ことばの うた", wPlace: "なまえや ことばを いれてね", wMake: "うたに する", wFirst: "さいしょの 16もじを テープに したよ", wEmpty: "もじを いれてね", wHint: "じぶんや かぞくの なまえを いれてみよう！", wInst: "がっき", mood_happy: "たのしい", mood_sad: "かなしい", mood_angry: "ぷんぷん", mood_sleepy: "ねむい", doodle: "らくがき さっきょく", ddPlay: "ならす", ddStop: "とめる", ddClear: "ぜんぶ けす", ddClearSure: "もういちど おすと けすよ", ddTape: "テープに する", ddKept: "テープに したよ！「きょく」で きけるよ", ddEmpty: "まだ なにも かいてないよ", ddErase: "けしゴム", ddVoice: "じぶんの こえ", shake: "ふって ならす", tilt: "かたむけ", clap: "トントンで はやさ", clapGo: "ここを 4かい トントンしてね", clapSet: "はやさを あわせたよ！", clapAgain: "もういちど ためしてね", noSensor: "この きかいでは つかえないよ", robot: 'ロボットごえ', robotHint: 'iPadを くちに ちかづけて、けんばんを おしながら しゃべってね', robotHowl: 'キーンと なりそうだから おとを さげたよ', synth: 'ぐりぐりシンセ', k_pitch: 'たかさ', k_thick: 'ぶあつさ', k_bright: 'あかるさ', k_reso: 'くせ', k_mywa: 'ミュワッ', k_attack: 'はじまり', k_release: 'おわり', k_lfoRate: 'ゆれのはやさ', k_lfoDepth: 'ゆれのふかさ', k_arp: 'ピロピロ', k_wave: 'かたち', k_pat: 'ならびかた', w_sawtooth: 'のこぎり', w_square: 'しかく', w_triangle: 'さんかく', w_sine: 'まる', p_up: 'あがる', p_down: 'さがる', p_random: 'ばらばら', s_reverb: 'ひろがり', b_src: 'おとのもと', b_col: 'おとのいろ', b_mov: 'おとのうごき', chaos: 'ぐちゃぐちゃ', resetSound: 'もとにもどす', start: 'はじめる', fxTitle: 'こえの へんしん', fx_normal: 'ふつう', fx_robot: 'ロボット', fx_mouse: 'ねずみ', fx_bear: 'くま', fx_echo: 'やまびこ', fx_reverse: 'さかさま', reset: 'はじめから つくる', resetSure: 'もういちど おすと ぜんぶ けすよ', welcome: 'おかえり！ つづきから あそべるよ', localOnly: 'このiPad・スマホの なかだけに ほぞんしているよ', help: 'つかいかた', ok: 'わかった！', langTitle: 'ことば', tempo: 'はやさ', slower: 'ゆっくり', faster: 'はやく', tapStop: 'もういちど おすと とまるよ', recFull: 'おとが いっぱいだよ。いらないのを けしてね', rec: 'ろくおん', play: 'えんそう', song: 'きょく', hold: 'おすと 4つ かぞえて ろくおん', holdSub: 'こえ・ものおと・なんでも OK', mine: 'とったおと', mineEmpty: 'まだ ないよ。マイクを おしてみて！', drawer: 'ひきだしのおと', drawerSub: 'ろくおんしなくても あそべるよ', playThis: 'このおとで えんそう', listening: 'きいてるよ', keep: 'テープに ろくおん！', ready: 'よーい…', recNow: 'ろくおんちゅう！', cancel: 'やめる', toSong: 'きょくにする', addRec: 'もう1ぽん ろくおん', save: 'できた！ ほぞん', seno: 'せーの！', stop: 'ストップ', recording: 'ろくおんちゅう…', nothing: 'なにも きこえなかったよ', noMic: 'マイクが つかえないよ', again: 'もういちど おしてね', kept: 'テープに のこしたよ！', full: 'テープが いっぱいだよ', rackEmpty: '⭐ を おすと 4つ かぞえて\n2しょうせつ ろくおん するよ', deckEmpty: 'まだ テープが ないよ\n「えんそう」で ⭐ を おしてね', saved: 'ほぞんしたよ！', saving: 'ほぞんちゅう…', sound: 'おと', del: 'けす', muteOn: 'おとをけす', muteOff: 'おとをだす', vol: 'おおきさ', back: 'もどる',
     names: { drum: 'ドラム', mokkin: 'もっきん', piano: 'ピアノ', bass: 'ベース', frog: 'カエル', robot: 'ロボット', guitar: 'ギター', trumpet: 'ラッパ', organ: 'オルガン', cat: 'ネコ', spring: 'ビヨーン', laser: 'レーザー', drop: 'しずく', suzu: 'すず', maraca: "マラカス" } },
-  en: { lang: 'English', doodle: "Doodle music", ddPlay: "Play", ddStop: "Stop", ddClear: "Clear all", ddClearSure: "Tap again to clear", ddTape: "Make tapes", ddKept: "Made tapes! Listen in \"Song\"", ddEmpty: "Nothing drawn yet", ddErase: "Eraser", ddVoice: "My voice", shake: "Shake to play", tilt: "Tilt", clap: "Tap the speed", clapGo: "Tap here 4 times", clapSet: "Speed matched!", clapAgain: "Try again", noSensor: "This device can't do that", robot: 'Robot voice', robotHint: 'Hold the iPad close to your mouth, press a key and talk', robotHowl: 'It started to squeal, so I turned it down', synth: 'Knob Synth', k_pitch: 'Pitch', k_thick: 'Thick', k_bright: 'Bright', k_reso: 'Quirk', k_mywa: 'Wow', k_attack: 'Start', k_release: 'End', k_lfoRate: 'Wobble speed', k_lfoDepth: 'Wobble depth', k_arp: 'Arpeggio', k_wave: 'Shape', k_pat: 'Pattern', w_sawtooth: 'Saw', w_square: 'Square', w_triangle: 'Triangle', w_sine: 'Round', p_up: 'Up', p_down: 'Down', p_random: 'Random', s_reverb: 'Space', b_src: 'Sound source', b_col: 'Sound colour', b_mov: 'Sound motion', chaos: 'Scramble!', resetSound: 'Back to normal', start: 'Start', fxTitle: 'Voice magic', fx_normal: 'Normal', fx_robot: 'Robot', fx_mouse: 'Mouse', fx_bear: 'Bear', fx_echo: 'Echo', fx_reverse: 'Backwards', reset: 'Start over', resetSure: 'Tap again to erase everything', welcome: 'Welcome back! Carry on playing', localOnly: 'Saved only on this device', help: 'How to play', ok: 'Got it!', langTitle: 'Language', tempo: 'Speed', slower: 'Slower', faster: 'Faster', tapStop: 'Tap again to stop', recFull: 'Too many sounds. Delete one first', rec: 'Record', play: 'Play', song: 'Song', hold: 'Tap: count 4, then record', holdSub: 'Voices, noises, anything!', mine: 'My sounds', mineEmpty: 'Nothing yet. Try the mic!', drawer: 'Sound drawer', drawerSub: 'Play without recording', playThis: 'Play this sound', listening: 'Listening', keep: 'Record to tape!', ready: 'Get ready…', recNow: 'Recording!', cancel: 'Cancel', toSong: 'Make a song', addRec: 'Record another', save: 'Done! Save', seno: 'Ready, go!', stop: 'Stop', recording: 'Recording…', nothing: "I didn't hear anything", noMic: "Can't use the mic", again: 'Press it again', kept: 'Saved on tape!', full: 'The tapes are full', rackEmpty: 'Press the star: count 4,\nthen 2 bars are recorded', deckEmpty: 'No tapes yet\nPress the star in "Play"', saved: 'Saved!', saving: 'Saving…', sound: 'Sound', del: 'Delete', muteOn: 'Mute', muteOff: 'Unmute', vol: 'Volume', back: 'Back',
+  en: { lang: 'English', words: "Word songs", wPlace: "Type a name or words", wMake: "Make a song", wFirst: "Made a tape from the first 16 letters", wEmpty: "Type some letters", wHint: "Try your name or your family’s names!", wInst: "Instrument", mood_happy: "Happy", mood_sad: "Sad", mood_angry: "Grumpy", mood_sleepy: "Sleepy", doodle: "Doodle music", ddPlay: "Play", ddStop: "Stop", ddClear: "Clear all", ddClearSure: "Tap again to clear", ddTape: "Make tapes", ddKept: "Made tapes! Listen in \"Song\"", ddEmpty: "Nothing drawn yet", ddErase: "Eraser", ddVoice: "My voice", shake: "Shake to play", tilt: "Tilt", clap: "Tap the speed", clapGo: "Tap here 4 times", clapSet: "Speed matched!", clapAgain: "Try again", noSensor: "This device can't do that", robot: 'Robot voice', robotHint: 'Hold the iPad close to your mouth, press a key and talk', robotHowl: 'It started to squeal, so I turned it down', synth: 'Knob Synth', k_pitch: 'Pitch', k_thick: 'Thick', k_bright: 'Bright', k_reso: 'Quirk', k_mywa: 'Wow', k_attack: 'Start', k_release: 'End', k_lfoRate: 'Wobble speed', k_lfoDepth: 'Wobble depth', k_arp: 'Arpeggio', k_wave: 'Shape', k_pat: 'Pattern', w_sawtooth: 'Saw', w_square: 'Square', w_triangle: 'Triangle', w_sine: 'Round', p_up: 'Up', p_down: 'Down', p_random: 'Random', s_reverb: 'Space', b_src: 'Sound source', b_col: 'Sound colour', b_mov: 'Sound motion', chaos: 'Scramble!', resetSound: 'Back to normal', start: 'Start', fxTitle: 'Voice magic', fx_normal: 'Normal', fx_robot: 'Robot', fx_mouse: 'Mouse', fx_bear: 'Bear', fx_echo: 'Echo', fx_reverse: 'Backwards', reset: 'Start over', resetSure: 'Tap again to erase everything', welcome: 'Welcome back! Carry on playing', localOnly: 'Saved only on this device', help: 'How to play', ok: 'Got it!', langTitle: 'Language', tempo: 'Speed', slower: 'Slower', faster: 'Faster', tapStop: 'Tap again to stop', recFull: 'Too many sounds. Delete one first', rec: 'Record', play: 'Play', song: 'Song', hold: 'Tap: count 4, then record', holdSub: 'Voices, noises, anything!', mine: 'My sounds', mineEmpty: 'Nothing yet. Try the mic!', drawer: 'Sound drawer', drawerSub: 'Play without recording', playThis: 'Play this sound', listening: 'Listening', keep: 'Record to tape!', ready: 'Get ready…', recNow: 'Recording!', cancel: 'Cancel', toSong: 'Make a song', addRec: 'Record another', save: 'Done! Save', seno: 'Ready, go!', stop: 'Stop', recording: 'Recording…', nothing: "I didn't hear anything", noMic: "Can't use the mic", again: 'Press it again', kept: 'Saved on tape!', full: 'The tapes are full', rackEmpty: 'Press the star: count 4,\nthen 2 bars are recorded', deckEmpty: 'No tapes yet\nPress the star in "Play"', saved: 'Saved!', saving: 'Saving…', sound: 'Sound', del: 'Delete', muteOn: 'Mute', muteOff: 'Unmute', vol: 'Volume', back: 'Back',
     names: { drum: 'Drums', mokkin: 'Xylophone', piano: 'Piano', bass: 'Bass', frog: 'Frog', robot: 'Robot', guitar: 'Guitar', trumpet: 'Trumpet', organ: 'Organ', cat: 'Cat', spring: 'Boing', laser: 'Laser', drop: 'Drop', suzu: 'Bells', maraca: "Maracas" } },
-  zh: { lang: '中文', doodle: "涂鸦作曲", ddPlay: "播放", ddStop: "停止", ddClear: "全部擦掉", ddClearSure: "再按一次就擦掉", ddTape: "做成磁带", ddKept: "做成磁带了！去“歌曲”听吧", ddEmpty: "还什么都没画", ddErase: "橡皮擦", ddVoice: "我的声音", shake: "摇一摇演奏", tilt: "倾斜", clap: "点按定速度", clapGo: "在这里点4下", clapSet: "速度对上了！", clapAgain: "再试一次吧", noSensor: "这台设备不能用", robot: '机器人声', robotHint: '把iPad靠近嘴巴，按着琴键说话吧', robotHowl: '好像要啸叫了，所以把声音调小了', synth: '旋钮合成器', k_pitch: '音高', k_thick: '厚度', k_bright: '亮度', k_reso: '怪味', k_mywa: '哇呜', k_attack: '开头', k_release: '结尾', k_lfoRate: '摇摆速度', k_lfoDepth: '摇摆深度', k_arp: '琶音', k_wave: '波形', k_pat: '顺序', w_sawtooth: '锯齿', w_square: '方形', w_triangle: '三角', w_sine: '圆滑', p_up: '上行', p_down: '下行', p_random: '随机', s_reverb: '空间感', b_src: '声音的来源', b_col: '声音的颜色', b_mov: '声音的动作', chaos: '乱七八糟', resetSound: '恢复原样', start: '开始', fxTitle: '变声魔法', fx_normal: '原声', fx_robot: '机器人', fx_mouse: '老鼠', fx_bear: '熊', fx_echo: '回声', fx_reverse: '倒放', reset: '从头开始', resetSure: '再按一次就全部删除', welcome: '欢迎回来！可以接着玩', localOnly: '只保存在这台设备上', help: '怎么玩', ok: '知道了！', langTitle: '语言', tempo: '速度', slower: '慢一点', faster: '快一点', tapStop: '再按一次就停止', recFull: '声音太多了，先删掉一个吧', rec: '录音', play: '演奏', song: '歌曲', hold: '按一下：数4下后录音', holdSub: '说话、杂音，什么都可以', mine: '我的声音', mineEmpty: '还没有。按一下麦克风吧！', drawer: '声音抽屉', drawerSub: '不录音也能玩', playThis: '用这个声音演奏', listening: '正在听', keep: '录到磁带上！', ready: '准备…', recNow: '录音中！', cancel: '取消', toSong: '做成歌曲', addRec: '再录一个', save: '完成！保存', seno: '预备，开始！', stop: '停止', recording: '录音中…', nothing: '什么也没听到', noMic: '无法使用麦克风', again: '请再按一次', kept: '留在磁带上了！', full: '磁带满了', rackEmpty: '按星星：数4下\n然后录2小节', deckEmpty: '还没有磁带\n在“演奏”里按星星', saved: '保存好了！', saving: '保存中…', sound: '声音', del: '删除', muteOn: '静音', muteOff: '取消静音', vol: '音量', back: '返回',
+  zh: { lang: '中文', words: "文字之歌", wPlace: "输入名字或句子", wMake: "变成歌", wFirst: "把前16个字做成了磁带", wEmpty: "请输入文字", wHint: "试试输入自己或家人的名字吧！", wInst: "乐器", mood_happy: "开心", mood_sad: "难过", mood_angry: "生气", mood_sleepy: "困了", doodle: "涂鸦作曲", ddPlay: "播放", ddStop: "停止", ddClear: "全部擦掉", ddClearSure: "再按一次就擦掉", ddTape: "做成磁带", ddKept: "做成磁带了！去“歌曲”听吧", ddEmpty: "还什么都没画", ddErase: "橡皮擦", ddVoice: "我的声音", shake: "摇一摇演奏", tilt: "倾斜", clap: "点按定速度", clapGo: "在这里点4下", clapSet: "速度对上了！", clapAgain: "再试一次吧", noSensor: "这台设备不能用", robot: '机器人声', robotHint: '把iPad靠近嘴巴，按着琴键说话吧', robotHowl: '好像要啸叫了，所以把声音调小了', synth: '旋钮合成器', k_pitch: '音高', k_thick: '厚度', k_bright: '亮度', k_reso: '怪味', k_mywa: '哇呜', k_attack: '开头', k_release: '结尾', k_lfoRate: '摇摆速度', k_lfoDepth: '摇摆深度', k_arp: '琶音', k_wave: '波形', k_pat: '顺序', w_sawtooth: '锯齿', w_square: '方形', w_triangle: '三角', w_sine: '圆滑', p_up: '上行', p_down: '下行', p_random: '随机', s_reverb: '空间感', b_src: '声音的来源', b_col: '声音的颜色', b_mov: '声音的动作', chaos: '乱七八糟', resetSound: '恢复原样', start: '开始', fxTitle: '变声魔法', fx_normal: '原声', fx_robot: '机器人', fx_mouse: '老鼠', fx_bear: '熊', fx_echo: '回声', fx_reverse: '倒放', reset: '从头开始', resetSure: '再按一次就全部删除', welcome: '欢迎回来！可以接着玩', localOnly: '只保存在这台设备上', help: '怎么玩', ok: '知道了！', langTitle: '语言', tempo: '速度', slower: '慢一点', faster: '快一点', tapStop: '再按一次就停止', recFull: '声音太多了，先删掉一个吧', rec: '录音', play: '演奏', song: '歌曲', hold: '按一下：数4下后录音', holdSub: '说话、杂音，什么都可以', mine: '我的声音', mineEmpty: '还没有。按一下麦克风吧！', drawer: '声音抽屉', drawerSub: '不录音也能玩', playThis: '用这个声音演奏', listening: '正在听', keep: '录到磁带上！', ready: '准备…', recNow: '录音中！', cancel: '取消', toSong: '做成歌曲', addRec: '再录一个', save: '完成！保存', seno: '预备，开始！', stop: '停止', recording: '录音中…', nothing: '什么也没听到', noMic: '无法使用麦克风', again: '请再按一次', kept: '留在磁带上了！', full: '磁带满了', rackEmpty: '按星星：数4下\n然后录2小节', deckEmpty: '还没有磁带\n在“演奏”里按星星', saved: '保存好了！', saving: '保存中…', sound: '声音', del: '删除', muteOn: '静音', muteOff: '取消静音', vol: '音量', back: '返回',
     names: { drum: '鼓', mokkin: '木琴', piano: '钢琴', bass: '贝斯', frog: '青蛙', robot: '机器人', guitar: '吉他', trumpet: '小号', organ: '风琴', cat: '猫咪', spring: '弹簧', laser: '激光', drop: '水滴', suzu: '铃铛', maraca: "沙锤" } },
-  ko: { lang: '한국어', doodle: "낙서 작곡", ddPlay: "재생", ddStop: "멈춤", ddClear: "모두 지우기", ddClearSure: "한 번 더 누르면 지워져", ddTape: "테이프로 만들기", ddKept: "테이프로 만들었어! \"노래\"에서 들어 봐", ddEmpty: "아직 아무것도 안 그렸어", ddErase: "지우개", ddVoice: "내 목소리", shake: "흔들어서 연주", tilt: "기울이기", clap: "톡톡 빠르기", clapGo: "여기를 4번 톡톡 해 봐", clapSet: "빠르기를 맞췄어!", clapAgain: "다시 해 봐", noSensor: "이 기기에서는 쓸 수 없어", robot: '로봇 목소리', robotHint: 'iPad를 입 가까이 대고, 건반을 누르면서 말해 봐', robotHowl: '삐- 소리가 날 것 같아서 소리를 줄였어', synth: '빙글빙글 신스', k_pitch: '높이', k_thick: '두께', k_bright: '밝기', k_reso: '개성', k_mywa: '와우', k_attack: '시작', k_release: '끝', k_lfoRate: '흔들 빠르기', k_lfoDepth: '흔들 깊이', k_arp: '삐로삐로', k_wave: '모양', k_pat: '순서', w_sawtooth: '톱니', w_square: '네모', w_triangle: '세모', w_sine: '동그라미', p_up: '올라가기', p_down: '내려가기', p_random: '뒤죽박죽', s_reverb: '울림', b_src: '소리의 바탕', b_col: '소리의 색', b_mov: '소리의 움직임', chaos: '엉망진창', resetSound: '원래대로', start: '시작', fxTitle: '목소리 변신', fx_normal: '그대로', fx_robot: '로봇', fx_mouse: '생쥐', fx_bear: '곰', fx_echo: '메아리', fx_reverse: '거꾸로', reset: '처음부터 만들기', resetSure: '한 번 더 누르면 모두 지워져', welcome: '어서 와! 이어서 놀 수 있어', localOnly: '이 기기에만 저장돼', help: '사용법', ok: '알겠어!', langTitle: '언어', tempo: '빠르기', slower: '느리게', faster: '빠르게', tapStop: '한 번 더 누르면 멈춰', recFull: '소리가 너무 많아. 하나 지워 줘', rec: '녹음', play: '연주', song: '노래', hold: '누르면 4번 세고 녹음', holdSub: '목소리, 물건 소리, 뭐든지 OK', mine: '내 소리', mineEmpty: '아직 없어. 마이크를 눌러 봐!', drawer: '소리 서랍', drawerSub: '녹음 안 해도 놀 수 있어', playThis: '이 소리로 연주', listening: '듣고 있어', keep: '테이프에 녹음!', ready: '준비…', recNow: '녹음 중!', cancel: '취소', toSong: '노래 만들기', addRec: '하나 더 녹음', save: '완성! 저장', seno: '하나 둘 셋!', stop: '멈춰', recording: '녹음 중…', nothing: '아무것도 안 들렸어', noMic: '마이크를 쓸 수 없어', again: '다시 눌러 줘', kept: '테이프에 남겼어!', full: '테이프가 꽉 찼어', rackEmpty: '별을 누르면 4번 세고\n2마디를 녹음해', deckEmpty: '아직 테이프가 없어\n"연주"에서 별을 눌러 봐', saved: '저장했어!', saving: '저장 중…', sound: '소리', del: '지우기', muteOn: '소리 끄기', muteOff: '소리 켜기', vol: '크기', back: '뒤로',
+  ko: { lang: '한국어', words: "말의 노래", wPlace: "이름이나 말을 넣어 봐", wMake: "노래로 만들기", wFirst: "처음 16글자를 테이프로 만들었어", wEmpty: "글자를 넣어 줘", wHint: "내 이름이나 가족 이름을 넣어 봐!", wInst: "악기", mood_happy: "즐거워", mood_sad: "슬퍼", mood_angry: "뿔났어", mood_sleepy: "졸려", doodle: "낙서 작곡", ddPlay: "재생", ddStop: "멈춤", ddClear: "모두 지우기", ddClearSure: "한 번 더 누르면 지워져", ddTape: "테이프로 만들기", ddKept: "테이프로 만들었어! \"노래\"에서 들어 봐", ddEmpty: "아직 아무것도 안 그렸어", ddErase: "지우개", ddVoice: "내 목소리", shake: "흔들어서 연주", tilt: "기울이기", clap: "톡톡 빠르기", clapGo: "여기를 4번 톡톡 해 봐", clapSet: "빠르기를 맞췄어!", clapAgain: "다시 해 봐", noSensor: "이 기기에서는 쓸 수 없어", robot: '로봇 목소리', robotHint: 'iPad를 입 가까이 대고, 건반을 누르면서 말해 봐', robotHowl: '삐- 소리가 날 것 같아서 소리를 줄였어', synth: '빙글빙글 신스', k_pitch: '높이', k_thick: '두께', k_bright: '밝기', k_reso: '개성', k_mywa: '와우', k_attack: '시작', k_release: '끝', k_lfoRate: '흔들 빠르기', k_lfoDepth: '흔들 깊이', k_arp: '삐로삐로', k_wave: '모양', k_pat: '순서', w_sawtooth: '톱니', w_square: '네모', w_triangle: '세모', w_sine: '동그라미', p_up: '올라가기', p_down: '내려가기', p_random: '뒤죽박죽', s_reverb: '울림', b_src: '소리의 바탕', b_col: '소리의 색', b_mov: '소리의 움직임', chaos: '엉망진창', resetSound: '원래대로', start: '시작', fxTitle: '목소리 변신', fx_normal: '그대로', fx_robot: '로봇', fx_mouse: '생쥐', fx_bear: '곰', fx_echo: '메아리', fx_reverse: '거꾸로', reset: '처음부터 만들기', resetSure: '한 번 더 누르면 모두 지워져', welcome: '어서 와! 이어서 놀 수 있어', localOnly: '이 기기에만 저장돼', help: '사용법', ok: '알겠어!', langTitle: '언어', tempo: '빠르기', slower: '느리게', faster: '빠르게', tapStop: '한 번 더 누르면 멈춰', recFull: '소리가 너무 많아. 하나 지워 줘', rec: '녹음', play: '연주', song: '노래', hold: '누르면 4번 세고 녹음', holdSub: '목소리, 물건 소리, 뭐든지 OK', mine: '내 소리', mineEmpty: '아직 없어. 마이크를 눌러 봐!', drawer: '소리 서랍', drawerSub: '녹음 안 해도 놀 수 있어', playThis: '이 소리로 연주', listening: '듣고 있어', keep: '테이프에 녹음!', ready: '준비…', recNow: '녹음 중!', cancel: '취소', toSong: '노래 만들기', addRec: '하나 더 녹음', save: '완성! 저장', seno: '하나 둘 셋!', stop: '멈춰', recording: '녹음 중…', nothing: '아무것도 안 들렸어', noMic: '마이크를 쓸 수 없어', again: '다시 눌러 줘', kept: '테이프에 남겼어!', full: '테이프가 꽉 찼어', rackEmpty: '별을 누르면 4번 세고\n2마디를 녹음해', deckEmpty: '아직 테이프가 없어\n"연주"에서 별을 눌러 봐', saved: '저장했어!', saving: '저장 중…', sound: '소리', del: '지우기', muteOn: '소리 끄기', muteOff: '소리 켜기', vol: '크기', back: '뒤로',
     names: { drum: '드럼', mokkin: '실로폰', piano: '피아노', bass: '베이스', frog: '개구리', robot: '로봇', guitar: '기타', trumpet: '트럼펫', organ: '오르간', cat: '고양이', spring: '띠용', laser: '레이저', drop: '물방울', suzu: '방울', maraca: "마라카스" } },
-  uk: { lang: 'Українська', doodle: "Малюнок-пісня", ddPlay: "Грати", ddStop: "Стоп", ddClear: "Стерти все", ddClearSure: "Натисни ще раз, щоб стерти", ddTape: "Зробити касети", ddKept: "Касети готові! Слухай у «Пісні»", ddEmpty: "Ще нічого не намальовано", ddErase: "Гумка", ddVoice: "Мій голос", shake: "Струсни й грай", tilt: "Нахил", clap: "Постукай швидкість", clapGo: "Постукай тут 4 рази", clapSet: "Швидкість підібрано!", clapAgain: "Спробуй ще раз", noSensor: "На цьому пристрої не працює", robot: 'Голос робота', robotHint: 'Тримай iPad біля рота, натисни клавішу й говори', robotHowl: 'Почало свистіти, тож я зробив тихіше', synth: 'Крутисинт', k_pitch: 'Висота', k_thick: 'Товщина', k_bright: 'Яскравість', k_reso: 'Дивність', k_mywa: 'Вау', k_attack: 'Початок', k_release: 'Кінець', k_lfoRate: 'Швидкість хвилі', k_lfoDepth: 'Глибина хвилі', k_arp: 'Арпеджіо', k_wave: 'Форма', k_pat: 'Порядок', w_sawtooth: 'Пилка', w_square: 'Квадрат', w_triangle: 'Трикутник', w_sine: 'Кругла', p_up: 'Вгору', p_down: 'Вниз', p_random: 'Навмання', s_reverb: 'Простір', b_src: 'Основа звуку', b_col: 'Колір звуку', b_mov: 'Рух звуку', chaos: 'Мішанина!', resetSound: 'Як було', start: 'Почати', fxTitle: 'Чарівний голос', fx_normal: 'Звичайний', fx_robot: 'Робот', fx_mouse: 'Мишка', fx_bear: 'Ведмідь', fx_echo: 'Луна', fx_reverse: 'Задом наперед', reset: 'Почати спочатку', resetSure: 'Натисни ще раз — і все зітреться', welcome: 'З поверненням! Грай далі', localOnly: 'Зберігається лише на цьому пристрої', help: 'Як грати', ok: 'Зрозуміло!', langTitle: 'Мова', tempo: 'Швидкість', slower: 'Повільніше', faster: 'Швидше', tapStop: 'Натисни ще раз, щоб зупинити', recFull: 'Забагато звуків. Спочатку видали один', rec: 'Запис', play: 'Гра', song: 'Пісня', hold: 'Натисни: рахуємо 4 — і запис', holdSub: 'Голос, звуки — що завгодно!', mine: 'Мої звуки', mineEmpty: 'Ще нічого немає. Натисни мікрофон!', drawer: 'Шухляда звуків', drawerSub: 'Можна грати й без запису', playThis: 'Грати цим звуком', listening: 'Слухаю', keep: 'Запис на касету!', ready: 'Готуйся…', recNow: 'Записую!', cancel: 'Скасувати', toSong: 'Зробити пісню', addRec: 'Записати ще', save: 'Готово! Зберегти', seno: 'Три-чотири!', stop: 'Стоп', recording: 'Записую…', nothing: 'Нічого не чути', noMic: 'Мікрофон недоступний', again: 'Натисни ще раз', kept: 'Записано на касету!', full: 'Касет уже забагато', rackEmpty: 'Натисни зірку: рахуємо до 4,\nпотім записуємо 2 такти', deckEmpty: 'Ще немає касет\nНатисни зірку в «Грі»', saved: 'Збережено!', saving: 'Зберігаю…', sound: 'Звук', del: 'Видалити', muteOn: 'Вимкнути звук', muteOff: 'Увімкнути звук', vol: 'Гучність', back: 'Назад',
+  uk: { lang: 'Українська', words: "Пісня зі слів", wPlace: "Напиши ім’я або слова", wMake: "Зробити пісню", wFirst: "Касету зроблено з перших 16 літер", wEmpty: "Напиши кілька літер", wHint: "Спробуй своє ім’я або імена рідних!", wInst: "Інструмент", mood_happy: "Весело", mood_sad: "Сумно", mood_angry: "Сердито", mood_sleepy: "Сонно", doodle: "Малюнок-пісня", ddPlay: "Грати", ddStop: "Стоп", ddClear: "Стерти все", ddClearSure: "Натисни ще раз, щоб стерти", ddTape: "Зробити касети", ddKept: "Касети готові! Слухай у «Пісні»", ddEmpty: "Ще нічого не намальовано", ddErase: "Гумка", ddVoice: "Мій голос", shake: "Струсни й грай", tilt: "Нахил", clap: "Постукай швидкість", clapGo: "Постукай тут 4 рази", clapSet: "Швидкість підібрано!", clapAgain: "Спробуй ще раз", noSensor: "На цьому пристрої не працює", robot: 'Голос робота', robotHint: 'Тримай iPad біля рота, натисни клавішу й говори', robotHowl: 'Почало свистіти, тож я зробив тихіше', synth: 'Крутисинт', k_pitch: 'Висота', k_thick: 'Товщина', k_bright: 'Яскравість', k_reso: 'Дивність', k_mywa: 'Вау', k_attack: 'Початок', k_release: 'Кінець', k_lfoRate: 'Швидкість хвилі', k_lfoDepth: 'Глибина хвилі', k_arp: 'Арпеджіо', k_wave: 'Форма', k_pat: 'Порядок', w_sawtooth: 'Пилка', w_square: 'Квадрат', w_triangle: 'Трикутник', w_sine: 'Кругла', p_up: 'Вгору', p_down: 'Вниз', p_random: 'Навмання', s_reverb: 'Простір', b_src: 'Основа звуку', b_col: 'Колір звуку', b_mov: 'Рух звуку', chaos: 'Мішанина!', resetSound: 'Як було', start: 'Почати', fxTitle: 'Чарівний голос', fx_normal: 'Звичайний', fx_robot: 'Робот', fx_mouse: 'Мишка', fx_bear: 'Ведмідь', fx_echo: 'Луна', fx_reverse: 'Задом наперед', reset: 'Почати спочатку', resetSure: 'Натисни ще раз — і все зітреться', welcome: 'З поверненням! Грай далі', localOnly: 'Зберігається лише на цьому пристрої', help: 'Як грати', ok: 'Зрозуміло!', langTitle: 'Мова', tempo: 'Швидкість', slower: 'Повільніше', faster: 'Швидше', tapStop: 'Натисни ще раз, щоб зупинити', recFull: 'Забагато звуків. Спочатку видали один', rec: 'Запис', play: 'Гра', song: 'Пісня', hold: 'Натисни: рахуємо 4 — і запис', holdSub: 'Голос, звуки — що завгодно!', mine: 'Мої звуки', mineEmpty: 'Ще нічого немає. Натисни мікрофон!', drawer: 'Шухляда звуків', drawerSub: 'Можна грати й без запису', playThis: 'Грати цим звуком', listening: 'Слухаю', keep: 'Запис на касету!', ready: 'Готуйся…', recNow: 'Записую!', cancel: 'Скасувати', toSong: 'Зробити пісню', addRec: 'Записати ще', save: 'Готово! Зберегти', seno: 'Три-чотири!', stop: 'Стоп', recording: 'Записую…', nothing: 'Нічого не чути', noMic: 'Мікрофон недоступний', again: 'Натисни ще раз', kept: 'Записано на касету!', full: 'Касет уже забагато', rackEmpty: 'Натисни зірку: рахуємо до 4,\nпотім записуємо 2 такти', deckEmpty: 'Ще немає касет\nНатисни зірку в «Грі»', saved: 'Збережено!', saving: 'Зберігаю…', sound: 'Звук', del: 'Видалити', muteOn: 'Вимкнути звук', muteOff: 'Увімкнути звук', vol: 'Гучність', back: 'Назад',
     names: { drum: 'Барабани', mokkin: 'Ксилофон', piano: 'Піаніно', bass: 'Бас', frog: 'Жаба', robot: 'Робот', guitar: 'Гітара', trumpet: 'Труба', organ: 'Орган', cat: 'Кіт', spring: 'Пружина', laser: 'Лазер', drop: 'Крапля', suzu: 'Дзвіночки', maraca: "Маракаси" } }
 };
 var LANGS = ['ja', 'en', 'zh', 'ko', 'uk'];
@@ -558,6 +597,8 @@ var HELP = {
         song: [['play', 'Натисни «Три-чотири!» — і всі касети заграють разом'], ['spk', 'Динамік вмикає чи вимикає касету, а повзунок змінює гучність'], ['grid', 'Торкнися клітинки, щоб додати чи прибрати звук'], ['down', '«Готово! Зберегти» зберігає пісню у файл']] }
 };
 var HELP_EXTRA = {"ja": {"doodle": [["crayon", "クレヨンを えらんで ボードに えを かこう。いろで がっきが かわるよ"], ["grid", "うえに かくと たかい おと、したに かくと ひくい おと。ひだりから みぎへ じゅんばんに なるよ"], ["play", "「ならす」で えが きょくに なるよ。ならしながら かいても いいよ"], ["tape", "「テープに する」で「きょく」でも つかえるよ"]], "play": [["shake", "「ふって ならす」を おして iPadを ふると、いま えらんでいる おとが なるよ。ほしの ろくおんちゅうなら テープにも はいるよ"], ["tap", "ゆびのマークを 4かい トントンすると、その はやさに なるよ"]], "song": [["tap", "ゆびのマークを 4かい トントンすると、その はやさに なるよ"]], "synth": [["tilt", "「かたむけ」を おして iPadを かたむけると、よこで たかさ、まえうしろで あかるさが かわるよ"]]}, "en": {"doodle": [["crayon", "Pick a crayon and draw on the board. Each colour is a different instrument"], ["grid", "Draw high for high notes and low for low notes. It plays from left to right"], ["play", "\"Play\" turns your picture into music. You can keep drawing while it plays"], ["tape", "\"Make tapes\" puts it into \"Song\""]], "play": [["shake", "Turn on \"Shake to play\" and shake the iPad to play the sound you picked. While the star records, it goes on the tape too"], ["tap", "Tap the finger button 4 times to set the speed"]], "song": [["tap", "Tap the finger button 4 times to set the speed"]], "synth": [["tilt", "Turn on \"Tilt\" and tilt the iPad: sideways changes pitch, forward and back changes brightness"]]}, "zh": {"doodle": [["crayon", "选一支蜡笔在板上画画。颜色不同，乐器就不同"], ["grid", "画在上面是高音，画在下面是低音。从左到右依次演奏"], ["play", "按“播放”，画就变成音乐。一边播放一边画也可以"], ["tape", "按“做成磁带”，就能在“歌曲”里用"]], "play": [["shake", "打开“摇一摇演奏”，摇iPad就会响起现在选的声音。星星录音时也会录进磁带"], ["tap", "在手指按钮上点4下，就会变成那个速度"]], "song": [["tap", "在手指按钮上点4下，就会变成那个速度"]], "synth": [["tilt", "打开“倾斜”，左右倾斜改变音高，前后倾斜改变亮度"]]}, "ko": {"doodle": [["crayon", "크레용을 골라 판에 그림을 그려 봐. 색깔마다 악기가 달라"], ["grid", "위에 그리면 높은 소리, 아래에 그리면 낮은 소리. 왼쪽에서 오른쪽으로 연주돼"], ["play", "\"재생\"을 누르면 그림이 음악이 돼. 재생하면서 그려도 돼"], ["tape", "\"테이프로 만들기\"로 \"노래\"에서도 쓸 수 있어"]], "play": [["shake", "\"흔들어서 연주\"를 켜고 iPad를 흔들면 지금 고른 소리가 울려. 별 녹음 중이면 테이프에도 들어가"], ["tap", "손가락 버튼을 4번 톡톡 누르면 그 빠르기가 돼"]], "song": [["tap", "손가락 버튼을 4번 톡톡 누르면 그 빠르기가 돼"]], "synth": [["tilt", "\"기울이기\"를 켜고 iPad를 기울이면, 옆으로는 높이, 앞뒤로는 밝기가 바뀌어"]]}, "uk": {"doodle": [["crayon", "Вибери крейду й малюй на дошці. Кожен колір — інший інструмент"], ["grid", "Вгорі — високі звуки, внизу — низькі. Грає зліва направо"], ["play", "«Грати» перетворює малюнок на музику. Можна малювати й під час гри"], ["tape", "«Зробити касети» додає її в «Пісню»"]], "play": [["shake", "Увімкни «Струсни й грай» і потруси iPad — залунає вибраний звук. Коли зірка записує, звук потрапить і на касету"], ["tap", "Постукай 4 рази по кнопці з пальцем — і буде така швидкість"]], "song": [["tap", "Постукай 4 рази по кнопці з пальцем — і буде така швидкість"]], "synth": [["tilt", "Увімкни «Нахил» і нахиляй iPad: убік — висота, вперед-назад — яскравість"]]}};
+var HELP_WORDS = {"ja": [["words", "なまえや ことばを いれて「うたに する」を おすと、もじが ひとつずつ おとに なるよ"], ["grid", "あいうえおで おとの たかさが、かきくけこ などで たいこや シャカシャカが かわるよ"], ["sun", "「たのしい」「ねむい」みたいな きもちの ことばが あると、きょくの ふんいきが かわるよ"], ["tape", "「テープに する」で「きょく」でも つかえるよ"]], "en": [["words", "Type a name or words and press \"Make a song\". Each letter becomes a sound"], ["grid", "Vowels set the pitch. Consonants add drums and shakers"], ["sun", "Feeling words like \"happy\" or \"sleepy\" change the mood of the song"], ["tape", "\"Make tapes\" puts it into \"Song\""]], "zh": [["words", "输入名字或句子，按“变成歌”，每个字都会变成一个声音"], ["grid", "元音决定音高，辅音会加上鼓声和沙沙声"], ["sun", "有“开心”“困了”这样的心情词，歌的气氛就会变"], ["tape", "按“做成磁带”，就能在“歌曲”里用"]], "ko": [["words", "이름이나 말을 넣고 \"노래로 만들기\"를 누르면 글자 하나하나가 소리가 돼"], ["grid", "모음으로 높이가, 자음으로 북이나 찰찰 소리가 바뀌어"], ["sun", "\"즐거워\" \"졸려\" 같은 기분 말이 있으면 노래 분위기가 바뀌어"], ["tape", "\"테이프로 만들기\"로 \"노래\"에서도 쓸 수 있어"]], "uk": [["words", "Напиши ім’я або слова й натисни «Зробити пісню» — кожна літера стане звуком"], ["grid", "Голосні задають висоту, приголосні додають барабани й шейкер"], ["sun", "Слова-почуття, як «весело» чи «сонно», змінюють настрій пісні"], ["tape", "«Зробити касети» додає її в «Пісню»"]]};
+Object.keys(HELP_WORDS).forEach(function (l) { HELP[l].words = HELP_WORDS[l]; });
 Object.keys(HELP_EXTRA).forEach(function (l) { Object.keys(HELP_EXTRA[l]).forEach(function (k) { HELP[l][k] = (HELP[l][k] || []).concat(HELP_EXTRA[l][k]); }); });
 
 var lang = (function () {
@@ -612,6 +653,11 @@ var IC = {
   maracas: c(17, 15, 9) + 'M20 23l5 19' + c(33, 18, 8) + 'M30 25l-3 17',
   shake: c(20, 16, 8) + 'M22 23l4 17M38 8l4-3M40 16h5M6 10l-3-3M5 20H1',
   tilt: 'M18 8l14 3-6 30-14-3zM6 30a18 18 0 0 0 8 12M42 18a18 18 0 0 0-8-12',
+  words: 'M6 8h36v24H22l-8 8v-8H6zM16 26l6-12 6 12M18.5 21h7',
+  sun: c(24, 24, 8) + 'M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M37 11l-3.5 3.5M14.5 33.5L11 37',
+  rain: 'M14 30h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 7 7 0 0 0 1 18zM16 36l-2 5M24 36l-2 5M32 36l-2 5',
+  fire: 'M24 42c-8 0-13-5-13-12 0-8 7-11 8-20 5 4 6 8 6 11 2-2 3-4 3-7 6 5 9 10 9 16 0 7-5 12-13 12z',
+  moon: 'M34 30A14 14 0 0 1 20 10a15 15 0 1 0 14 20zM34 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1z',
   tap: 'M20 42V20a3 3 0 0 1 6 0v10l8 2a4 4 0 0 1 3 5l-2 5M20 32l-4-3a3 3 0 0 0-4 4l6 9M13 12a9 9 0 0 1 14 0M9 7a15 15 0 0 1 22 0',
   clap: 'M14 38l8-20a3 3 0 0 1 6 2l-3 8M24 32l6-14a3 3 0 0 1 6 2l-7 18c-2 6-9 7-13 3M10 8l3 5M19 4l1 6M28 7l-2 5',
   meter: 'M8 40V32M16 40V26M24 40V20M32 40V14M40 40V8',
@@ -863,6 +909,7 @@ function tick() {
 function scheduleStep(n, when) {
   var s = ((n % NSTEP) + NSTEP) % NSTEP;
   if (DD.playing && S.screen === 'doodle' && n >= 0) ddStep(s, when);
+  if (W.playing && S.screen === 'words' && n >= 0) wStep(n, when);
   S.tracks.forEach(function (tr) {
     if (tr.muted) return;
     var snd = soundById(tr.soundId);
@@ -1322,7 +1369,7 @@ function doPersist() {
     st.put({
       v: 1, bpm: S.bpm, sel: S.sel, lang: lang, recCount: S.recCount, trackCount: S.trackCount,
       recIds: S.recs.map(function (r) { return r.id; }),
-      doodle: ddSerialize(),
+      doodle: ddSerialize(), words: W.text, wordsInst: W.inst,
       tracks: S.tracks.map(function (tr) { return { id: tr.id, n: tr.n, soundId: tr.soundId, pattern: tr.pattern, muted: tr.muted, vol: tr.vol }; })
     }, 'state');
   } catch (err) { console.warn('save failed', err); }
@@ -1354,6 +1401,8 @@ async function restore() {
       });
       attachGains();
       ddRestore(st.doodle);
+      if (typeof st.words === 'string') W.text = Array.from(st.words).slice(0, W_MAX).join('');
+      if (typeof st.wordsInst === 'string' && soundById(st.wordsInst)) W.inst = st.wordsInst;
       if (soundById(st.sel)) S.sel = st.sel;
       if (LANGS.indexOf(st.lang) >= 0) lang = st.lang;
       restoring = false;
@@ -1376,6 +1425,7 @@ function resetAll() {
   S.tracks.forEach(function (tr) { try { if (tr.gain) tr.gain.disconnect(); } catch (err) {} });
   S.recs = []; S.tracks = []; S.recCount = 0; S.trackCount = 0; S.sel = 'p-drum';
   DD.strokes = []; DD.pts = 0; DD.playing = false; ddCompute();
+  W.text = ''; W.playing = false; W.inst = 'p-piano';
   try { if (db) { var tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').clear(); } } catch (err) {}
   savedRecIds = {};
   closeSheet(); go('rec');
@@ -2349,6 +2399,216 @@ function tapUI() {
   });
 }
 
+
+/* =====================================================================
+   ことばの うた — every character becomes a note
+   vowel → pitch, consonant → drum / shaker, ！？。 → crash / rise / rest
+   The same words always make the same song (nothing random).
+   ===================================================================== */
+var W = { text: '', seq: [], tokens: [], L: 16, playing: false, inst: 'p-piano', picked: false, mood: null, last: -2 };
+var W_MAX = 48;
+var W_ROWS = (function () {
+  var m = {}, rows = [
+    ['あいうえお', ''], ['かきくけこ', 'k'], ['がぎぐげご', 'k'], ['さしすせそ', 's'], ['ざじずぜぞ', 's'], ['たちつてと', 't'], ['だぢづでど', 't'],
+    ['なにぬねの', 'n'], ['はひふへほ', 'h'], ['ばびぶべぼ', 'b'], ['ぱぴぷぺぽ', 'p'], ['まみむめも', 'm'], ['らりるれろ', 'r'], ['ゔ', 'b']
+  ];
+  rows.forEach(function (r) { for (var i = 0; i < r[0].length; i++) m[r[0][i]] = [r[1], r[0].length === 1 ? 2 : i]; });
+  m['や'] = ['y', 0]; m['ゆ'] = ['y', 2]; m['よ'] = ['y', 4]; m['わ'] = ['w', 0]; m['を'] = ['w', 4]; m['ゐ'] = ['w', 1]; m['ゑ'] = ['w', 3];
+  return m;
+})();
+var W_SMALL = { 'ぁ': 0, 'ぃ': 1, 'ぅ': 2, 'ぇ': 3, 'ぉ': 4, 'ゃ': 0, 'ゅ': 2, 'ょ': 4, 'ゎ': 0 };
+var W_LAT = { b: 'b', c: 'k', k: 'k', q: 'k', g: 'k', d: 't', t: 't', f: 'h', v: 'h', h: 'h', j: 's', z: 's', x: 's', s: 's', l: 'r', r: 'r', m: 'm', n: 'n', p: 'p', w: 'w' };
+var W_VOW = { a: 0, i: 1, y: 1, u: 2, e: 3, o: 4 };
+// consonant → [drum pads, shaker?, high octave?]
+var W_CONS = { '': [[], 0, 0], k: [[2], 0, 1], s: [[5], 1, 1], t: [[3], 0, 1], n: [[], 0, 0], h: [[5], 0, 0], b: [[0], 0, 0], p: [[4], 0, 1], m: [[], 0, 0], y: [[], 0, 0], r: [[1], 0, 0], w: [[], 0, 0] };
+var W_MOODS = [
+  ['happy', 'sun', 120, 'p-mokkin', ['たのし', 'うれし', 'すき', 'わーい', 'やった', 'にこにこ', 'ありがと', 'happy', 'fun', 'love', 'yay', 'great', 'thank', '开心', '快乐', '喜欢', '高兴', '谢谢', '즐거', '좋아', '행복', '신나', '고마', 'радіс', 'щаслив', 'весел', 'люблю', 'дякую']],
+  ['sad', 'rain', 75, 'p-piano', ['かなし', 'さみし', 'さびし', 'なきた', 'えーん', 'しくしく', 'sad', 'cry', 'lonely', 'miss', '难过', '伤心', '哭', '寂寞', '슬퍼', '슬프', '외로', '울고', 'сумн', 'плач', 'самотн']],
+  ['angry', 'fire', 140, 'p-trumpet', ['おこ', 'いかり', 'ぷんぷん', 'むかつ', 'くやし', 'angry', 'mad', 'grr', '生气', '气死', '讨厌', '화나', '화가', '짜증', 'злий', 'злюс', 'сердит']],
+  ['sleepy', 'moon', 70, 'p-organ', ['ねむ', 'おやすみ', 'すやすや', 'zzz', 'sleep', 'night', '困', '睡', '晚安', '졸려', '잘자', '자장', 'сонн', 'спат', 'добраніч']]
+];
+function wNorm(str) {   // katakana → hiragana, full-width latin → ascii, lowercase
+  var out = '';
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    if (c >= 0x30A1 && c <= 0x30F6) c -= 0x60;
+    else if (c >= 0xFF21 && c <= 0xFF3A) c -= 0xFEE0;
+    else if (c >= 0xFF41 && c <= 0xFF5A) c -= 0xFEE0;
+    out += String.fromCharCode(c);
+  }
+  return out.toLowerCase();
+}
+function wMood(norm) {
+  for (var i = 0; i < W_MOODS.length; i++) for (var j = 0; j < W_MOODS[i][4].length; j++) if (norm.indexOf(W_MOODS[i][4][j]) >= 0) return W_MOODS[i];
+  return null;
+}
+function wToken(ch, prev) {
+  // returns { ch, mel: pad|null, perc: [], shake, kind }
+  var t = { ch: ch, mel: null, perc: [], shake: 0, kind: 'note', v: -1 };
+  var n = wNorm(ch);
+  if (W_ROWS[n]) {
+    var r = W_ROWS[n], cs = W_CONS[r[0]];
+    t.v = r[1]; t.mel = r[1] + (cs[2] ? 3 : 0); t.perc = cs[0].slice(); t.shake = cs[1];
+  } else if (n === 'ん') { t.mel = 0; t.kind = 'low'; t.v = 5; }
+  else if (n === 'っ' || ' 　、,・'.indexOf(n) >= 0) { t.kind = 'rest'; }
+  else if ('。.'.indexOf(n) >= 0) { t.kind = 'rest'; t.end = 1; }
+  else if ('ー〜~'.indexOf(n) >= 0) { t.kind = 'hold'; if (prev && prev.mel !== null) { t.mel = prev.mel; t.v = prev.v; } }
+  else if ('!！'.indexOf(n) >= 0) { t.kind = 'bang'; t.perc = [7, 0]; }
+  else if ('?？'.indexOf(n) >= 0) { t.kind = 'ask'; t.mel = 7; t.v = 1; }
+  else if (/[a-z]/.test(n)) {
+    if (W_VOW[n] !== undefined) {
+      var hi = prev && prev.cons && W_CONS[prev.cons][2];
+      t.v = W_VOW[n]; t.mel = W_VOW[n] + (hi ? 3 : 0);
+    } else {
+      var cc = W_LAT[n] || 'k', cd = W_CONS[cc];
+      t.cons = cc; t.perc = cd[0].slice(); t.shake = cd[1];
+      if ('mnlr'.indexOf(n) >= 0) { t.mel = n === 'm' || n === 'n' ? 0 : 1; t.v = 5; }
+      else t.kind = 'beat';
+    }
+  } else if (/[0-9]/.test(n)) { t.mel = (+n) % 8; t.v = (+n) % 5; }
+  else {                                                        // kanji, hangul, cyrillic, emoji… a stable note per character
+    var code = ch.codePointAt(0), h = (code * 2654435761) >>> 0;
+    t.v = h % 5; t.mel = t.v + ((h >>> 5) % 2 ? 3 : 0);
+    var pc = [[], [2], [3], [5], [0]][(h >>> 9) % 5]; t.perc = pc; t.shake = (h >>> 13) % 4 === 0 ? 1 : 0;
+  }
+  return t;
+}
+function wBuild(text) {
+  var chars = Array.from(text).slice(0, W_MAX), toks = [], prev = null;
+  chars.forEach(function (ch) {
+    var n = wNorm(ch);
+    if (W_SMALL[n] !== undefined && prev && prev.mel !== null) {      // きゃ / ふぁ: the small kana changes the vowel of the previous sound
+      prev.ch += ch; prev.v = W_SMALL[n]; prev.mel = W_SMALL[n] + (prev.mel >= 3 && prev.mel < 7 ? 3 : 0);
+      return;
+    }
+    var tk = wToken(ch, prev); toks.push(tk); prev = tk;
+  });
+  var norm = wNorm(text), mood = wMood(norm);
+  var step = toks.length <= 8 ? 2 : 1, L = Math.max(16, Math.ceil(toks.length * step / 16) * 16);
+  var seq = []; for (var s = 0; s < L; s++) seq.push({ mel: null, perc: [], shake: 0, bass: null, ci: -1, start: 0 });
+  var lastMel = 0;
+  toks.forEach(function (tk, i) {
+    var e = seq[i * step]; e.ci = i; e.start = 1;
+    if (tk.mel !== null) { e.mel = tk.mel; lastMel = tk.mel; }
+    e.perc = tk.perc.slice(); e.shake = tk.shake;
+    if (step === 2) seq[i * step + 1].ci = i;
+  });
+  // bass every half bar, following the melody
+  for (var b = 0, cur = 0; b < L; b++) { if (seq[b].mel !== null) cur = seq[b].mel; if (b % 4 === 0 && toks.length) seq[b].bass = cur % 5; }
+  // mood flavour
+  if (mood) seq.forEach(function (e, k) {
+    if (mood[0] === 'happy' && k % 2 === 1 && !e.perc.length) e.perc = [5];
+    if (mood[0] === 'angry' && k % 4 === 0 && e.perc.indexOf(0) < 0) e.perc.push(0);
+    if (mood[0] === 'sleepy') { e.perc = []; e.shake = 0; }
+    if (mood[0] === 'sad' && e.mel !== null && e.mel > 4) e.mel -= 3;
+  });
+  W.tokens = toks; W.seq = seq; W.L = L; W.mood = mood;
+}
+function wStep(n, when) {
+  if (!W.seq.length) return;
+  var e = W.seq[n % W.L];
+  if (!W.bus) { W.bus = ctx.createGain(); W.bus.gain.value = 0.85; W.bus.connect(master); }
+  var mel = soundById(W.inst) || soundById('p-piano');
+  if (e.start && e.mel !== null) voice(ctx, mel, e.mel, when, W.bus);
+  e.perc.forEach(function (pd) { voice(ctx, soundById('p-drum'), pd, when, W.bus); });
+  if (e.shake) voice(ctx, soundById('p-maraca'), 4, when, W.bus);
+  if (e.bass !== null) voice(ctx, soundById('p-bass'), e.bass, when, W.bus);
+}
+var W_COL = ['#ff6b4a', '#e8a90c', '#4fa83a', '#3f8fe0', '#7a52d1', '#8a7a66'];
+function wTilesHTML() {
+  if (!W.tokens.length) return '<div class="wempty">' + esc(t('wHint')) + '</div>';
+  return W.tokens.map(function (tk, i) {
+    var rest = tk.kind === 'rest', col = rest ? '#5a4636' : tk.kind === 'bang' ? '#e2412c' : W_COL[tk.v >= 0 ? tk.v : 5];
+    var up = tk.mel !== null ? tk.mel : 0;
+    return '<span class="wtile' + (rest ? ' rest' : '') + '" data-ci="' + i + '" style="--c:' + col + ';--up:' + up + '"><b>' + esc(tk.ch) + '</b>' +
+      (tk.perc.length || tk.shake ? '<i class="wbeat" aria-hidden="true"></i>' : '') + '</span>';
+  }).join('');
+}
+var W_INSTS = ['p-piano', 'p-mokkin', 'p-organ', 'p-trumpet', 'p-cat', 'p-robot'];
+function renderWords() {
+  var insts = W_INSTS.concat(S.recs.length ? [S.recs[0].id] : []);
+  if (!soundById(W.inst)) W.inst = 'p-piano';
+  $('s-words').innerHTML =
+    '<div class="wmain">' +
+      '<div class="wform"><label class="wlab" for="wIn">' + svg('words', 28, 3.4) + '<span class="sr">' + esc(t('wPlace')) + '</span></label>' +
+        '<input id="wIn" class="win" type="text" maxlength="' + W_MAX + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="' + esc(t('wPlace')) + '">' +
+        '<button class="seno brass press wgo" id="wGo"><div class="disc">' + PLAY_SVG + '</div><span>' + esc(t('wMake')) + '</span></button></div>' +
+      '<div class="wstage"><div class="wmood" id="wMood" hidden></div><div class="wtiles" id="wTiles"></div></div>' +
+      '<div class="winsts" role="radiogroup" aria-label="' + esc(t('wInst')) + '">' + insts.map(function (id) {
+        var snd = soundById(id); return '<button class="wi preset maple press' + (W.inst === id ? ' sel' : '') + '" role="radio" aria-checked="' + (W.inst === id) + '" data-winst="' + id + '" style="--c:' + snd.color + '" aria-label="' + esc(soundName(snd)) + '">' + badge(snd, 22) + '<span>' + esc(soundName(snd)) + '</span></button>';
+      }).join('') + '</div>' +
+    '</div>' +
+    '<div class="wside">' + tempoHTML() +
+      '<button class="side-btn maple press" id="wTape"><div class="badge" style="background:#3b2312;color:#f6dc95">' + svg('tape', 24, 3.6) + '</div><span>' + esc(t('ddTape')) + '</span></button>' +
+    '</div>';
+  var inp = $('wIn');
+  inp.value = W.text;
+  inp.addEventListener('input', function () {
+    var v = Array.from(inp.value).slice(0, W_MAX).join('');
+    if (v !== inp.value) inp.value = v;
+    W.text = v; wBuild(v); wShow(); persist();
+  });
+  inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); wPlay(true); } });
+  $('wGo').addEventListener('click', function () { wPlay(); });
+  $('wTape').addEventListener('click', wToTape);
+  document.querySelectorAll('[data-winst]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-winst'); if (!soundById(id)) return;
+      W.inst = id; W.picked = true; ensureAudio(); voice(ctx, soundById(id), 3, ctx.currentTime + 0.01, liveBus);
+      document.querySelectorAll('[data-winst]').forEach(function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+      persist();
+    });
+  });
+  wBuild(W.text); wShow(); wUI();
+}
+function wShow() {
+  var tl = $('wTiles'); if (tl) tl.innerHTML = wTilesHTML();
+  var md = $('wMood'); if (!md) return;
+  if (W.mood) { md.hidden = false; md.innerHTML = svg(W.mood[1], 22, 3.4) + '<span>' + esc(t('mood_' + W.mood[0])) + '</span>'; md.className = 'wmood m-' + W.mood[0]; }
+  else md.hidden = true;
+}
+function wUI() {
+  var b = $('wGo'); if (!b) return;
+  b.classList.toggle('on', W.playing);
+  b.querySelector('.disc').innerHTML = W.playing ? STOP_SVG : PLAY_SVG;
+  b.lastChild.textContent = W.playing ? t('ddStop') : t('wMake');
+  if (!W.playing) document.querySelectorAll('.wtile.on').forEach(function (x) { x.classList.remove('on'); });
+}
+function wPlay(forceStart) {
+  if (!ensureAudio()) return;
+  if (W.playing && !forceStart) { W.playing = false; stopTransport(); wUI(); return; }
+  wBuild(W.text);
+  if (!W.tokens.length) { toast(t('wEmpty')); var i = $('wIn'); if (i) i.focus(); return; }
+  if (W.mood) { setTempo(W.mood[2]); if (!W.picked && soundById(W.mood[3])) { W.inst = W.mood[3]; document.querySelectorAll('[data-winst]').forEach(function (x) { var on = x.getAttribute('data-winst') === W.inst; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); }); } }
+  W.playing = true; W.last = -2; stopTransport(); startTransport(false); wUI();
+}
+function wToTape() {
+  wBuild(W.text);
+  if (!W.tokens.length) { toast(t('wEmpty')); return; }
+  var L = 16, made = 0, full = false;
+  function lay(fn) { var pat = []; for (var s = 0; s < L; s++) pat.push([]); for (var k = 0; k < L; k++) fn(W.seq[k], pat[k], k); return pat; }
+  var mel = lay(function (e, p) { if (e.start && e.mel !== null) p.push(e.mel); });
+  var drum = lay(function (e, p) { e.perc.forEach(function (x) { if (p.indexOf(x) < 0) p.push(x); }); });
+  var shk = lay(function (e, p) { if (e.shake) p.push(4); });
+  var bass = lay(function (e, p) { if (e.bass !== null) p.push(e.bass); });
+  [[W.inst, mel], ['p-drum', drum], ['p-maraca', shk], ['p-bass', bass]].forEach(function (x) {
+    if (!x[1].some(function (a) { return a.length; })) return;
+    if (S.tracks.length >= MAX_TRACKS) { full = true; return; }
+    addTrack(x[0], x[1]); made++;
+  });
+  if (!made) { toast(full ? t('full') : t('wEmpty')); return; }
+  toast(W.L > 16 ? t('wFirst') : t('ddKept')); persist();
+}
+function wFrame() {
+  if (S.screen !== 'words' || !W.playing || T0 === null || !ctx) return;
+  var pos = (ctx.currentTime - T0) / STEP; if (pos < 0) return;
+  var st = Math.floor(pos) % W.L; if (st === W.last) return;
+  W.last = st;
+  var ci = W.seq[st] ? W.seq[st].ci : -1;
+  document.querySelectorAll('.wtile.on').forEach(function (x) { if (+x.getAttribute('data-ci') !== ci) x.classList.remove('on'); });
+  if (ci >= 0) { var el = document.querySelector('.wtile[data-ci="' + ci + '"]'); if (el && !el.classList.contains('on')) { el.classList.add('on'); var box = $('wTiles'); if (box && (el.offsetLeft < box.scrollLeft || el.offsetLeft + el.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = el.offsetLeft - box.clientWidth / 3; } }
+}
+
 /* ---------- export ---------- */
 async function saveSong() {
   if (!S.tracks.length) { toast(t('deckEmpty').split('\n')[0]); return; }
@@ -2402,7 +2662,8 @@ function renderNav() {
       '<button class="step press' + (S.screen === st[0] ? ' on' : '') + '" data-go="' + st[0] + '"' + (S.screen === st[0] ? ' aria-current="step"' : '') + '><span class="n">' + (i + 1) + '</span>' + svg(st[1], 24) + '<span>' + esc(t(st[0])) + '</span></button>';
   }).join('') +
     '<button class="step synthstep press' + (S.screen === 'synth' ? ' on' : '') + '" data-go="synth" aria-label="' + esc(t('synth')) + '"' + (S.screen === 'synth' ? ' aria-current="page"' : '') + '>' + svg('knob', 26, 3.4) + '<span>' + esc(t('synth')) + '</span></button>' +
-    '<button class="step synthstep doodlestep press' + (S.screen === 'doodle' ? ' on' : '') + '" data-go="doodle" aria-label="' + esc(t('doodle')) + '"' + (S.screen === 'doodle' ? ' aria-current="page"' : '') + '>' + svg('crayon', 26, 3.4) + '<span>' + esc(t('doodle')) + '</span></button>';
+    '<button class="step synthstep doodlestep press' + (S.screen === 'doodle' ? ' on' : '') + '" data-go="doodle" aria-label="' + esc(t('doodle')) + '"' + (S.screen === 'doodle' ? ' aria-current="page"' : '') + '>' + svg('crayon', 26, 3.4) + '<span>' + esc(t('doodle')) + '</span></button>' +
+    '<button class="step synthstep press' + (S.screen === 'words' ? ' on' : '') + '" data-go="words" aria-label="' + esc(t('words')) + '"' + (S.screen === 'words' ? ' aria-current="page"' : '') + '>' + svg('words', 26, 3.4) + '<span>' + esc(t('words')) + '</span></button>';
   $('langBtn').setAttribute('aria-label', t('langTitle') + ': ' + t('lang'));
   $('helpBtn').setAttribute('aria-label', t('help'));
   document.documentElement.lang = lang;
@@ -2414,7 +2675,8 @@ function renderRec() {
       '<div class="mic-row"><div class="mic-wrap"><div class="ring" id="ring1" style="inset:0"></div><div class="ring" id="ring2" style="inset:12%"></div>' +
       '<button class="mic brass" id="micBtn" aria-label="' + esc(t('hold')) + '"><div class="core">' + svg('mic', 96, 3.2) + '</div></button><div class="cnum mic-num" id="micCount" aria-live="assertive"></div></div>' +
       '<div class="entries"><button class="synth-entry press" data-go="synth"><span class="se-face"><span class="se-knob" aria-hidden="true"><span class="kptr"></span></span><span class="se-ring" aria-hidden="true"></span></span><span class="se-lab">' + esc(t('synth')) + '</span></button>' +
-      '<button class="synth-entry press" data-go="doodle"><span class="se-face de-face" aria-hidden="true"><svg viewBox="0 0 60 60" width="100%" height="100%"><path d="M8 40c6-14 10-14 14 0s8 14 12-4 8-16 18-6" fill="none" stroke="#3f8fe0" stroke-width="5" stroke-linecap="round"/><path d="M8 22c8-6 14 2 22-4s12-8 22-2" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#e8a90c"/></svg></span><span class="se-lab">' + esc(t('doodle')) + '</span></button></div></div>' +
+      '<button class="synth-entry press" data-go="doodle"><span class="se-face de-face" aria-hidden="true"><svg viewBox="0 0 60 60" width="100%" height="100%"><path d="M8 40c6-14 10-14 14 0s8 14 12-4 8-16 18-6" fill="none" stroke="#3f8fe0" stroke-width="5" stroke-linecap="round"/><path d="M8 22c8-6 14 2 22-4s12-8 22-2" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#e8a90c"/></svg></span><span class="se-lab">' + esc(t('doodle')) + '</span></button>' +
+      '<button class="synth-entry press" data-go="words"><span class="se-face we-face" aria-hidden="true"><span class="we-a">あ</span><span class="we-b">A</span><svg viewBox="0 0 48 48" width="40%" height="40%" fill="none" stroke="#e2412c" stroke-width="5" stroke-linecap="round"><path d="M18 34V12l16-4v22"/><circle cx="14" cy="34" r="5"/><circle cx="30" cy="30" r="5"/></svg></span><span class="se-lab">' + esc(t('words')) + '</span></button></div></div>' +
       '<div class="meter" id="meter" aria-hidden="true">' + new Array(15).join('<i></i>') + '</div>' +
       '<div style="text-align:center"><div class="mic-label" id="micLabel">' + esc(t('hold')) + '</div><div class="muted-text" style="margin-top:4px">' + esc(t('holdSub')) + '</div></div>' +
     '</div>' +
@@ -2566,7 +2828,8 @@ function toggleSong() {
 }
 
 function go(screen) {
-  if (['rec', 'play', 'song', 'synth', 'doodle'].indexOf(screen) < 0) return;
+  if (['rec', 'play', 'song', 'synth', 'doodle', 'words'].indexOf(screen) < 0) return;
+  if (screen !== 'words') W.playing = false;
   if (screen !== 'doodle') DD.playing = false;
   if (screen === 'synth') BODY.ref = null;
   if (S.screen === 'rec' && screen !== 'rec') releaseMic();
@@ -2580,12 +2843,13 @@ function go(screen) {
 function renderAll() {
   renderNav();
   if (S.screen === 'synth') syAllOff();
-  ['rec', 'play', 'song', 'synth', 'doodle'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
+  ['rec', 'play', 'song', 'synth', 'doodle', 'words'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
   if (S.screen === 'rec') renderRec();
   if (S.screen === 'play') renderPlay();
   if (S.screen === 'song') renderSong();
   if (S.screen === 'synth') renderSynth();
   if (S.screen === 'doodle') { DD.playing = false; renderDoodle(); }
+  if (S.screen === 'words') { W.playing = false; renderWords(); }
 }
 
 /* ---------- global events ---------- */
@@ -2672,12 +2936,12 @@ document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && 
 window.addEventListener('pagehide', releaseMic);
 window.addEventListener('pagehide', function () { robotOff(); rbStopStream(); });
 window.addEventListener('resize', function () { if (S.screen === 'doodle') { clearTimeout(DD.rt); DD.rt = setTimeout(ddSize, 150); } });
-document.addEventListener('visibilitychange', function () { if (document.hidden) { syAllOff(); robotOff(); DD.playing = false; if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { syAllOff(); robotOff(); DD.playing = false; W.playing = false; if (S.screen === 'words') wUI(); if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
 
 /* ---------- animation loop ---------- */
 var lastStep = -2;
 function frame() {
-  syFrame(); ddFrame();
+  syFrame(); ddFrame(); wFrame();
   if (S.screen === 'rec') {
     updateMicUI(false);
     var mt = $('meter');
@@ -2747,7 +3011,7 @@ if (location.protocol === 'file:' || location.hash === '#debug') {
   DBG.state = S; DBG.go = go; DBG.hitPad = hitPad; DBG.starPress = starPress; DBG.addTrack = addTrack; DBG.renderAll = function () { renderAll(); }; Object.defineProperty(DBG, 'take', { get: function () { return take; } }); DBG.curStep = curStep; DBG.saveSong = saveSong;
   Object.defineProperty(DBG, 'T0', { get: function () { return T0; } });
   Object.defineProperty(DBG, 'master', { get: function () { return master; } });
-  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.RB = RB; DBG.robotOn = robotOn; DBG.robotOff = robotOff; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
+  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.W = W; DBG.wBuild = wBuild; DBG.RB = RB; DBG.robotOn = robotOn; DBG.robotOff = robotOff; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
   window.__okDebug = DBG;
 }
 
