@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XhnZEXDSLmK44v1QJQcb6k2nPLzTr0JdfRJC5/Q42vY='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-31blWBl4uEzVc4sYLls4/wdM6tvVhO+ePcvfWS8Q4VE='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -271,6 +271,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
   .play-side{flex:0 0 auto;flex-direction:row;align-items:center;gap:10px}
   .star{width:96px}
   .star-label{display:none}
+  #s-rec .entries{gap:4px;justify-content:center}#s-rec .entries .synth-entry{gap:2px}#s-rec .entries .se-face{width:min(14vw,56px)}#s-rec .entries .se-lab{font-size:11px;padding:1px 6px}
+  #s-oca{flex-direction:column;gap:10px}#s-oca .ocside{flex:0 0 auto;flex-direction:row}#s-oca .ocside>*{flex:1}#s-oca .ocside .bigbtn{min-height:56px}
+  #s-oca .ocnote{height:64px;font-size:34px;border-radius:18px}#s-oca .ochint{font-size:14px}#s-oca .ocstage{padding:6px}
   #s-words{flex-direction:column;gap:10px}
   #s-words .wside{flex:0 0 auto}
   #s-words .wform{flex-wrap:wrap}#s-words .wlab{display:none}#s-words .win{flex:1 1 100%;height:56px;font-size:22px}#s-words .wgo{flex:1 1 100%;height:56px;justify-content:center}
@@ -447,6 +450,37 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 .winsts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;flex-shrink:0}
 .winsts .preset{height:74px}
 .wside{flex:0 0 26%;display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}
+.oc-face{background:#f6ecd2;background-image:none}
+#s-oca{gap:20px}
+.ocmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.octop{display:flex;align-items:center;gap:18px;flex-shrink:0;min-height:0}
+.ocnote{flex-shrink:0;min-width:2.4em;height:84px;padding:0 16px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff;background:var(--c,#c46a32);box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),0 6px 14px rgba(0,0,0,.35)}
+.ochint{margin:0;display:flex;flex-direction:column;gap:4px;color:#f6dc95;font-weight:800;font-size:clamp(14px,2vw,20px);line-height:1.35}
+.ochint span{display:flex;align-items:center;gap:8px}.ochint svg{flex-shrink:0}
+.ochint .oh-btn{display:none}.ochint.nomic .oh-mic{display:none}.ochint.nomic .oh-btn{display:flex}
+.ochint .oh-shake{color:#e8d3b0;font-size:.85em}
+.ocstage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(0,0,0,.22);box-shadow:inset 0 3px 10px rgba(0,0,0,.45);padding:12px}
+.ocstage{container-type:size}
+.ocbody{position:relative;flex:0 0 auto;width:min(100cqw,190cqh,960px);aspect-ratio:2/1;touch-action:none;transform:rotate(calc(var(--v,0) * 2deg))}
+.ocbody .ocshape{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.ocbody.sing .ocshape{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 0 calc(var(--b) * 26px) rgba(255,214,140,.9))}
+.ochole{position:absolute;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;border:0;background:radial-gradient(circle at 50% 40%,#2a1206 0 46%,transparent 47%),radial-gradient(circle at 50% 50%,#f3d2ae 0 62%,#b8642c 63%);box-shadow:0 0 0 4px var(--c),0 3px 6px rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.ochole b{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,60%);padding:1px 8px;border-radius:10px;background:var(--c);color:#fff;font-size:clamp(12px,1.9vw,20px);font-weight:800;white-space:nowrap;pointer-events:none}
+.ochole.cur{box-shadow:0 0 0 6px var(--c),0 0 22px var(--c)}
+.ochole.down{background:radial-gradient(circle at 50% 50%,#f7c9a0 0 55%,#d8875a 56% 62%,#b8642c 63%);transform:translate(-50%,-50%) scale(.94)}
+.ocblow{position:absolute;left:0;top:30%;width:16%;height:30%;border:0;border-radius:14px;background:rgba(255,240,215,.16);color:#fff2cf;font-weight:800;font-size:clamp(13px,1.9vw,20px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,240,215,.35)}
+.ocblow.down{background:rgba(255,214,140,.45)}
+.ocwind{position:absolute;right:100%;top:50%;width:0;height:0}
+.octstart{border-radius:22px}.octstart[hidden]{display:none}
+.ocside{flex:0 0 22%;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ocside .sw{height:56px;justify-content:center;font-size:16px;border-radius:16px}
+.ocside .bigbtn{flex:0 0 auto;min-height:64px}
+@media (orientation:portrait){
+  /* stand the ocarina up: mouthpiece at the bottom, next to the phone's microphone; high notes at the top */
+  #s-oca .ocbody{position:absolute;left:50%;top:50%;width:min(100cqh,190cqw,960px);transform:translate(-50%,-50%) rotate(calc(-90deg + var(--v,0) * 2deg))}
+  #s-oca .ochole b{transform:translate(-50%,60%) rotate(90deg);font-size:13px;padding:0 6px}
+  #s-oca .ocblow span{display:inline-block;transform:rotate(90deg)}
+}
 .sstart{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(20,12,6,.72);border-radius:18px}
 .playbig{width:min(40vh,200px);height:min(40vh,200px);border-radius:50%;color:#fff;background:radial-gradient(circle at 40% 35%,#ff8a62,#e2412c 70%);box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 60px rgba(255,90,74,.7),inset 0 -10px 0 rgba(120,20,0,.3);display:flex;align-items:center;justify-content:center;padding-left:8%}
 .synthstep{margin-left:10px}
@@ -511,9 +545,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 }
 @media (max-width:1500px){.synthstep span:last-child{display:none}.synthstep{padding:0 10px;margin-left:4px}}
 @media (orientation:portrait),(max-width:760px){.mklab{display:none}.makegrp{padding:0 3px 0 0;gap:3px}.mkmain{padding:0 0 0 4px}.tool{width:34px;height:34px}.tool svg{width:20px;height:20px}.makegrp .tools{padding:2px;gap:1px}}
+@media (max-width:390px){header{gap:2px!important}.tool{width:28px!important;height:28px!important}.tool svg{width:18px;height:18px}.makegrp .tools{gap:0!important}.globe,#helpBtn{width:34px!important;height:34px!important}}
 @media (max-width:430px){.step:not(.makegrp) span:last-child:not(.n){display:none}.step.on{padding-right:4px}.tool{width:31px;height:31px}
   header{gap:3px}.step{padding:0 7px 0 3px}.step.on{padding-right:9px}.synthstep{padding:0 5px;margin-left:1px}.synthstep svg{width:22px;height:22px}.globe{width:36px;height:36px;flex-shrink:0}.globe svg{width:22px;height:22px}}
 @media (orientation:landscape) and (max-height:520px){
+  #s-oca{flex-direction:row;gap:10px}#s-oca .ocside{flex:0 0 24%;flex-direction:column}#s-oca .ocside .sw{height:44px}#s-oca .ocside .bigbtn{min-height:48px;font-size:14px}
+  #s-oca .octop{gap:10px}#s-oca .ocnote{height:44px;font-size:24px;border-radius:12px}#s-oca .ochint{font-size:12px;gap:0}#s-oca .ochint svg{width:16px;height:16px}#s-oca .ocstage{padding:4px}
   #s-words{flex-direction:row;gap:12px}
   #s-rec .entries{flex-direction:row;gap:6px;justify-content:center}#s-rec .entries .synth-entry{gap:2px}#s-rec .entries .se-face{width:min(13vh,50px)}#s-rec .entries .se-lab{font-size:11px;padding:1px 6px}
   #s-words .wside{flex:0 0 34%;justify-content:center;gap:8px}#s-words .wside .tempo{flex:0 0 auto}#s-words #wTape{flex:0 0 auto;height:46px;font-size:14px}
@@ -568,6 +605,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
     <section class="screen" id="s-play"></section>
     <section class="screen" id="s-song"></section>
     <section class="screen" id="s-synth"></section>
+    <section class="screen" id="s-oca"></section>
     <section class="screen" id="s-doodle"></section>
     <section class="screen" id="s-words"></section>
   </main>
@@ -582,15 +620,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 
 /* ---------- i18n ---------- */
 var T = {
-  ja: { lang: 'にほんご', share: "ともだちに おしえる", shareTitle: "この アプリを ともだちに", shareHint: "カメラで よみとってね", make: "つくる", syGrab: "おとを とる", syGrabOn: "ひいてね…", syGot: "とったおとに いれたよ！ えんそうで つかえるよ", words: "ことばの うた", wPlace: "すきな ことばを いれてね", wMake: "うたに する", wFirst: "さいしょの 16もじを テープに したよ", wEmpty: "もじを いれてね", wHint: "すきな ことばを なんでも いれてみよう！ たとえば…", wInst: "がっき", mood_happy: "たのしい", mood_sad: "かなしい", mood_angry: "ぷんぷん", mood_sleepy: "ねむい", doodle: "らくがき さっきょく", ddPlay: "ならす", ddStop: "とめる", ddClear: "ぜんぶ けす", ddClearSure: "もういちど おすと けすよ", ddTape: "テープに する", ddKept: "テープに したよ！「きょく」で きけるよ", ddEmpty: "まだ なにも かいてないよ", ddErase: "けしゴム", ddVoice: "じぶんの こえ", shake: "ふって ならす", tilt: "かたむけ", clap: "トントンで はやさ", clapGo: "ここを 4かい トントンしてね", clapSet: "はやさを あわせたよ！", clapAgain: "もういちど ためしてね", noSensor: "この きかいでは つかえないよ", robot: 'ロボットごえ', robotHint: 'iPadを くちに ちかづけて、けんばんを おしながら しゃべってね', robotHowl: 'キーンと なりそうだから おとを さげたよ', synth: 'ぐりぐりシンセ', k_pitch: 'たかさ', k_thick: 'ぶあつさ', k_bright: 'あかるさ', k_reso: 'くせ', k_mywa: 'ミュワッ', k_attack: 'はじまり', k_release: 'おわり', k_lfoRate: 'ゆれのはやさ', k_lfoDepth: 'ゆれのふかさ', k_arp: 'ピロピロ', k_wave: 'かたち', k_pat: 'ならびかた', w_sawtooth: 'のこぎり', w_square: 'しかく', w_triangle: 'さんかく', w_sine: 'まる', p_up: 'あがる', p_down: 'さがる', p_random: 'ばらばら', s_reverb: 'ひろがり', b_src: 'おとのもと', b_col: 'おとのいろ', b_mov: 'おとのうごき', chaos: 'ぐちゃぐちゃ', resetSound: 'もとにもどす', start: 'はじめる', fxTitle: 'こえの へんしん', fx_normal: 'ふつう', fx_robot: 'ロボット', fx_mouse: 'ねずみ', fx_bear: 'くま', fx_echo: 'やまびこ', fx_reverse: 'さかさま', reset: 'はじめから つくる', resetSure: 'もういちど おすと ぜんぶ けすよ', welcome: 'おかえり！ つづきから あそべるよ', localOnly: 'このiPad・スマホの なかだけに ほぞんしているよ', help: 'つかいかた', ok: 'わかった！', langTitle: 'ことば', tempo: 'はやさ', slower: 'ゆっくり', faster: 'はやく', tapStop: 'もういちど おすと とまるよ', recFull: 'おとが いっぱいだよ。いらないのを けしてね', rec: 'ろくおん', play: 'えんそう', song: 'きょく', hold: 'おすと 4つ かぞえて ろくおん', holdSub: 'こえ・ものおと・なんでも OK', mine: 'とったおと', mineEmpty: 'まだ ないよ。マイクを おしてみて！', drawer: 'ひきだしのおと', drawerSub: 'ろくおんしなくても あそべるよ', playThis: 'このおとで えんそう', listening: 'きいてるよ', keep: 'テープに ろくおん！', ready: 'よーい…', recNow: 'ろくおんちゅう！', cancel: 'やめる', toSong: 'きょくにする', addRec: 'もう1ぽん ろくおん', save: 'できた！ ほぞん', seno: 'せーの！', stop: 'ストップ', recording: 'ろくおんちゅう…', nothing: 'なにも きこえなかったよ', noMic: 'マイクが つかえないよ', again: 'もういちど おしてね', kept: 'テープに のこしたよ！', full: 'テープが いっぱいだよ', rackEmpty: '⭐ を おすと 4つ かぞえて\n2しょうせつ ろくおん するよ', deckEmpty: 'まだ テープが ないよ\n「えんそう」で ⭐ を おしてね', saved: 'ほぞんしたよ！', saving: 'ほぞんちゅう…', sound: 'おと', del: 'けす', muteOn: 'おとをけす', muteOff: 'おとをだす', vol: 'おおきさ', back: 'もどる',
+  ja: { lang: 'にほんご', oca: "オカリナ", ocStart: "オカリナを はじめる", ocHint: "マイクに「ふーっ」と いきを ふきかけてね", ocShake: "ふると ゆらゆら", ocBlow: "ふー", ocNoMic: "「ふー」を おしても なるよ", ocNotes: "ド|レ|ミ|ファ|ソ|ラ|シ|ド", share: "ともだちに おしえる", shareTitle: "この アプリを ともだちに", shareHint: "カメラで よみとってね", make: "つくる", syGrab: "おとを とる", syGrabOn: "ひいてね…", syGot: "とったおとに いれたよ！ えんそうで つかえるよ", words: "ことばの うた", wPlace: "すきな ことばを いれてね", wMake: "うたに する", wFirst: "さいしょの 16もじを テープに したよ", wEmpty: "もじを いれてね", wHint: "すきな ことばを なんでも いれてみよう！ たとえば…", wInst: "がっき", mood_happy: "たのしい", mood_sad: "かなしい", mood_angry: "ぷんぷん", mood_sleepy: "ねむい", doodle: "らくがき さっきょく", ddPlay: "ならす", ddStop: "とめる", ddClear: "ぜんぶ けす", ddClearSure: "もういちど おすと けすよ", ddTape: "テープに する", ddKept: "テープに したよ！「きょく」で きけるよ", ddEmpty: "まだ なにも かいてないよ", ddErase: "けしゴム", ddVoice: "じぶんの こえ", shake: "ふって ならす", tilt: "かたむけ", clap: "トントンで はやさ", clapGo: "ここを 4かい トントンしてね", clapSet: "はやさを あわせたよ！", clapAgain: "もういちど ためしてね", noSensor: "この きかいでは つかえないよ", robot: 'ロボットごえ', robotHint: 'iPadを くちに ちかづけて、けんばんを おしながら しゃべってね', robotHowl: 'キーンと なりそうだから おとを さげたよ', synth: 'ぐりぐりシンセ', k_pitch: 'たかさ', k_thick: 'ぶあつさ', k_bright: 'あかるさ', k_reso: 'くせ', k_mywa: 'ミュワッ', k_attack: 'はじまり', k_release: 'おわり', k_lfoRate: 'ゆれのはやさ', k_lfoDepth: 'ゆれのふかさ', k_arp: 'ピロピロ', k_wave: 'かたち', k_pat: 'ならびかた', w_sawtooth: 'のこぎり', w_square: 'しかく', w_triangle: 'さんかく', w_sine: 'まる', p_up: 'あがる', p_down: 'さがる', p_random: 'ばらばら', s_reverb: 'ひろがり', b_src: 'おとのもと', b_col: 'おとのいろ', b_mov: 'おとのうごき', chaos: 'ぐちゃぐちゃ', resetSound: 'もとにもどす', start: 'はじめる', fxTitle: 'こえの へんしん', fx_normal: 'ふつう', fx_robot: 'ロボット', fx_mouse: 'ねずみ', fx_bear: 'くま', fx_echo: 'やまびこ', fx_reverse: 'さかさま', reset: 'はじめから つくる', resetSure: 'もういちど おすと ぜんぶ けすよ', welcome: 'おかえり！ つづきから あそべるよ', localOnly: 'このiPad・スマホの なかだけに ほぞんしているよ', help: 'つかいかた', ok: 'わかった！', langTitle: 'ことば', tempo: 'はやさ', slower: 'ゆっくり', faster: 'はやく', tapStop: 'もういちど おすと とまるよ', recFull: 'おとが いっぱいだよ。いらないのを けしてね', rec: 'ろくおん', play: 'えんそう', song: 'きょく', hold: 'おすと 4つ かぞえて ろくおん', holdSub: 'こえ・ものおと・なんでも OK', mine: 'とったおと', mineEmpty: 'まだ ないよ。マイクを おしてみて！', drawer: 'ひきだしのおと', drawerSub: 'ろくおんしなくても あそべるよ', playThis: 'このおとで えんそう', listening: 'きいてるよ', keep: 'テープに ろくおん！', ready: 'よーい…', recNow: 'ろくおんちゅう！', cancel: 'やめる', toSong: 'きょくにする', addRec: 'もう1ぽん ろくおん', save: 'できた！ ほぞん', seno: 'せーの！', stop: 'ストップ', recording: 'ろくおんちゅう…', nothing: 'なにも きこえなかったよ', noMic: 'マイクが つかえないよ', again: 'もういちど おしてね', kept: 'テープに のこしたよ！', full: 'テープが いっぱいだよ', rackEmpty: '⭐ を おすと 4つ かぞえて\n2しょうせつ ろくおん するよ', deckEmpty: 'まだ テープが ないよ\n「えんそう」で ⭐ を おしてね', saved: 'ほぞんしたよ！', saving: 'ほぞんちゅう…', sound: 'おと', del: 'けす', muteOn: 'おとをけす', muteOff: 'おとをだす', vol: 'おおきさ', back: 'もどる',
     names: { drum: 'ドラム', mokkin: 'もっきん', piano: 'ピアノ', bass: 'ベース', frog: 'カエル', robot: 'ロボット', guitar: 'ギター', trumpet: 'ラッパ', organ: 'オルガン', cat: 'ネコ', spring: 'ビヨーン', laser: 'レーザー', drop: 'しずく', suzu: 'すず', maraca: "マラカス" } },
-  en: { lang: 'English', share: "Share with friends", shareTitle: "Share this app with friends", shareHint: "Scan it with a phone or tablet camera", make: "Make", syGrab: "Keep sound", syGrabOn: "Play now…", syGot: "Saved to your sounds! Use it in Play", words: "Word songs", wPlace: "Type any word you like", wMake: "Make a song", wFirst: "Made a tape from the first 16 letters", wEmpty: "Type some letters", wHint: "Type any word you like! For example…", wInst: "Instrument", mood_happy: "Happy", mood_sad: "Sad", mood_angry: "Grumpy", mood_sleepy: "Sleepy", doodle: "Doodle music", ddPlay: "Play", ddStop: "Stop", ddClear: "Clear all", ddClearSure: "Tap again to clear", ddTape: "Make tapes", ddKept: "Made tapes! Listen in \"Song\"", ddEmpty: "Nothing drawn yet", ddErase: "Eraser", ddVoice: "My voice", shake: "Shake to play", tilt: "Tilt", clap: "Tap the speed", clapGo: "Tap here 4 times", clapSet: "Speed matched!", clapAgain: "Try again", noSensor: "This device can't do that", robot: 'Robot voice', robotHint: 'Hold the iPad close to your mouth, press a key and talk', robotHowl: 'It started to squeal, so I turned it down', synth: 'Knob Synth', k_pitch: 'Pitch', k_thick: 'Thick', k_bright: 'Bright', k_reso: 'Quirk', k_mywa: 'Wow', k_attack: 'Start', k_release: 'End', k_lfoRate: 'Wobble speed', k_lfoDepth: 'Wobble depth', k_arp: 'Arpeggio', k_wave: 'Shape', k_pat: 'Pattern', w_sawtooth: 'Saw', w_square: 'Square', w_triangle: 'Triangle', w_sine: 'Round', p_up: 'Up', p_down: 'Down', p_random: 'Random', s_reverb: 'Space', b_src: 'Sound source', b_col: 'Sound colour', b_mov: 'Sound motion', chaos: 'Scramble!', resetSound: 'Back to normal', start: 'Start', fxTitle: 'Voice magic', fx_normal: 'Normal', fx_robot: 'Robot', fx_mouse: 'Mouse', fx_bear: 'Bear', fx_echo: 'Echo', fx_reverse: 'Backwards', reset: 'Start over', resetSure: 'Tap again to erase everything', welcome: 'Welcome back! Carry on playing', localOnly: 'Saved only on this device', help: 'How to play', ok: 'Got it!', langTitle: 'Language', tempo: 'Speed', slower: 'Slower', faster: 'Faster', tapStop: 'Tap again to stop', recFull: 'Too many sounds. Delete one first', rec: 'Record', play: 'Play', song: 'Song', hold: 'Tap: count 4, then record', holdSub: 'Voices, noises, anything!', mine: 'My sounds', mineEmpty: 'Nothing yet. Try the mic!', drawer: 'Sound drawer', drawerSub: 'Play without recording', playThis: 'Play this sound', listening: 'Listening', keep: 'Record to tape!', ready: 'Get ready…', recNow: 'Recording!', cancel: 'Cancel', toSong: 'Make a song', addRec: 'Record another', save: 'Done! Save', seno: 'Ready, go!', stop: 'Stop', recording: 'Recording…', nothing: "I didn't hear anything", noMic: "Can't use the mic", again: 'Press it again', kept: 'Saved on tape!', full: 'The tapes are full', rackEmpty: 'Press the star: count 4,\nthen 2 bars are recorded', deckEmpty: 'No tapes yet\nPress the star in "Play"', saved: 'Saved!', saving: 'Saving…', sound: 'Sound', del: 'Delete', muteOn: 'Mute', muteOff: 'Unmute', vol: 'Volume', back: 'Back',
+  en: { lang: 'English', oca: "Ocarina", ocStart: "Start the ocarina", ocHint: "Blow gently at the microphone", ocShake: "Shake for wobble", ocBlow: "Blow", ocNoMic: "Press \"Blow\" to play", ocNotes: "C|D|E|F|G|A|B|C", share: "Share with friends", shareTitle: "Share this app with friends", shareHint: "Scan it with a phone or tablet camera", make: "Make", syGrab: "Keep sound", syGrabOn: "Play now…", syGot: "Saved to your sounds! Use it in Play", words: "Word songs", wPlace: "Type any word you like", wMake: "Make a song", wFirst: "Made a tape from the first 16 letters", wEmpty: "Type some letters", wHint: "Type any word you like! For example…", wInst: "Instrument", mood_happy: "Happy", mood_sad: "Sad", mood_angry: "Grumpy", mood_sleepy: "Sleepy", doodle: "Doodle music", ddPlay: "Play", ddStop: "Stop", ddClear: "Clear all", ddClearSure: "Tap again to clear", ddTape: "Make tapes", ddKept: "Made tapes! Listen in \"Song\"", ddEmpty: "Nothing drawn yet", ddErase: "Eraser", ddVoice: "My voice", shake: "Shake to play", tilt: "Tilt", clap: "Tap the speed", clapGo: "Tap here 4 times", clapSet: "Speed matched!", clapAgain: "Try again", noSensor: "This device can't do that", robot: 'Robot voice', robotHint: 'Hold the iPad close to your mouth, press a key and talk', robotHowl: 'It started to squeal, so I turned it down', synth: 'Knob Synth', k_pitch: 'Pitch', k_thick: 'Thick', k_bright: 'Bright', k_reso: 'Quirk', k_mywa: 'Wow', k_attack: 'Start', k_release: 'End', k_lfoRate: 'Wobble speed', k_lfoDepth: 'Wobble depth', k_arp: 'Arpeggio', k_wave: 'Shape', k_pat: 'Pattern', w_sawtooth: 'Saw', w_square: 'Square', w_triangle: 'Triangle', w_sine: 'Round', p_up: 'Up', p_down: 'Down', p_random: 'Random', s_reverb: 'Space', b_src: 'Sound source', b_col: 'Sound colour', b_mov: 'Sound motion', chaos: 'Scramble!', resetSound: 'Back to normal', start: 'Start', fxTitle: 'Voice magic', fx_normal: 'Normal', fx_robot: 'Robot', fx_mouse: 'Mouse', fx_bear: 'Bear', fx_echo: 'Echo', fx_reverse: 'Backwards', reset: 'Start over', resetSure: 'Tap again to erase everything', welcome: 'Welcome back! Carry on playing', localOnly: 'Saved only on this device', help: 'How to play', ok: 'Got it!', langTitle: 'Language', tempo: 'Speed', slower: 'Slower', faster: 'Faster', tapStop: 'Tap again to stop', recFull: 'Too many sounds. Delete one first', rec: 'Record', play: 'Play', song: 'Song', hold: 'Tap: count 4, then record', holdSub: 'Voices, noises, anything!', mine: 'My sounds', mineEmpty: 'Nothing yet. Try the mic!', drawer: 'Sound drawer', drawerSub: 'Play without recording', playThis: 'Play this sound', listening: 'Listening', keep: 'Record to tape!', ready: 'Get ready…', recNow: 'Recording!', cancel: 'Cancel', toSong: 'Make a song', addRec: 'Record another', save: 'Done! Save', seno: 'Ready, go!', stop: 'Stop', recording: 'Recording…', nothing: "I didn't hear anything", noMic: "Can't use the mic", again: 'Press it again', kept: 'Saved on tape!', full: 'The tapes are full', rackEmpty: 'Press the star: count 4,\nthen 2 bars are recorded', deckEmpty: 'No tapes yet\nPress the star in "Play"', saved: 'Saved!', saving: 'Saving…', sound: 'Sound', del: 'Delete', muteOn: 'Mute', muteOff: 'Unmute', vol: 'Volume', back: 'Back',
     names: { drum: 'Drums', mokkin: 'Xylophone', piano: 'Piano', bass: 'Bass', frog: 'Frog', robot: 'Robot', guitar: 'Guitar', trumpet: 'Trumpet', organ: 'Organ', cat: 'Cat', spring: 'Boing', laser: 'Laser', drop: 'Drop', suzu: 'Bells', maraca: "Maracas" } },
-  zh: { lang: '中文', share: "告诉朋友", shareTitle: "把这个应用告诉朋友", shareHint: "用手机或平板的相机扫一扫吧", make: "制作", syGrab: "收下声音", syGrabOn: "弹吧…", syGot: "已放进你的声音！可以去演奏", words: "文字之歌", wPlace: "输入你喜欢的词", wMake: "变成歌", wFirst: "把前16个字做成了磁带", wEmpty: "请输入文字", wHint: "输入你喜欢的任何词吧！比如…", wInst: "乐器", mood_happy: "开心", mood_sad: "难过", mood_angry: "生气", mood_sleepy: "困了", doodle: "涂鸦作曲", ddPlay: "播放", ddStop: "停止", ddClear: "全部擦掉", ddClearSure: "再按一次就擦掉", ddTape: "做成磁带", ddKept: "做成磁带了！去“歌曲”听吧", ddEmpty: "还什么都没画", ddErase: "橡皮擦", ddVoice: "我的声音", shake: "摇一摇演奏", tilt: "倾斜", clap: "点按定速度", clapGo: "在这里点4下", clapSet: "速度对上了！", clapAgain: "再试一次吧", noSensor: "这台设备不能用", robot: '机器人声', robotHint: '把iPad靠近嘴巴，按着琴键说话吧', robotHowl: '好像要啸叫了，所以把声音调小了', synth: '旋钮合成器', k_pitch: '音高', k_thick: '厚度', k_bright: '亮度', k_reso: '怪味', k_mywa: '哇呜', k_attack: '开头', k_release: '结尾', k_lfoRate: '摇摆速度', k_lfoDepth: '摇摆深度', k_arp: '琶音', k_wave: '波形', k_pat: '顺序', w_sawtooth: '锯齿', w_square: '方形', w_triangle: '三角', w_sine: '圆滑', p_up: '上行', p_down: '下行', p_random: '随机', s_reverb: '空间感', b_src: '声音的来源', b_col: '声音的颜色', b_mov: '声音的动作', chaos: '乱七八糟', resetSound: '恢复原样', start: '开始', fxTitle: '变声魔法', fx_normal: '原声', fx_robot: '机器人', fx_mouse: '老鼠', fx_bear: '熊', fx_echo: '回声', fx_reverse: '倒放', reset: '从头开始', resetSure: '再按一次就全部删除', welcome: '欢迎回来！可以接着玩', localOnly: '只保存在这台设备上', help: '怎么玩', ok: '知道了！', langTitle: '语言', tempo: '速度', slower: '慢一点', faster: '快一点', tapStop: '再按一次就停止', recFull: '声音太多了，先删掉一个吧', rec: '录音', play: '演奏', song: '歌曲', hold: '按一下：数4下后录音', holdSub: '说话、杂音，什么都可以', mine: '我的声音', mineEmpty: '还没有。按一下麦克风吧！', drawer: '声音抽屉', drawerSub: '不录音也能玩', playThis: '用这个声音演奏', listening: '正在听', keep: '录到磁带上！', ready: '准备…', recNow: '录音中！', cancel: '取消', toSong: '做成歌曲', addRec: '再录一个', save: '完成！保存', seno: '预备，开始！', stop: '停止', recording: '录音中…', nothing: '什么也没听到', noMic: '无法使用麦克风', again: '请再按一次', kept: '留在磁带上了！', full: '磁带满了', rackEmpty: '按星星：数4下\n然后录2小节', deckEmpty: '还没有磁带\n在“演奏”里按星星', saved: '保存好了！', saving: '保存中…', sound: '声音', del: '删除', muteOn: '静音', muteOff: '取消静音', vol: '音量', back: '返回',
+  zh: { lang: '中文', oca: "陶笛", ocStart: "开始吹陶笛", ocHint: "对着麦克风轻轻吹气", ocShake: "摇一摇会颤音", ocBlow: "呼", ocNoMic: "按“呼”也能吹响", ocNotes: "do|re|mi|fa|sol|la|si|do", share: "告诉朋友", shareTitle: "把这个应用告诉朋友", shareHint: "用手机或平板的相机扫一扫吧", make: "制作", syGrab: "收下声音", syGrabOn: "弹吧…", syGot: "已放进你的声音！可以去演奏", words: "文字之歌", wPlace: "输入你喜欢的词", wMake: "变成歌", wFirst: "把前16个字做成了磁带", wEmpty: "请输入文字", wHint: "输入你喜欢的任何词吧！比如…", wInst: "乐器", mood_happy: "开心", mood_sad: "难过", mood_angry: "生气", mood_sleepy: "困了", doodle: "涂鸦作曲", ddPlay: "播放", ddStop: "停止", ddClear: "全部擦掉", ddClearSure: "再按一次就擦掉", ddTape: "做成磁带", ddKept: "做成磁带了！去“歌曲”听吧", ddEmpty: "还什么都没画", ddErase: "橡皮擦", ddVoice: "我的声音", shake: "摇一摇演奏", tilt: "倾斜", clap: "点按定速度", clapGo: "在这里点4下", clapSet: "速度对上了！", clapAgain: "再试一次吧", noSensor: "这台设备不能用", robot: '机器人声', robotHint: '把iPad靠近嘴巴，按着琴键说话吧', robotHowl: '好像要啸叫了，所以把声音调小了', synth: '旋钮合成器', k_pitch: '音高', k_thick: '厚度', k_bright: '亮度', k_reso: '怪味', k_mywa: '哇呜', k_attack: '开头', k_release: '结尾', k_lfoRate: '摇摆速度', k_lfoDepth: '摇摆深度', k_arp: '琶音', k_wave: '波形', k_pat: '顺序', w_sawtooth: '锯齿', w_square: '方形', w_triangle: '三角', w_sine: '圆滑', p_up: '上行', p_down: '下行', p_random: '随机', s_reverb: '空间感', b_src: '声音的来源', b_col: '声音的颜色', b_mov: '声音的动作', chaos: '乱七八糟', resetSound: '恢复原样', start: '开始', fxTitle: '变声魔法', fx_normal: '原声', fx_robot: '机器人', fx_mouse: '老鼠', fx_bear: '熊', fx_echo: '回声', fx_reverse: '倒放', reset: '从头开始', resetSure: '再按一次就全部删除', welcome: '欢迎回来！可以接着玩', localOnly: '只保存在这台设备上', help: '怎么玩', ok: '知道了！', langTitle: '语言', tempo: '速度', slower: '慢一点', faster: '快一点', tapStop: '再按一次就停止', recFull: '声音太多了，先删掉一个吧', rec: '录音', play: '演奏', song: '歌曲', hold: '按一下：数4下后录音', holdSub: '说话、杂音，什么都可以', mine: '我的声音', mineEmpty: '还没有。按一下麦克风吧！', drawer: '声音抽屉', drawerSub: '不录音也能玩', playThis: '用这个声音演奏', listening: '正在听', keep: '录到磁带上！', ready: '准备…', recNow: '录音中！', cancel: '取消', toSong: '做成歌曲', addRec: '再录一个', save: '完成！保存', seno: '预备，开始！', stop: '停止', recording: '录音中…', nothing: '什么也没听到', noMic: '无法使用麦克风', again: '请再按一次', kept: '留在磁带上了！', full: '磁带满了', rackEmpty: '按星星：数4下\n然后录2小节', deckEmpty: '还没有磁带\n在“演奏”里按星星', saved: '保存好了！', saving: '保存中…', sound: '声音', del: '删除', muteOn: '静音', muteOff: '取消静音', vol: '音量', back: '返回',
     names: { drum: '鼓', mokkin: '木琴', piano: '钢琴', bass: '贝斯', frog: '青蛙', robot: '机器人', guitar: '吉他', trumpet: '小号', organ: '风琴', cat: '猫咪', spring: '弹簧', laser: '激光', drop: '水滴', suzu: '铃铛', maraca: "沙锤" } },
-  ko: { lang: '한국어', share: "친구에게 알려 주기", shareTitle: "이 앱을 친구에게", shareHint: "스마트폰이나 태블릿 카메라로 찍어 봐", make: "만들기", syGrab: "소리 담기", syGrabOn: "연주해 봐…", syGot: "내 소리에 넣었어! 연주에서 쓸 수 있어", words: "말의 노래", wPlace: "좋아하는 말을 넣어 봐", wMake: "노래로 만들기", wFirst: "처음 16글자를 테이프로 만들었어", wEmpty: "글자를 넣어 줘", wHint: "좋아하는 말을 아무거나 넣어 봐! 예를 들면…", wInst: "악기", mood_happy: "즐거워", mood_sad: "슬퍼", mood_angry: "뿔났어", mood_sleepy: "졸려", doodle: "낙서 작곡", ddPlay: "재생", ddStop: "멈춤", ddClear: "모두 지우기", ddClearSure: "한 번 더 누르면 지워져", ddTape: "테이프로 만들기", ddKept: "테이프로 만들었어! \"노래\"에서 들어 봐", ddEmpty: "아직 아무것도 안 그렸어", ddErase: "지우개", ddVoice: "내 목소리", shake: "흔들어서 연주", tilt: "기울이기", clap: "톡톡 빠르기", clapGo: "여기를 4번 톡톡 해 봐", clapSet: "빠르기를 맞췄어!", clapAgain: "다시 해 봐", noSensor: "이 기기에서는 쓸 수 없어", robot: '로봇 목소리', robotHint: 'iPad를 입 가까이 대고, 건반을 누르면서 말해 봐', robotHowl: '삐- 소리가 날 것 같아서 소리를 줄였어', synth: '빙글빙글 신스', k_pitch: '높이', k_thick: '두께', k_bright: '밝기', k_reso: '개성', k_mywa: '와우', k_attack: '시작', k_release: '끝', k_lfoRate: '흔들 빠르기', k_lfoDepth: '흔들 깊이', k_arp: '삐로삐로', k_wave: '모양', k_pat: '순서', w_sawtooth: '톱니', w_square: '네모', w_triangle: '세모', w_sine: '동그라미', p_up: '올라가기', p_down: '내려가기', p_random: '뒤죽박죽', s_reverb: '울림', b_src: '소리의 바탕', b_col: '소리의 색', b_mov: '소리의 움직임', chaos: '엉망진창', resetSound: '원래대로', start: '시작', fxTitle: '목소리 변신', fx_normal: '그대로', fx_robot: '로봇', fx_mouse: '생쥐', fx_bear: '곰', fx_echo: '메아리', fx_reverse: '거꾸로', reset: '처음부터 만들기', resetSure: '한 번 더 누르면 모두 지워져', welcome: '어서 와! 이어서 놀 수 있어', localOnly: '이 기기에만 저장돼', help: '사용법', ok: '알겠어!', langTitle: '언어', tempo: '빠르기', slower: '느리게', faster: '빠르게', tapStop: '한 번 더 누르면 멈춰', recFull: '소리가 너무 많아. 하나 지워 줘', rec: '녹음', play: '연주', song: '노래', hold: '누르면 4번 세고 녹음', holdSub: '목소리, 물건 소리, 뭐든지 OK', mine: '내 소리', mineEmpty: '아직 없어. 마이크를 눌러 봐!', drawer: '소리 서랍', drawerSub: '녹음 안 해도 놀 수 있어', playThis: '이 소리로 연주', listening: '듣고 있어', keep: '테이프에 녹음!', ready: '준비…', recNow: '녹음 중!', cancel: '취소', toSong: '노래 만들기', addRec: '하나 더 녹음', save: '완성! 저장', seno: '하나 둘 셋!', stop: '멈춰', recording: '녹음 중…', nothing: '아무것도 안 들렸어', noMic: '마이크를 쓸 수 없어', again: '다시 눌러 줘', kept: '테이프에 남겼어!', full: '테이프가 꽉 찼어', rackEmpty: '별을 누르면 4번 세고\n2마디를 녹음해', deckEmpty: '아직 테이프가 없어\n"연주"에서 별을 눌러 봐', saved: '저장했어!', saving: '저장 중…', sound: '소리', del: '지우기', muteOn: '소리 끄기', muteOff: '소리 켜기', vol: '크기', back: '뒤로',
+  ko: { lang: '한국어', oca: "오카리나", ocStart: "오카리나 시작", ocHint: "마이크에 \"후~\" 하고 바람을 불어 봐", ocShake: "흔들면 떨림 소리", ocBlow: "후~", ocNoMic: "\"후~\"를 눌러도 소리가 나", ocNotes: "도|레|미|파|솔|라|시|도", share: "친구에게 알려 주기", shareTitle: "이 앱을 친구에게", shareHint: "스마트폰이나 태블릿 카메라로 찍어 봐", make: "만들기", syGrab: "소리 담기", syGrabOn: "연주해 봐…", syGot: "내 소리에 넣었어! 연주에서 쓸 수 있어", words: "말의 노래", wPlace: "좋아하는 말을 넣어 봐", wMake: "노래로 만들기", wFirst: "처음 16글자를 테이프로 만들었어", wEmpty: "글자를 넣어 줘", wHint: "좋아하는 말을 아무거나 넣어 봐! 예를 들면…", wInst: "악기", mood_happy: "즐거워", mood_sad: "슬퍼", mood_angry: "뿔났어", mood_sleepy: "졸려", doodle: "낙서 작곡", ddPlay: "재생", ddStop: "멈춤", ddClear: "모두 지우기", ddClearSure: "한 번 더 누르면 지워져", ddTape: "테이프로 만들기", ddKept: "테이프로 만들었어! \"노래\"에서 들어 봐", ddEmpty: "아직 아무것도 안 그렸어", ddErase: "지우개", ddVoice: "내 목소리", shake: "흔들어서 연주", tilt: "기울이기", clap: "톡톡 빠르기", clapGo: "여기를 4번 톡톡 해 봐", clapSet: "빠르기를 맞췄어!", clapAgain: "다시 해 봐", noSensor: "이 기기에서는 쓸 수 없어", robot: '로봇 목소리', robotHint: 'iPad를 입 가까이 대고, 건반을 누르면서 말해 봐', robotHowl: '삐- 소리가 날 것 같아서 소리를 줄였어', synth: '빙글빙글 신스', k_pitch: '높이', k_thick: '두께', k_bright: '밝기', k_reso: '개성', k_mywa: '와우', k_attack: '시작', k_release: '끝', k_lfoRate: '흔들 빠르기', k_lfoDepth: '흔들 깊이', k_arp: '삐로삐로', k_wave: '모양', k_pat: '순서', w_sawtooth: '톱니', w_square: '네모', w_triangle: '세모', w_sine: '동그라미', p_up: '올라가기', p_down: '내려가기', p_random: '뒤죽박죽', s_reverb: '울림', b_src: '소리의 바탕', b_col: '소리의 색', b_mov: '소리의 움직임', chaos: '엉망진창', resetSound: '원래대로', start: '시작', fxTitle: '목소리 변신', fx_normal: '그대로', fx_robot: '로봇', fx_mouse: '생쥐', fx_bear: '곰', fx_echo: '메아리', fx_reverse: '거꾸로', reset: '처음부터 만들기', resetSure: '한 번 더 누르면 모두 지워져', welcome: '어서 와! 이어서 놀 수 있어', localOnly: '이 기기에만 저장돼', help: '사용법', ok: '알겠어!', langTitle: '언어', tempo: '빠르기', slower: '느리게', faster: '빠르게', tapStop: '한 번 더 누르면 멈춰', recFull: '소리가 너무 많아. 하나 지워 줘', rec: '녹음', play: '연주', song: '노래', hold: '누르면 4번 세고 녹음', holdSub: '목소리, 물건 소리, 뭐든지 OK', mine: '내 소리', mineEmpty: '아직 없어. 마이크를 눌러 봐!', drawer: '소리 서랍', drawerSub: '녹음 안 해도 놀 수 있어', playThis: '이 소리로 연주', listening: '듣고 있어', keep: '테이프에 녹음!', ready: '준비…', recNow: '녹음 중!', cancel: '취소', toSong: '노래 만들기', addRec: '하나 더 녹음', save: '완성! 저장', seno: '하나 둘 셋!', stop: '멈춰', recording: '녹음 중…', nothing: '아무것도 안 들렸어', noMic: '마이크를 쓸 수 없어', again: '다시 눌러 줘', kept: '테이프에 남겼어!', full: '테이프가 꽉 찼어', rackEmpty: '별을 누르면 4번 세고\n2마디를 녹음해', deckEmpty: '아직 테이프가 없어\n"연주"에서 별을 눌러 봐', saved: '저장했어!', saving: '저장 중…', sound: '소리', del: '지우기', muteOn: '소리 끄기', muteOff: '소리 켜기', vol: '크기', back: '뒤로',
     names: { drum: '드럼', mokkin: '실로폰', piano: '피아노', bass: '베이스', frog: '개구리', robot: '로봇', guitar: '기타', trumpet: '트럼펫', organ: '오르간', cat: '고양이', spring: '띠용', laser: '레이저', drop: '물방울', suzu: '방울', maraca: "마라카스" } },
-  uk: { lang: 'Українська', share: "Поділитися з друзями", shareTitle: "Поділися застосунком з друзями", shareHint: "Скануй камерою телефона чи планшета", make: "Створи", syGrab: "Зберегти звук", syGrabOn: "Грай…", syGot: "Звук збережено! Можна грати", words: "Пісня зі слів", wPlace: "Напиши будь-яке улюблене слово", wMake: "Зробити пісню", wFirst: "Касету зроблено з перших 16 літер", wEmpty: "Напиши кілька літер", wHint: "Напиши будь-яке улюблене слово! Наприклад…", wInst: "Інструмент", mood_happy: "Весело", mood_sad: "Сумно", mood_angry: "Сердито", mood_sleepy: "Сонно", doodle: "Малюнок-пісня", ddPlay: "Грати", ddStop: "Стоп", ddClear: "Стерти все", ddClearSure: "Натисни ще раз, щоб стерти", ddTape: "Зробити касети", ddKept: "Касети готові! Слухай у «Пісні»", ddEmpty: "Ще нічого не намальовано", ddErase: "Гумка", ddVoice: "Мій голос", shake: "Струсни й грай", tilt: "Нахил", clap: "Постукай швидкість", clapGo: "Постукай тут 4 рази", clapSet: "Швидкість підібрано!", clapAgain: "Спробуй ще раз", noSensor: "На цьому пристрої не працює", robot: 'Голос робота', robotHint: 'Тримай iPad біля рота, натисни клавішу й говори', robotHowl: 'Почало свистіти, тож я зробив тихіше', synth: 'Крутисинт', k_pitch: 'Висота', k_thick: 'Товщина', k_bright: 'Яскравість', k_reso: 'Дивність', k_mywa: 'Вау', k_attack: 'Початок', k_release: 'Кінець', k_lfoRate: 'Швидкість хвилі', k_lfoDepth: 'Глибина хвилі', k_arp: 'Арпеджіо', k_wave: 'Форма', k_pat: 'Порядок', w_sawtooth: 'Пилка', w_square: 'Квадрат', w_triangle: 'Трикутник', w_sine: 'Кругла', p_up: 'Вгору', p_down: 'Вниз', p_random: 'Навмання', s_reverb: 'Простір', b_src: 'Основа звуку', b_col: 'Колір звуку', b_mov: 'Рух звуку', chaos: 'Мішанина!', resetSound: 'Як було', start: 'Почати', fxTitle: 'Чарівний голос', fx_normal: 'Звичайний', fx_robot: 'Робот', fx_mouse: 'Мишка', fx_bear: 'Ведмідь', fx_echo: 'Луна', fx_reverse: 'Задом наперед', reset: 'Почати спочатку', resetSure: 'Натисни ще раз — і все зітреться', welcome: 'З поверненням! Грай далі', localOnly: 'Зберігається лише на цьому пристрої', help: 'Як грати', ok: 'Зрозуміло!', langTitle: 'Мова', tempo: 'Швидкість', slower: 'Повільніше', faster: 'Швидше', tapStop: 'Натисни ще раз, щоб зупинити', recFull: 'Забагато звуків. Спочатку видали один', rec: 'Запис', play: 'Гра', song: 'Пісня', hold: 'Натисни: рахуємо 4 — і запис', holdSub: 'Голос, звуки — що завгодно!', mine: 'Мої звуки', mineEmpty: 'Ще нічого немає. Натисни мікрофон!', drawer: 'Шухляда звуків', drawerSub: 'Можна грати й без запису', playThis: 'Грати цим звуком', listening: 'Слухаю', keep: 'Запис на касету!', ready: 'Готуйся…', recNow: 'Записую!', cancel: 'Скасувати', toSong: 'Зробити пісню', addRec: 'Записати ще', save: 'Готово! Зберегти', seno: 'Три-чотири!', stop: 'Стоп', recording: 'Записую…', nothing: 'Нічого не чути', noMic: 'Мікрофон недоступний', again: 'Натисни ще раз', kept: 'Записано на касету!', full: 'Касет уже забагато', rackEmpty: 'Натисни зірку: рахуємо до 4,\nпотім записуємо 2 такти', deckEmpty: 'Ще немає касет\nНатисни зірку в «Грі»', saved: 'Збережено!', saving: 'Зберігаю…', sound: 'Звук', del: 'Видалити', muteOn: 'Вимкнути звук', muteOff: 'Увімкнути звук', vol: 'Гучність', back: 'Назад',
+  uk: { lang: 'Українська', oca: "Окарина", ocStart: "Почати грати", ocHint: "Подуй легенько на мікрофон", ocShake: "Потруси — буде вібрато", ocBlow: "Фу", ocNoMic: "Натисни «Фу», щоб грати", ocNotes: "до|ре|мі|фа|соль|ля|сі|до", share: "Поділитися з друзями", shareTitle: "Поділися застосунком з друзями", shareHint: "Скануй камерою телефона чи планшета", make: "Створи", syGrab: "Зберегти звук", syGrabOn: "Грай…", syGot: "Звук збережено! Можна грати", words: "Пісня зі слів", wPlace: "Напиши будь-яке улюблене слово", wMake: "Зробити пісню", wFirst: "Касету зроблено з перших 16 літер", wEmpty: "Напиши кілька літер", wHint: "Напиши будь-яке улюблене слово! Наприклад…", wInst: "Інструмент", mood_happy: "Весело", mood_sad: "Сумно", mood_angry: "Сердито", mood_sleepy: "Сонно", doodle: "Малюнок-пісня", ddPlay: "Грати", ddStop: "Стоп", ddClear: "Стерти все", ddClearSure: "Натисни ще раз, щоб стерти", ddTape: "Зробити касети", ddKept: "Касети готові! Слухай у «Пісні»", ddEmpty: "Ще нічого не намальовано", ddErase: "Гумка", ddVoice: "Мій голос", shake: "Струсни й грай", tilt: "Нахил", clap: "Постукай швидкість", clapGo: "Постукай тут 4 рази", clapSet: "Швидкість підібрано!", clapAgain: "Спробуй ще раз", noSensor: "На цьому пристрої не працює", robot: 'Голос робота', robotHint: 'Тримай iPad біля рота, натисни клавішу й говори', robotHowl: 'Почало свистіти, тож я зробив тихіше', synth: 'Крутисинт', k_pitch: 'Висота', k_thick: 'Товщина', k_bright: 'Яскравість', k_reso: 'Дивність', k_mywa: 'Вау', k_attack: 'Початок', k_release: 'Кінець', k_lfoRate: 'Швидкість хвилі', k_lfoDepth: 'Глибина хвилі', k_arp: 'Арпеджіо', k_wave: 'Форма', k_pat: 'Порядок', w_sawtooth: 'Пилка', w_square: 'Квадрат', w_triangle: 'Трикутник', w_sine: 'Кругла', p_up: 'Вгору', p_down: 'Вниз', p_random: 'Навмання', s_reverb: 'Простір', b_src: 'Основа звуку', b_col: 'Колір звуку', b_mov: 'Рух звуку', chaos: 'Мішанина!', resetSound: 'Як було', start: 'Почати', fxTitle: 'Чарівний голос', fx_normal: 'Звичайний', fx_robot: 'Робот', fx_mouse: 'Мишка', fx_bear: 'Ведмідь', fx_echo: 'Луна', fx_reverse: 'Задом наперед', reset: 'Почати спочатку', resetSure: 'Натисни ще раз — і все зітреться', welcome: 'З поверненням! Грай далі', localOnly: 'Зберігається лише на цьому пристрої', help: 'Як грати', ok: 'Зрозуміло!', langTitle: 'Мова', tempo: 'Швидкість', slower: 'Повільніше', faster: 'Швидше', tapStop: 'Натисни ще раз, щоб зупинити', recFull: 'Забагато звуків. Спочатку видали один', rec: 'Запис', play: 'Гра', song: 'Пісня', hold: 'Натисни: рахуємо 4 — і запис', holdSub: 'Голос, звуки — що завгодно!', mine: 'Мої звуки', mineEmpty: 'Ще нічого немає. Натисни мікрофон!', drawer: 'Шухляда звуків', drawerSub: 'Можна грати й без запису', playThis: 'Грати цим звуком', listening: 'Слухаю', keep: 'Запис на касету!', ready: 'Готуйся…', recNow: 'Записую!', cancel: 'Скасувати', toSong: 'Зробити пісню', addRec: 'Записати ще', save: 'Готово! Зберегти', seno: 'Три-чотири!', stop: 'Стоп', recording: 'Записую…', nothing: 'Нічого не чути', noMic: 'Мікрофон недоступний', again: 'Натисни ще раз', kept: 'Записано на касету!', full: 'Касет уже забагато', rackEmpty: 'Натисни зірку: рахуємо до 4,\nпотім записуємо 2 такти', deckEmpty: 'Ще немає касет\nНатисни зірку в «Грі»', saved: 'Збережено!', saving: 'Зберігаю…', sound: 'Звук', del: 'Видалити', muteOn: 'Вимкнути звук', muteOff: 'Увімкнути звук', vol: 'Гучність', back: 'Назад',
     names: { drum: 'Барабани', mokkin: 'Ксилофон', piano: 'Піаніно', bass: 'Бас', frog: 'Жаба', robot: 'Робот', guitar: 'Гітара', trumpet: 'Труба', organ: 'Орган', cat: 'Кіт', spring: 'Пружина', laser: 'Лазер', drop: 'Крапля', suzu: 'Дзвіночки', maraca: "Маракаси" } }
 };
 var LANGS = ['ja', 'en', 'zh', 'ko', 'uk'];
@@ -620,6 +658,8 @@ var HELP = {
 var HELP_EXTRA = {"ja": {"doodle": [["crayon", "クレヨンを えらんで ボードに えを かこう。いろで がっきが かわるよ"], ["grid", "うえに かくと たかい おと、したに かくと ひくい おと。ひだりから みぎへ じゅんばんに なるよ"], ["play", "「ならす」で えが きょくに なるよ。ならしながら かいても いいよ"], ["tape", "「テープに する」で「きょく」でも つかえるよ"]], "play": [["shake", "「ふって ならす」を おして iPadを ふると、いま えらんでいる おとが なるよ。ほしの ろくおんちゅうなら テープにも はいるよ"], ["tap", "ゆびのマークを 4かい トントンすると、その はやさに なるよ"]], "song": [["tap", "ゆびのマークを 4かい トントンすると、その はやさに なるよ"]], "synth": [["tilt", "「かたむけ」を おして iPadを かたむけると、よこで たかさ、まえうしろで あかるさが かわるよ"]]}, "en": {"doodle": [["crayon", "Pick a crayon and draw on the board. Each colour is a different instrument"], ["grid", "Draw high for high notes and low for low notes. It plays from left to right"], ["play", "\"Play\" turns your picture into music. You can keep drawing while it plays"], ["tape", "\"Make tapes\" puts it into \"Song\""]], "play": [["shake", "Turn on \"Shake to play\" and shake the iPad to play the sound you picked. While the star records, it goes on the tape too"], ["tap", "Tap the finger button 4 times to set the speed"]], "song": [["tap", "Tap the finger button 4 times to set the speed"]], "synth": [["tilt", "Turn on \"Tilt\" and tilt the iPad: sideways changes pitch, forward and back changes brightness"]]}, "zh": {"doodle": [["crayon", "选一支蜡笔在板上画画。颜色不同，乐器就不同"], ["grid", "画在上面是高音，画在下面是低音。从左到右依次演奏"], ["play", "按“播放”，画就变成音乐。一边播放一边画也可以"], ["tape", "按“做成磁带”，就能在“歌曲”里用"]], "play": [["shake", "打开“摇一摇演奏”，摇iPad就会响起现在选的声音。星星录音时也会录进磁带"], ["tap", "在手指按钮上点4下，就会变成那个速度"]], "song": [["tap", "在手指按钮上点4下，就会变成那个速度"]], "synth": [["tilt", "打开“倾斜”，左右倾斜改变音高，前后倾斜改变亮度"]]}, "ko": {"doodle": [["crayon", "크레용을 골라 판에 그림을 그려 봐. 색깔마다 악기가 달라"], ["grid", "위에 그리면 높은 소리, 아래에 그리면 낮은 소리. 왼쪽에서 오른쪽으로 연주돼"], ["play", "\"재생\"을 누르면 그림이 음악이 돼. 재생하면서 그려도 돼"], ["tape", "\"테이프로 만들기\"로 \"노래\"에서도 쓸 수 있어"]], "play": [["shake", "\"흔들어서 연주\"를 켜고 iPad를 흔들면 지금 고른 소리가 울려. 별 녹음 중이면 테이프에도 들어가"], ["tap", "손가락 버튼을 4번 톡톡 누르면 그 빠르기가 돼"]], "song": [["tap", "손가락 버튼을 4번 톡톡 누르면 그 빠르기가 돼"]], "synth": [["tilt", "\"기울이기\"를 켜고 iPad를 기울이면, 옆으로는 높이, 앞뒤로는 밝기가 바뀌어"]]}, "uk": {"doodle": [["crayon", "Вибери крейду й малюй на дошці. Кожен колір — інший інструмент"], ["grid", "Вгорі — високі звуки, внизу — низькі. Грає зліва направо"], ["play", "«Грати» перетворює малюнок на музику. Можна малювати й під час гри"], ["tape", "«Зробити касети» додає її в «Пісню»"]], "play": [["shake", "Увімкни «Струсни й грай» і потруси iPad — залунає вибраний звук. Коли зірка записує, звук потрапить і на касету"], ["tap", "Постукай 4 рази по кнопці з пальцем — і буде така швидкість"]], "song": [["tap", "Постукай 4 рази по кнопці з пальцем — і буде така швидкість"]], "synth": [["tilt", "Увімкни «Нахил» і нахиляй iPad: убік — висота, вперед-назад — яскравість"]]}};
 var HELP_GRAB = {"ja": ["tape", "「おとを とる」を おしてから けんばんを ひくと、その おとが「とったおと」に はいるよ。えんそうや きょくで つかえるよ"], "en": ["tape", "Press \"Keep sound\" and play the keys. The sound goes into your sounds, ready for Play and Song"], "zh": ["tape", "按“收下声音”再弹琴键，这个声音就会放进你的声音里，演奏和歌曲都能用"], "ko": ["tape", "\"소리 담기\"를 누르고 건반을 치면 그 소리가 내 소리에 들어가. 연주와 노래에서 쓸 수 있어"], "uk": ["tape", "Натисни «Зберегти звук» і зіграй на клавішах — звук потрапить у твої звуки для гри й пісні"]};
 Object.keys(HELP_GRAB).forEach(function (l) { HELP[l].synth = (HELP[l].synth || []).concat([HELP_GRAB[l]]); });
+var HELP_OCA = {"ja": [["mic", "マイクの ちかくに「ふーっ」と いきを ふきかけると、オカリナの おとが なるよ。つよく ふくと おおきな おと"], ["ocarina", "あなを ゆびで おさえると、その あなの おとに なるよ（ド・レ・ミ…）"], ["shake", "ふると ゆらゆら（ビブラート）に なるよ"], ["hand", "「ふー」を おしていても なるよ"], ["tape", "「おとを とる」を おしてから ふくと、その おとが「とったおと」に はいるよ"]], "en": [["mic", "Blow at the microphone to play. Blow harder for a louder sound"], ["ocarina", "Cover a hole with your finger to pick its note (C, D, E…)"], ["shake", "Shake it for a wobbly sound (vibrato)"], ["hand", "Holding \"Blow\" plays too"], ["tape", "Press \"Keep sound\" and blow. The sound goes into your sounds"]], "zh": [["mic", "对着麦克风吹气，陶笛就会响。用力吹声音更大"], ["ocarina", "用手指按住一个孔，就会吹出那个孔的音（do、re、mi…）"], ["shake", "摇一摇会有颤音"], ["hand", "按住“呼”也能吹响"], ["tape", "按“收下声音”再吹，声音会放进你的声音里"]], "ko": [["mic", "마이크 가까이에 \"후~\" 하고 불면 오카리나 소리가 나. 세게 불면 큰 소리"], ["ocarina", "구멍을 손가락으로 누르면 그 구멍의 소리가 나 (도・레・미…)"], ["shake", "흔들면 떨리는 소리(비브라토)가 돼"], ["hand", "\"후~\"를 누르고 있어도 소리가 나"], ["tape", "\"소리 담기\"를 누르고 불면 그 소리가 내 소리에 들어가"]], "uk": [["mic", "Подуй на мікрофон — і заграє окарина. Сильніше дмеш — гучніше"], ["ocarina", "Закрий пальцем отвір — і зазвучить його нота (до, ре, мі…)"], ["shake", "Потруси — звук затремтить (вібрато)"], ["hand", "Можна й тримати кнопку «Фу»"], ["tape", "Натисни «Зберегти звук» і подуй — звук потрапить у твої звуки"]]};
+Object.keys(HELP_OCA).forEach(function (l) { HELP[l].oca = HELP_OCA[l]; if (HELP[l].synth) HELP[l].synth = HELP[l].synth.filter(function (it) { return it[0] !== 'robot'; }); });
 var HELP_WORDS = {"ja": [["words", "すきな ことばを いれて「うたに する」を おすと、もじが ひとつずつ おとに なるよ"], ["grid", "あいうえおで おとの たかさが、かきくけこ などで たいこや シャカシャカが かわるよ"], ["sun", "「たのしい」「ねむい」みたいな きもちの ことばが あると、きょくの ふんいきが かわるよ"], ["tape", "「テープに する」で「きょく」でも つかえるよ"]], "en": [["words", "Type any word you like and press \"Make a song\". Each letter becomes a sound"], ["grid", "Vowels set the pitch. Consonants add drums and shakers"], ["sun", "Feeling words like \"happy\" or \"sleepy\" change the mood of the song"], ["tape", "\"Make tapes\" puts it into \"Song\""]], "zh": [["words", "输入你喜欢的词，按“变成歌”，每个字都会变成一个声音"], ["grid", "元音决定音高，辅音会加上鼓声和沙沙声"], ["sun", "有“开心”“困了”这样的心情词，歌的气氛就会变"], ["tape", "按“做成磁带”，就能在“歌曲”里用"]], "ko": [["words", "좋아하는 말을 넣고 \"노래로 만들기\"를 누르면 글자 하나하나가 소리가 돼"], ["grid", "모음으로 높이가, 자음으로 북이나 찰찰 소리가 바뀌어"], ["sun", "\"즐거워\" \"졸려\" 같은 기분 말이 있으면 노래 분위기가 바뀌어"], ["tape", "\"테이프로 만들기\"로 \"노래\"에서도 쓸 수 있어"]], "uk": [["words", "Напиши улюблене слово й натисни «Зробити пісню» — кожна літера стане звуком"], ["grid", "Голосні задають висоту, приголосні додають барабани й шейкер"], ["sun", "Слова-почуття, як «весело» чи «сонно», змінюють настрій пісні"], ["tape", "«Зробити касети» додає її в «Пісню»"]]};
 Object.keys(HELP_WORDS).forEach(function (l) { HELP[l].words = HELP_WORDS[l]; });
 Object.keys(HELP_EXTRA).forEach(function (l) { Object.keys(HELP_EXTRA[l]).forEach(function (k) { HELP[l][k] = (HELP[l][k] || []).concat(HELP_EXTRA[l][k]); }); });
@@ -682,6 +722,8 @@ var IC = {
   fire: 'M24 42c-8 0-13-5-13-12 0-8 7-11 8-20 5 4 6 8 6 11 2-2 3-4 3-7 6 5 9 10 9 16 0 7-5 12-13 12z',
   moon: 'M34 30A14 14 0 0 1 20 10a15 15 0 1 0 14 20zM34 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1z',
   qr: 'M8 8h12v12H8zM28 8h12v12H28zM8 28h12v12H8zM13 13h2v2h-2zM33 13h2v2h-2zM13 33h2v2h-2zM28 28h5v5h-5zM36 36h4v4h-4zM28 38v2M38 28h2',
+  ocarina: 'M14 19c4-6 11-9 19-8 7 1 11 6 11 12s-5 12-14 13c-8 1-14-2-17-7L5 31l1-6 7-1z' + c(22, 21, 1.6) + c(29, 19, 1.6) + c(35, 23, 1.6) + c(27, 28, 1.6),
+  hand: 'M16 26V12a3 3 0 0 1 6 0v12M22 22V9a3 3 0 0 1 6 0v13M28 22v-9a3 3 0 0 1 6 0v13M34 26v-5a3 3 0 0 1 6 0v8c0 9-6 15-14 15s-12-4-15-9l-5-8a3 3 0 0 1 5-3l3 4',
   tap: 'M20 42V20a3 3 0 0 1 6 0v10l8 2a4 4 0 0 1 3 5l-2 5M20 32l-4-3a3 3 0 0 0-4 4l6 9M13 12a9 9 0 0 1 14 0M9 7a15 15 0 0 1 22 0',
   clap: 'M14 38l8-20a3 3 0 0 1 6 2l-3 8M24 32l6-14a3 3 0 0 1 6 2l-7 18c-2 6-9 7-13 3M10 8l3 5M19 4l1 6M28 7l-2 5',
   meter: 'M8 40V32M16 40V26M24 40V20M32 40V14M40 40V8',
@@ -1682,167 +1724,6 @@ function syAllOff() {
 }
 
 
-/* =====================================================================
-   ロボットごえ (real-time vocoder)
-   modulator = microphone, carrier = the synth voices (so every knob
-   still shapes the robot voice). Everything is plain Web Audio nodes:
-   band-pass → rectify → low-pass gives each band's envelope, which then
-   drives the gain of the same band of the carrier. Nothing is recorded.
-   ===================================================================== */
-var RB = { on: false, busy: false, stream: null, src: null, nodes: null, base: 0.55, duck: 1, duckUntil: 0,
-  tonal: 0, tonalBin: -1, loud: 0, calm: 0, lv: 0, warnUntil: 0 };
-var RB_BANDS = 16, RB_LO = 120, RB_HI = 7200;
-function rbCurve(fn) { var n = 2049, c = new Float32Array(n); for (var i = 0; i < n; i++) c[i] = fn(i / (n - 1) * 2 - 1); return c; }
-function rbBuild() {
-  if (RB.nodes) return RB.nodes;
-  var ac = ctx, n = SY.nodes, r = {};
-  var absC = rbCurve(function (x) { return Math.abs(x); });
-  var satC = rbCurve(function (x) { return Math.tanh(3 * Math.max(0, x - 0.08) / 0.92) / Math.tanh(3); });
-  function follower(src, cutoff) {               // |x| → smooth envelope
-    var rect = ac.createWaveShaper(); rect.curve = absC;
-    var lp1 = ac.createBiquadFilter(); lp1.type = 'lowpass'; lp1.frequency.value = cutoff; lp1.Q.value = 0.5;
-    var lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = cutoff; lp2.Q.value = 0.5;
-    src.connect(rect); rect.connect(lp1); lp1.connect(lp2); return lp2;
-  }
-  r.modIn = ac.createGain(); r.modIn.gain.value = 3;                       // mic level into the analysis bank
-  r.modHp = ac.createBiquadFilter(); r.modHp.type = 'highpass'; r.modHp.frequency.value = 90;
-  r.modIn.connect(r.modHp);
-  r.micAn = ac.createAnalyser(); r.micAn.fftSize = 2048; r.micAn.smoothingTimeConstant = 0.5; r.modHp.connect(r.micAn);
-  r.carIn = ac.createGain(); r.carIn.gain.value = 1;                       // synth voices arrive here
-  r.sum = ac.createGain(); r.sum.gain.value = 1;
-  r.bands = [];
-  var ratio = Math.pow(RB_HI / RB_LO, 1 / (RB_BANDS - 1));
-  var bwOct = Math.log(ratio) / Math.LN2, Q = Math.sqrt(Math.pow(2, bwOct)) / (Math.pow(2, bwOct) - 1);
-  for (var i = 0; i < RB_BANDS; i++) {
-    var f = RB_LO * Math.pow(ratio, i);
-    var mb = ac.createBiquadFilter(); mb.type = 'bandpass'; mb.frequency.value = f; mb.Q.value = Q * 1.1;
-    r.modHp.connect(mb);
-    var env = follower(mb, 28);
-    var k = ac.createGain(); k.gain.value = 26 * (1 + i * 0.12);           // more gain for the (quieter) high bands
-    env.connect(k);
-    var cb1 = ac.createBiquadFilter(); cb1.type = 'bandpass'; cb1.frequency.value = f; cb1.Q.value = Q * 1.1;
-    var cb2 = ac.createBiquadFilter(); cb2.type = 'bandpass'; cb2.frequency.value = f; cb2.Q.value = Q * 1.1;
-    var vca = ac.createGain(); vca.gain.value = 0;
-    k.connect(vca.gain);
-    r.carIn.connect(cb1); cb1.connect(cb2); cb2.connect(vca); vca.connect(r.sum);
-    r.bands.push({ mb: mb, cb1: cb1, cb2: cb2, vca: vca, k: k });
-  }
-  // consonants: hiss shaped by the mic's high band, only while a key is held
-  var nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), nd = nb.getChannelData(0);
-  for (var j = 0; j < nd.length; j++) nd[j] = Math.random() * 2 - 1;
-  r.noise = ac.createBufferSource(); r.noise.buffer = nb; r.noise.loop = true; r.noise.start();
-  r.noiseHp = ac.createBiquadFilter(); r.noiseHp.type = 'highpass'; r.noiseHp.frequency.value = 5000;
-  r.noiseVca = ac.createGain(); r.noiseVca.gain.value = 0;
-  r.noiseGate = ac.createGain(); r.noiseGate.gain.value = 0;
-  r.noiseLp = ac.createBiquadFilter(); r.noiseLp.type = 'lowpass'; r.noiseLp.frequency.value = 5000; n.cut.connect(r.noiseLp.detune);   // あかるさ also darkens the hiss
-  r.noise.connect(r.noiseHp); r.noiseHp.connect(r.noiseLp); r.noiseLp.connect(r.noiseVca); r.noiseVca.connect(r.noiseGate); r.noiseGate.connect(r.sum);
-  var mHi = ac.createBiquadFilter(); mHi.type = 'highpass'; mHi.frequency.value = 4500; r.modHp.connect(mHi);
-  var hiEnv = follower(mHi, 40), hiK = ac.createGain(); hiK.gain.value = 9; hiEnv.connect(hiK); hiK.connect(r.noiseVca.gain);
-  var carEnv = follower(r.carIn, 12), carK = ac.createGain(); carK.gain.value = 40;
-  var gateSh = ac.createWaveShaper(); gateSh.curve = satC;               // 0…1: "is a key sounding?"
-  carEnv.connect(carK); carK.connect(gateSh); gateSh.connect(r.noiseGate.gain);
-  // own ceiling: compressor + hard limiter + output cap, then into the synth bus (delay, reverb, comp, limiter)
-  r.comp = ac.createDynamicsCompressor(); r.comp.threshold.value = -26; r.comp.knee.value = 6; r.comp.ratio.value = 4; r.comp.attack.value = 0.003; r.comp.release.value = 0.15;
-  r.make = ac.createGain(); r.make.gain.value = 2.2;
-  r.lim = ac.createDynamicsCompressor(); r.lim.threshold.value = -8; r.lim.knee.value = 0; r.lim.ratio.value = 20; r.lim.attack.value = 0.001; r.lim.release.value = 0.06;
-  r.out = ac.createGain(); r.out.gain.value = 0;                           // robot voice volume (faded, ducked on howling)
-  r.sum.connect(r.comp); r.comp.connect(r.make); r.make.connect(r.lim); r.lim.connect(r.out); r.out.connect(n.bus);
-  r.outAn = ac.createAnalyser(); r.outAn.fftSize = 1024; r.out.connect(r.outAn);
-  RB.nodes = r;
-  return r;
-}
-function rbFade(param, target, dur) {          // explicit ramp: dependable on/off fades in every browser
-  var now = ctx.currentTime, v = param.value;
-  param.cancelScheduledValues(now); param.setValueAtTime(v, now); param.linearRampToValueAtTime(target, now + dur);
-}
-function rbUI() {
-  var b = $('syRobot'), h = $('roboHint');
-  if (b) { b.classList.toggle('on', RB.on); b.setAttribute('aria-pressed', RB.on); }
-  if (h) h.hidden = !RB.on;
-}
-async function robotOn() {
-  if (RB.on || RB.busy) return;
-  if (!syInit()) return;
-  if (FRAMED || !window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { rbNoMic(); return; }
-  RB.busy = true;
-  try {
-    setSession('play-and-record');
-    RB.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
-  } catch (err) {
-    console.warn('robot mic', err); RB.busy = false; setSession('auto'); rbNoMic(); return;
-  }
-  RB.busy = false;
-  if (S.screen !== 'synth' || document.hidden) { rbStopStream(); return; }
-  if (ctx.state !== 'running') { try { await ctx.resume(); } catch (err) {} }
-  var r = rbBuild(), n = SY.nodes, now = ctx.currentTime;
-  RB.src = ctx.createMediaStreamSource(RB.stream); RB.src.connect(r.modIn);
-  n.voiceOut.connect(r.carIn);
-  RB.on = true; RB.base = 0.55; RB.duck = 1; RB.calm = 0; RB.tonal = 0; RB.loud = 0;
-  rbFade(n.dry.gain, 0, 0.2);                                       // synth sound → robot voice
-  rbFade(r.out.gain, RB.base, 0.4);
-  rbUI();
-}
-function robotOff() {
-  if (!RB.on) { rbStopStream(); return; }
-  RB.on = false;
-  var r = RB.nodes, n = SY.nodes, now = ctx.currentTime;
-  rbFade(r.out.gain, 0, 0.15);
-  rbFade(n.dry.gain, 1, 0.3);
-  rbUI();
-  setTimeout(function () {
-    if (RB.on) return;
-    try { n.voiceOut.disconnect(r.carIn); } catch (err) {}
-    rbStopStream();
-  }, 300);
-}
-function rbStopStream() {
-  try { if (RB.src) RB.src.disconnect(); } catch (err) {}
-  if (RB.stream) RB.stream.getTracks().forEach(function (tr) { tr.stop(); });
-  RB.src = null; RB.stream = null;
-  setSession('auto');
-}
-function rbNoMic() {
-  openSheet('<div class="nomic" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="54" fill="#fbf1df"/>' +
-    '<path d="M60 26a12 12 0 0 1 12 12v18a12 12 0 0 1-24 0V38a12 12 0 0 1 12-12zM38 54a22 22 0 0 0 44 0M60 76v12M48 88h24" fill="none" stroke="#3b2312" stroke-width="6" stroke-linecap="round"/>' +
-    '<path d="M28 28l64 64" stroke="#e2412c" stroke-width="8" stroke-linecap="round"/></svg></div>' +
-    '<h2 id="sheetTitle" style="justify-content:center"><span>' + esc(t('noMic')) + '</span></h2>' +
-    '<button class="sheet-ok brass press" data-close="1">' + esc(t('ok')) + '</button>');
-}
-/* howling guard: a frequency that stays loud and peaky in the mic, or a mic that
-   never goes quiet while the robot is talking, pulls the robot volume down at once */
-function rbFrame() {
-  if (!RB.on || !RB.nodes) return;
-  var r = RB.nodes, now = ctx.currentTime;
-  var fb = RB._f || (RB._f = new Float32Array(r.micAn.frequencyBinCount));
-  r.micAn.getFloatFrequencyData(fb);
-  var bw = ctx.sampleRate / r.micAn.fftSize, lo = Math.floor(250 / bw), hi = Math.min(fb.length - 1, Math.floor(6000 / bw));
-  var mx = -200, mi = 0, tot = 0;
-  for (var i = lo; i <= hi; i++) { var v = fb[i]; if (v > mx) { mx = v; mi = i; } tot += Math.pow(10, v / 10); }
-  var near = 0; for (var q = Math.max(lo, mi - 2); q <= Math.min(hi, mi + 2); q++) near += Math.pow(10, fb[q] / 10);
-  var purity = tot > 0 ? near / tot : 0;
-  var tb = RB._t || (RB._t = new Float32Array(r.micAn.fftSize)); r.micAn.getFloatTimeDomainData(tb);
-  var pk = peakOfArr(tb) / 3;                                         // undo the analysis gain
-  RB.lv = Math.max(Math.min(1, pk * 6), RB.lv * 0.82);
-  var b = $('syRobot'); if (b) b.style.setProperty('--lv', RB.lv.toFixed(2));
-  var robotLoud = SY.voices.some(function (vo) { return !vo.off; });
-  // tonal ringing
-  if (mx > -34 && purity > 0.55 && (RB.tonalBin < 0 || Math.abs(mi - RB.tonalBin) <= 2)) RB.tonal++; else RB.tonal = Math.max(0, RB.tonal - 2);
-  RB.tonalBin = mx > -32 ? mi : -1;
-  // a loop that never stops (speech always has gaps)
-  if (robotLoud && pk > 0.08) RB.loud++; else RB.loud = Math.max(0, RB.loud - 4);
-  var howl = RB.tonal > 18 || RB.loud > 360;
-  if (howl) {
-    var hard = RB.tonal > 18;
-    RB.duck = hard ? 0.12 : 0.6; RB.duckUntil = now + 1.6; RB.warnUntil = now + 3;
-    if (hard) RB.base = Math.max(0.35, RB.base - 0.1); RB.calm = 0; RB.tonal = 0; RB.loud = 0;
-    r.out.gain.cancelScheduledValues(now); r.out.gain.setTargetAtTime(RB.base * RB.duck, now, 0.015);
-  } else if (now > RB.duckUntil) {
-    if (RB.duck < 1) { RB.duck = 1; r.out.gain.setTargetAtTime(RB.base, now, 0.6); }
-    if (++RB.calm > 300 && RB.base < 0.8) { RB.base = Math.min(0.8, RB.base + 0.05); RB.calm = 0; r.out.gain.setTargetAtTime(RB.base, now, 0.8); }
-  }
-  var h = $('roboHint'); if (h) h.classList.toggle('warn', now < RB.warnUntil);
-}
-
 /* ---- held keys & arpeggiator ---- */
 function syKeyDown(midi) {
   if (SY.held[midi]) return;
@@ -1962,10 +1843,10 @@ function renderSynth() {
         '<div class="sfx"><button class="sw' + (SY.delay ? ' on' : '') + '" data-sfx="delay" aria-pressed="' + SY.delay + '" aria-label="' + esc(t('fx_echo')) + '"><span class="led"></span>' + sysvg('sDelay', 24, 3.2) + '<span>' + esc(t('fx_echo')) + '</span></button>' +
         '<button class="sw' + (SY.reverb ? ' on' : '') + '" data-sfx="reverb" aria-pressed="' + SY.reverb + '" aria-label="' + esc(t('s_reverb')) + '"><span class="led"></span>' + sysvg('sReverb', 24, 3.2) + '<span>' + esc(t('s_reverb')) + '</span></button>' +
         '<button class="sw' + (BODY.tilt ? ' on' : '') + '" id="tiltBtn" aria-pressed="' + BODY.tilt + '" aria-label="' + esc(t('tilt')) + '"><span class="led"></span>' + svg('tilt', 24, 3.2) + '<span>' + esc(t('tilt')) + '</span></button>' +
-        '<button class="robobtn' + (RB.on ? ' on' : '') + '" id="syRobot" aria-pressed="' + RB.on + '" aria-label="' + esc(t('robot')) + '"><svg class="rface" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M24 4v6M5 19v11M43 19v11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="4" r="2.6" class="rant"/><rect x="9" y="10" width="30" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="3.4"/><circle class="reye" cx="18" cy="21" r="3.8"/><circle class="reye" cx="30" cy="21" r="3.8"/><rect class="rmouth" x="16.5" y="28.5" width="15" height="4" rx="2"/></svg><span>' + esc(t('robot')) + '</span></button></div>' +
+        '</div>' +
       '</div>' +
       '<div class="sblocks">' + syBlock('src', t('b_src'), waveBtns) + syBlock('col', t('b_col')) + syBlock('mov', t('b_mov')) + '</div>' +
-      '<div class="sbottom"><div class="skeybed">' + syKeysHTML() + '<div class="robohint" id="roboHint"' + (RB.on ? '' : ' hidden') + ' role="status"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="8" width="20" height="32" rx="3"/><path d="M4 22c3-3 10-3 13 0-3 4-10 4-13 0zM4 22h13M19 16a8 8 0 0 1 0 12"/></svg><span class="rh-ok">' + esc(t('robotHint')) + '</span><span class="rh-warn">' + esc(t('robotHowl')) + '</span></div></div>' +
+      '<div class="sbottom"><div class="skeybed">' + syKeysHTML() + '</div>' +
         '<div class="sbig"><button class="bigbtn chaos" id="syChaos">' + sysvg('chaos', 30, 4) + '<span>' + esc(t('chaos')) + '</span></button>' +
         '<button class="bigbtn plain" id="syReset">' + sysvg('undo', 30, 4) + '<span>' + esc(t('resetSound')) + '</span></button>' +
         '<button class="bigbtn grab" id="syGrab" aria-pressed="false"><span class="recdot" aria-hidden="true"></span><span>' + esc(t('syGrab')) + '</span></button></div></div>' +
@@ -2022,7 +1903,6 @@ function syBind() {
     syParam(k === 'delay' ? SY.nodes.dWet.gain : SY.nodes.rWet.gain, SY[k] ? (k === 'delay' ? 0.4 : 0.6) : 0);
   }); });
   $('tiltBtn').addEventListener('click', toggleTilt);
-  $('syRobot').addEventListener('click', function () { if (RB.on) robotOff(); else robotOn(); });
   $('syChaos').addEventListener('click', function () { syInit(); syAnimateTo('chaos'); });
   $('syGrab').addEventListener('click', syGrabToggle); syGrabUI();
   $('syReset').addEventListener('click', function () { syInit(); syAnimateTo('reset'); });
@@ -2103,7 +1983,6 @@ function toggleSfx(k) { var b = document.querySelector('[data-sfx="' + k + '"]')
 /* lamps blink with the sound */
 function syFrame() {
   if (S.screen !== 'synth' || !SY.ready) return;
-  rbFrame();
   var n = SY.nodes, now = ctx.currentTime, dt = Math.min(0.1, now - (SY.lastT || now)); SY.lastT = now;
   SY.lfoPhase += dt * syMap('lfoRate', SYV.lfoRate);
   var lv = $('lampLvl'), lf = $('lampLfo'), la = $('lampArp');
@@ -2658,38 +2537,39 @@ function wFrame() {
   if (ci >= 0) { var el = document.querySelector('.wtile[data-ci="' + ci + '"]'); if (el && !el.classList.contains('on')) { el.classList.add('on'); var box = $('wTiles'); if (box && (el.offsetLeft < box.scrollLeft || el.offsetLeft + el.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = el.offsetLeft - box.clientWidth / 3; } }
 }
 
-/* ---------- keep a synth sound as a sample (stays on this device) ---------- */
+/* ---------- keep a played sound as a sample (stays on this device) ---------- */
 var SG = { on: false };
-function syGrabUI() {
-  var b = $('syGrab'); if (!b) return;
-  b.classList.toggle('on', !!SG.on); b.setAttribute('aria-pressed', !!SG.on);
-  b.lastChild.textContent = SG.on ? t('syGrabOn') : t('syGrab');
+function grabUI(id) {
+  var b = $(id); if (!b) return;
+  var on = !!SG.on && SG.btn === id;
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  b.lastChild.textContent = on ? t('syGrabOn') : t('syGrab');
 }
-function syGrabToggle() {
-  if (SG.on) { syGrabStop(); return; }
+function grabToggle(src, id) {
+  if (SG.on) { var same = SG.btn === id; grabStop(false); if (same) return; }
+  if (!src) return;
   if (S.recs.length >= MAX_RECS) { toast(t('recFull')); return; }
-  if (!syInit()) return;
   var sp = ctx.createScriptProcessor(2048, 1, 1), mute = ctx.createGain();
   mute.gain.value = 0;
-  SY.nodes.out.connect(sp); sp.connect(mute); mute.connect(ctx.destination);
-  SG = { on: true, sp: sp, mute: mute, chunks: [], len: 0, heard: -1, sr: ctx.sampleRate };
+  src.connect(sp); sp.connect(mute); mute.connect(ctx.destination);
+  SG = { on: true, btn: id, src: src, sp: sp, mute: mute, chunks: [], len: 0, heard: -1, sr: ctx.sampleRate };
   sp.onaudioprocess = function (e) {
     if (!SG.on || SG.sp !== sp) return;
     var d = e.inputBuffer.getChannelData(0);
     if (SG.heard < 0) { if (peakOfArr(d) < 0.01) return; SG.heard = SG.len; }
     SG.chunks.push(new Float32Array(d)); SG.len += d.length;
-    if (SG.len - SG.heard > SG.sr * 3) setTimeout(syGrabStop, 0);
+    if (SG.len - SG.heard > SG.sr * 3) setTimeout(function () { grabStop(false); }, 0);
   };
-  SG.timer = setTimeout(function () { if (SG.on && SG.sp === sp && SG.heard < 0) syGrabStop(true); }, 15000);
-  syGrabUI();
+  SG.timer = setTimeout(function () { if (SG.on && SG.sp === sp && SG.heard < 0) grabStop(true); }, 15000);
+  grabUI(id);
 }
-function syGrabStop(silent) {
-  if (!SG.on) return;
+function grabStop(silent, onlyId) {
+  if (!SG.on || (onlyId && SG.btn !== onlyId)) return;
   var g = SG; SG = { on: false };
   clearTimeout(g.timer); g.sp.onaudioprocess = null;
-  try { SY.nodes.out.disconnect(g.sp); } catch (e) {}
+  try { g.src.disconnect(g.sp); } catch (e) {}
   try { g.sp.disconnect(); g.mute.disconnect(); } catch (e) {}
-  syGrabUI();
+  grabUI(g.btn);
   if (!g.len) { if (!silent) toast(t('nothing')); return; }
   var all = new Float32Array(g.len), o = 0;
   g.chunks.forEach(function (c) { all.set(c, o); o += c.length; });
@@ -2699,6 +2579,229 @@ function syGrabStop(silent) {
   snd.sr = snd.buffer.sampleRate; snd.orig = snd.buffer.getChannelData(0).slice(); snd.fx = 'normal'; snd._dirty = true;
   S.recs.unshift(snd); S.sel = snd.id;
   persist(); toast(t('syGot'));
+}
+function syGrabUI() { grabUI('syGrab'); }
+function syGrabToggle() { if (!SG.on && !syInit()) return; grabToggle(SY.nodes && SY.nodes.out, 'syGrab'); }
+function syGrabStop(silent) { grabStop(silent, 'syGrab'); }
+function SGget() { return SG; }
+
+/* =====================================================================
+   オカリナ — blow at the mic, cover a hole to pick the note.
+   The mic is only measured (how windy it is) on this device; nothing is
+   recorded, saved or sent. The ocarina's own tone is left out of the
+   measurement, so the speaker cannot keep itself playing.
+   Shake → vibrato. Reverb is on from the start.
+   ===================================================================== */
+var OC_SEMI = [0, 2, 4, 5, 7, 9, 11, 12];
+var OC_COL = ['#e2412c', '#f08a24', '#e8b416', '#5fb34a', '#2fa6a0', '#3f8fe0', '#7a5cc8', '#d0479a'];
+// hole positions on the body (percent): a zigzag that climbs from left to right
+var OC_POS = [[27, 66], [35.5, 34], [44, 66], [52.5, 34], [61, 66], [69.5, 34], [78, 66], [86.5, 34]];
+var OC_BASE = 523.25;                                   // C5, an alto ocarina's low note
+var OC = { nodes: null, live: false, busy: false, stream: null, src: null, an: null, held: [], note: 0,
+  mic: 0, btn: 0, b: 0, floor: 0, calib: 0, vib: 0, reverb: true, micOk: false };
+function ocFreq(i) { return OC_BASE * Math.pow(2, OC_SEMI[i] / 12); }
+function ocNames() { var n = String(t('ocNotes')).split('|'); return n.length === 8 ? n : ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C']; }
+
+function ocBuild() {
+  if (OC.nodes) return OC.nodes;
+  var ac = ctx, n = {}, f = ocFreq(OC.note), now = ac.currentTime;
+  n.amp = ac.createGain(); n.amp.gain.value = 0;
+  n.tone = ac.createBiquadFilter(); n.tone.type = 'lowpass'; n.tone.frequency.value = 1800; n.tone.Q.value = 0.4;
+  n.oscs = [[1, 1], [2, 0.07], [3, 0.025]].map(function (h) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f * h[0]; g.gain.value = h[1];
+    o.connect(g); g.connect(n.tone); o.start(); return { o: o, h: h[0] };
+  });
+  // breath noise, shaped around the note so the ocarina sounds blown
+  var len = ac.sampleRate, nb = ac.createBuffer(1, len, ac.sampleRate), d = nb.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  n.noise = ac.createBufferSource(); n.noise.buffer = nb; n.noise.loop = true;
+  n.nbp = ac.createBiquadFilter(); n.nbp.type = 'bandpass'; n.nbp.frequency.value = f; n.nbp.Q.value = 6;
+  n.ng = ac.createGain(); n.ng.gain.value = 0.16;
+  n.noise.connect(n.nbp); n.nbp.connect(n.ng); n.ng.connect(n.tone); n.noise.start();
+  // vibrato: one LFO into every oscillator's detune (depth set by shaking)
+  n.lfo = ac.createOscillator(); n.lfo.frequency.value = 5.6;
+  n.lfoG = ac.createGain(); n.lfoG.gain.value = 0;
+  n.lfo.connect(n.lfoG); n.oscs.forEach(function (x) { n.lfoG.connect(x.o.detune); }); n.lfo.start();
+  n.tone.connect(n.amp);
+  n.dry = ac.createGain(); n.dry.gain.value = 0.85;
+  n.conv = ac.createConvolver(); n.conv.buffer = irBuffer(ac, 2.6);
+  n.wet = ac.createGain(); n.wet.gain.value = OC.reverb ? 0.45 : 0;
+  n.out = ac.createGain(); n.out.gain.value = 0.6;
+  n.amp.connect(n.dry); n.amp.connect(n.conv); n.conv.connect(n.wet);
+  n.dry.connect(n.out); n.wet.connect(n.out); n.out.connect(master);
+  OC.nodes = n; return n;
+}
+function ocSetNote(i) {
+  if (!(i >= 0 && i < 8)) return;
+  OC.note = i;
+  if (OC.nodes) {
+    var now = ctx.currentTime, f = ocFreq(i), n = OC.nodes;
+    n.oscs.forEach(function (x) { x.o.frequency.setTargetAtTime(f * x.h, now, 0.012); });
+    n.nbp.frequency.setTargetAtTime(f, now, 0.012);
+  }
+  ocNoteUI();
+}
+function ocNoteUI() {
+  var el = $('ocNote'); if (!el) return;
+  el.textContent = ocNames()[OC.note]; el.style.setProperty('--c', OC_COL[OC.note]);
+  var hs = document.querySelectorAll('#s-oca .ochole');
+  for (var i = 0; i < hs.length; i++) {
+    var k = +hs[i].getAttribute('data-hole');
+    hs[i].classList.toggle('down', OC.held.some(function (h) { return h[1] === k; }));
+    hs[i].classList.toggle('cur', k === OC.note);
+  }
+}
+
+/* ---- start / stop (the mic is opened by a tap, and closed whenever you leave) ---- */
+async function ocStart() {
+  if (OC.live || OC.busy || !ensureAudio()) return;
+  ocBuild(); OC.busy = true;
+  bodyPerm('motion');                                   // shake = vibrato (asked once, only on iOS)
+  OC.micOk = false;
+  if (!FRAMED && window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      setSession('play-and-record');
+      // noise suppression would erase the breath itself; echo cancellation keeps the speaker out
+      OC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+      OC.micOk = true;
+    } catch (err) { console.warn('ocarina mic', err); setSession('auto'); }
+  }
+  OC.busy = false;
+  if (S.screen !== 'oca' || document.hidden) { ocStop(); return; }
+  if (OC.micOk) {
+    OC.src = ctx.createMediaStreamSource(OC.stream);
+    OC.an = ctx.createAnalyser(); OC.an.fftSize = 1024; OC.an.smoothingTimeConstant = 0;
+    OC.src.connect(OC.an);
+    OC.floor = 0; OC.calib = 0;
+  } else toast(t('ocNoMic'));
+  OC.live = true; OC.mic = 0;
+  ocUI();
+}
+function ocStop() {
+  grabStop(true, 'ocGrab');
+  OC.live = false; OC.btn = 0; OC.mic = 0; OC.held = [];
+  if (OC.nodes) { OC.nodes.amp.gain.cancelScheduledValues(ctx.currentTime); OC.nodes.amp.gain.setTargetAtTime(0, ctx.currentTime, 0.03); }
+  try { if (OC.src) OC.src.disconnect(); } catch (err) {}
+  if (OC.stream) OC.stream.getTracks().forEach(function (tr) { tr.stop(); });
+  OC.src = null; OC.an = null; OC.stream = null;
+  if (S.screen === 'oca') ocUI();
+}
+function ocUI() {
+  var st = $('ocStart'); if (st) st.hidden = OC.live;
+  var h = $('ocHint'); if (h) h.classList.toggle('nomic', OC.live && !OC.micOk);
+  var r = $('ocRev'); if (r) { r.classList.toggle('on', OC.reverb); r.setAttribute('aria-pressed', OC.reverb); }
+  ocNoteUI(); grabUI('ocGrab');
+}
+function ocToggleReverb() {
+  OC.reverb = !OC.reverb;
+  if (OC.nodes) OC.nodes.wet.gain.setTargetAtTime(OC.reverb ? 0.45 : 0, ctx.currentTime, 0.08);
+  ocUI();
+}
+
+/* ---- breath: how much wind is in the mic, leaving out the ocarina's own notes ---- */
+function ocMicLevel() {
+  if (!OC.an) return 0;
+  var an = OC.an, fb = OC._f || (OC._f = new Float32Array(an.frequencyBinCount));
+  an.getFloatFrequencyData(fb);
+  var hz = ctx.sampleRate / an.fftSize, lo = Math.max(1, Math.round(80 / hz)), hi = Math.min(fb.length - 1, Math.round(5000 / hz));
+  var f0 = ocFreq(OC.note), sum = 0, cnt = 0;
+  for (var i = lo; i <= hi; i++) {
+    var fr = i * hz, near = false;
+    for (var h = 1; h <= 4 && !near; h++) if (Math.abs(fr - f0 * h) < hz * 3.5) near = true;
+    if (near) continue;
+    var v = fb[i]; if (!(v > -160)) v = -160;
+    sum += Math.pow(10, v / 10); cnt++;
+  }
+  var e = cnt ? sum / cnt : 0;
+  if (OC.calib < 20) { OC.floor = OC.floor ? Math.min(OC.floor, e) * 0.5 + Math.max(OC.floor, e) * 0.5 : e; OC.calib++; return 0; }
+  var floor = Math.max(OC.floor, 1e-11);
+  var db = 10 * Math.log10((e + 1e-14) / floor);
+  var lvl = Math.max(0, Math.min(1, (db - 14) / 18));
+  if (lvl === 0) OC.floor = OC.floor * 0.995 + Math.min(e, OC.floor * 4) * 0.005;   // follow a changing room, slowly
+  return lvl;
+}
+function ocFrame() {
+  if (!OC.nodes || S.screen !== 'oca') return;
+  var n = OC.nodes, now = ctx.currentTime;
+  var m = OC.live ? ocMicLevel() : 0;
+  OC.mic = m > OC.mic ? OC.mic + (m - OC.mic) * 0.5 : OC.mic + (m - OC.mic) * 0.3;
+  var b = OC.live ? Math.max(OC.mic, OC.btn) : 0;
+  OC.b = b;
+  var amp = b < 0.02 ? 0 : 0.25 + 0.75 * Math.pow(b, 1.2);
+  n.amp.gain.setTargetAtTime(amp, now, b > 0.02 ? 0.025 : 0.05);
+  n.tone.frequency.setTargetAtTime(1100 + 2600 * b, now, 0.05);
+  n.ng.gain.setTargetAtTime(0.08 + 0.18 * b, now, 0.05);
+  OC.vib *= 0.985;
+  n.lfoG.gain.setTargetAtTime(OC.vib * 48, now, 0.06);
+  n.lfo.frequency.setTargetAtTime(5.4 + OC.vib * 1.6, now, 0.1);
+  n.oscs.forEach(function (x) { x.o.detune.setTargetAtTime(14 * b, now, 0.05); });
+  var body = $('ocBody');
+  if (body) { body.style.setProperty('--b', b.toFixed(2)); body.style.setProperty('--v', OC.vib.toFixed(2)); body.classList.toggle('sing', b > 0.02); }
+}
+window.addEventListener('devicemotion', function (ev) {
+  if (S.screen !== 'oca' || !OC.live) return;
+  var a = ev.acceleration, mag;
+  if (a && a.x !== null) mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+  else {
+    var ag = ev.accelerationIncludingGravity; if (!ag || ag.x === null) return;
+    if (!OC.g) OC.g = [ag.x, ag.y, ag.z];
+    for (var i = 0; i < 3; i++) OC.g[i] = OC.g[i] * 0.9 + [ag.x, ag.y, ag.z][i] * 0.1;
+    var dx = ag.x - OC.g[0], dy = ag.y - OC.g[1], dz = ag.z - OC.g[2]; mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+  var v = Math.max(0, Math.min(1, (mag - 1.5) / 9));
+  if (v > OC.vib) OC.vib = OC.vib + (v - OC.vib) * 0.5;
+});
+
+/* ---- screen ---- */
+function renderOca() {
+  var names = ocNames();
+  var shape = '<svg class="ocshape" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><radialGradient id="ocClay" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#e9a066"/><stop offset=".55" stop-color="#c46a32"/><stop offset="1" stop-color="#7c3a17"/></radialGradient></defs>' +
+    '<path d="M30 40 L6 34 Q1 33 1 38 L1 52 Q1 57 6 56 L30 56 Q40 92 112 95 Q196 96 198 52 Q196 6 112 5 Q42 7 30 40z" fill="url(#ocClay)"/>' +
+    '<path d="M40 30 Q70 10 120 12" fill="none" stroke="rgba(255,240,220,.45)" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="26" y="40" width="12" height="9" rx="2" fill="#3b1a08" opacity=".75"/></svg>';
+  $('s-oca').innerHTML =
+    '<div class="ocmain">' +
+      '<div class="octop"><div class="ocnote" id="ocNote" aria-live="polite"></div>' +
+        '<p class="ochint" id="ocHint"><span class="oh-mic">' + svg('mic', 22, 3.6) + esc(t('ocHint')) + '</span><span class="oh-btn">' + esc(t('ocNoMic')) + '</span><span class="oh-shake">' + svg('shake', 22, 3.2) + esc(t('ocShake')) + '</span></p></div>' +
+      '<div class="ocstage"><div class="ocbody" id="ocBody">' + shape +
+        '<button class="ocblow press" id="ocBlow" aria-label="' + esc(t('ocBlow')) + '"><span>' + esc(t('ocBlow')) + '</span><i class="ocwind" aria-hidden="true"></i></button>' +
+        OC_POS.map(function (p, i) {
+          return '<button class="ochole" data-hole="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;--c:' + OC_COL[i] + '" aria-label="' + esc(names[i]) + '"><b>' + esc(names[i]) + '</b></button>';
+        }).join('') +
+      '</div>' +
+      '<div class="sstart octstart" id="ocStart"' + (OC.live ? ' hidden' : '') + '><button class="seno brass press" id="ocGo"><div class="disc">' + PLAY_SVG + '</div><span>' + esc(t('ocStart')) + '</span></button></div></div>' +
+    '</div>' +
+    '<div class="ocside">' +
+      '<button class="sw ocsw' + (OC.reverb ? ' on' : '') + '" id="ocRev" aria-pressed="' + OC.reverb + '"><span class="led"></span>' + sysvg('sReverb', 24, 3.2) + '<span>' + esc(t('s_reverb')) + '</span></button>' +
+      '<button class="bigbtn grab" id="ocGrab" aria-pressed="false"><span class="recdot" aria-hidden="true"></span><span>' + esc(t('syGrab')) + '</span></button>' +
+    '</div>';
+  $('ocGo').addEventListener('click', ocStart);
+  $('ocRev').addEventListener('click', ocToggleReverb);
+  $('ocGrab').addEventListener('click', function () {
+    if (!OC.live) { ocStart(); return; }
+    grabToggle(OC.nodes.out, 'ocGrab');
+  });
+  var body = $('ocBody');
+  body.addEventListener('pointerdown', function (ev) {
+    var el = ev.target.closest('.ochole, .ocblow'); if (!el) return;
+    ev.preventDefault();
+    if (!OC.live) { ocStart(); }
+    try { body.setPointerCapture(ev.pointerId); } catch (err) {}
+    if (el.classList.contains('ocblow')) { OC.blowId = ev.pointerId; OC.btn = 0.8; el.classList.add('down'); return; }
+    var k = +el.getAttribute('data-hole');
+    OC.held = OC.held.filter(function (h) { return h[0] !== ev.pointerId; }); OC.held.push([ev.pointerId, k]);
+    ocSetNote(k);
+  });
+  var up = function (ev) {
+    if (ev.pointerId === OC.blowId) { OC.blowId = null; OC.btn = 0; var bl = $('ocBlow'); if (bl) bl.classList.remove('down'); }
+    var had = OC.held.length;
+    OC.held = OC.held.filter(function (h) { return h[0] !== ev.pointerId; });
+    if (had !== OC.held.length) { if (OC.held.length) ocSetNote(OC.held[OC.held.length - 1][1]); else ocNoteUI(); }
+  };
+  body.addEventListener('pointerup', up); body.addEventListener('pointercancel', up); body.addEventListener('lostpointercapture', up);
+  ocUI();
 }
 
 /* ---------- export ---------- */
@@ -2747,7 +2850,7 @@ function toast(msg) { var el = $('toast'); el.textContent = msg; el.classList.ad
 function waveHTML(peaks, max) { return '<div class="wave" aria-hidden="true">' + peaks.slice(0, max || 22).map(function (p) { return '<i style="height:' + Math.round(4 + p * 24) + 'px"></i>'; }).join('') + '</div>'; }
 function badge(s, size) { return '<div class="badge" style="background:' + s.color + '">' + svg(s.icon, size || 28) + '</div>'; }
 
-var MAKE_TOOLS = [['rec', 'mic'], ['synth', 'keys'], ['doodle', 'crayon'], ['words', 'words']];
+var MAKE_TOOLS = [['rec', 'mic'], ['synth', 'keys'], ['oca', 'ocarina'], ['doodle', 'crayon'], ['words', 'words']];
 var lastMake = 'rec';
 function renderNav() {
   var arrow = '<svg class="arrow" width="30" height="18" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h26M22 4l6 6-6 6"/></svg>';
@@ -2774,6 +2877,7 @@ function renderRec() {
       '<button class="mic brass" id="micBtn" aria-label="' + esc(t('hold')) + '"><div class="core">' + svg('mic', 96, 3.2) + '</div></button><div class="cnum mic-num" id="micCount" aria-live="assertive"></div></div>' +
       '<div class="entries"><button class="synth-entry press" data-go="synth"><span class="se-face"><span class="se-knob" aria-hidden="true"><span class="kptr"></span></span><span class="se-ring" aria-hidden="true"></span></span><span class="se-lab">' + esc(t('synth')) + '</span></button>' +
       '<button class="synth-entry press" data-go="doodle"><span class="se-face de-face" aria-hidden="true"><svg viewBox="0 0 60 60" width="100%" height="100%"><path d="M8 40c6-14 10-14 14 0s8 14 12-4 8-16 18-6" fill="none" stroke="#3f8fe0" stroke-width="5" stroke-linecap="round"/><path d="M8 22c8-6 14 2 22-4s12-8 22-2" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#e8a90c"/></svg></span><span class="se-lab">' + esc(t('doodle')) + '</span></button>' +
+      '<button class="synth-entry press" data-go="oca"><span class="se-face oc-face" aria-hidden="true"><svg viewBox="0 0 48 48" width="70%" height="70%"><path d="M14 19c4-6 11-9 19-8 7 1 11 6 11 12s-5 12-14 13c-8 1-14-2-17-7L5 31l1-6 7-1z" fill="#c46a32" stroke="#5a2a10" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="21" r="2.2" fill="#3b1a08"/><circle cx="29" cy="19" r="2.2" fill="#3b1a08"/><circle cx="35" cy="23" r="2.2" fill="#3b1a08"/><circle cx="27" cy="28" r="2.2" fill="#3b1a08"/></svg></span><span class="se-lab">' + esc(t('oca')) + '</span></button>' +
       '<button class="synth-entry press" data-go="words"><span class="se-face we-face" aria-hidden="true"><span class="we-a">あ</span><span class="we-b">A</span><svg viewBox="0 0 48 48" width="40%" height="40%" fill="none" stroke="#e2412c" stroke-width="5" stroke-linecap="round"><path d="M18 34V12l16-4v22"/><circle cx="14" cy="34" r="5"/><circle cx="30" cy="30" r="5"/></svg></span><span class="se-lab">' + esc(t('words')) + '</span></button></div></div>' +
       '<div class="meter" id="meter" aria-hidden="true">' + new Array(15).join('<i></i>') + '</div>' +
       '<div style="text-align:center"><div class="mic-label" id="micLabel">' + esc(t('hold')) + '</div><div class="muted-text" style="margin-top:4px">' + esc(t('holdSub')) + '</div></div>' +
@@ -2926,12 +3030,13 @@ function toggleSong() {
 }
 
 function go(screen) {
-  if (['rec', 'play', 'song', 'synth', 'doodle', 'words'].indexOf(screen) < 0) return;
+  if (['rec', 'play', 'song', 'synth', 'oca', 'doodle', 'words'].indexOf(screen) < 0) return;
   if (screen !== 'words') W.playing = false;
   if (screen !== 'doodle') DD.playing = false;
   if (screen === 'synth') BODY.ref = null;
   if (S.screen === 'rec' && screen !== 'rec') releaseMic();
-  if (S.screen === 'synth' && screen !== 'synth') { syAllOff(); robotOff(); }
+  if (S.screen === 'synth' && screen !== 'synth') syAllOff();
+  if (S.screen === 'oca' && screen !== 'oca') ocStop();
   cancelTake();
   if (S.screen === 'synth' && screen !== 'synth') syGrabStop(true);
   if (MAKE_TOOLS.some(function (m) { return m[0] === screen; })) lastMake = screen;
@@ -2943,11 +3048,12 @@ function go(screen) {
 function renderAll() {
   renderNav();
   if (S.screen === 'synth') syAllOff();
-  ['rec', 'play', 'song', 'synth', 'doodle', 'words'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
+  ['rec', 'play', 'song', 'synth', 'oca', 'doodle', 'words'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
   if (S.screen === 'rec') renderRec();
   if (S.screen === 'play') renderPlay();
   if (S.screen === 'song') renderSong();
   if (S.screen === 'synth') renderSynth();
+  if (S.screen === 'oca') renderOca();
   if (S.screen === 'doodle') { DD.playing = false; renderDoodle(); }
   if (S.screen === 'words') { W.playing = false; renderWords(); }
 }
@@ -3043,14 +3149,14 @@ document.addEventListener('click', function () { persist(); });
 document.addEventListener('input', function () { persist(); });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('overlay').hidden) closeSheet(); });
 window.addEventListener('pagehide', releaseMic);
-window.addEventListener('pagehide', function () { robotOff(); rbStopStream(); });
+window.addEventListener('pagehide', function () { ocStop(); });
 window.addEventListener('resize', function () { if (S.screen === 'doodle') { clearTimeout(DD.rt); DD.rt = setTimeout(ddSize, 150); } });
-document.addEventListener('visibilitychange', function () { if (document.hidden) { syGrabStop(true); syAllOff(); robotOff(); rbStopStream(); DD.playing = false; W.playing = false; if (S.screen === 'words') wUI(); if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { syGrabStop(true); syAllOff(); ocStop(); DD.playing = false; W.playing = false; if (S.screen === 'words') wUI(); if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
 
 /* ---------- animation loop ---------- */
 var lastStep = -2;
 function frame() {
-  syFrame(); ddFrame(); wFrame();
+  syFrame(); ocFrame(); ddFrame(); wFrame();
   if (S.screen === 'rec') {
     updateMicUI(false);
     var mt = $('meter');
@@ -3120,7 +3226,7 @@ if (location.protocol === 'file:' || (location.hash === '#debug' && /^(localhost
   DBG.state = S; DBG.go = go; DBG.hitPad = hitPad; DBG.starPress = starPress; DBG.addTrack = addTrack; DBG.renderAll = function () { renderAll(); }; Object.defineProperty(DBG, 'take', { get: function () { return take; } }); DBG.curStep = curStep; DBG.saveSong = saveSong;
   Object.defineProperty(DBG, 'T0', { get: function () { return T0; } });
   Object.defineProperty(DBG, 'master', { get: function () { return master; } });
-  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.syGrabToggle = syGrabToggle; DBG.syGrabStop = syGrabStop; DBG.SG = function () { return SG; }; DBG.W = W; DBG.wBuild = wBuild; DBG.RB = RB; DBG.robotOn = robotOn; DBG.robotOff = robotOff; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
+  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.syGrabToggle = syGrabToggle; DBG.syGrabStop = syGrabStop; DBG.SG = SGget; DBG.grabToggle = grabToggle; DBG.grabStop = grabStop; DBG.W = W; DBG.wBuild = wBuild; DBG.OC = OC; DBG.ocSetNote = ocSetNote; DBG.ocStart = ocStart; DBG.ocStop = ocStop; DBG.ocMicLevel = ocMicLevel; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
   window.__okDebug = DBG;
 }
 
