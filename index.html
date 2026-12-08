@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-31blWBl4uEzVc4sYLls4/wdM6tvVhO+ePcvfWS8Q4VE='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fs3bz5/ZZzLNgEO4SWneE08dO4UakarqI+H+3tVppno='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -758,7 +758,7 @@ function ensureAudio() {
   if (!ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) { toast(t('noMic')); return null; }
-    ctx = new AC();
+    try { ctx = new AC({ latencyHint: 'balanced' }); } catch (err) { ctx = new AC(); }   // a little more buffer: fewer pops on small speakers/phones
     master = ctx.createGain(); master.gain.value = 0.8;
     outChain(ctx, master, ctx.destination);
     liveBus = ctx.createGain(); liveBus.gain.value = 1; liveBus.connect(master);
@@ -2598,7 +2598,7 @@ var OC_COL = ['#e2412c', '#f08a24', '#e8b416', '#5fb34a', '#2fa6a0', '#3f8fe0', 
 var OC_POS = [[27, 66], [35.5, 34], [44, 66], [52.5, 34], [61, 66], [69.5, 34], [78, 66], [86.5, 34]];
 var OC_BASE = 523.25;                                   // C5, an alto ocarina's low note
 var OC = { nodes: null, live: false, busy: false, stream: null, src: null, an: null, held: [], note: 0,
-  mic: 0, btn: 0, b: 0, floor: 0, calib: 0, vib: 0, reverb: true, micOk: false };
+  mic: 0, btn: 0, b: 0, floor: 0, calib: 0, vib: 0, reverb: true, micOk: false, open: false, lowT: 0, tSw: 0, ampv: 0, force: null };
 function ocFreq(i) { return OC_BASE * Math.pow(2, OC_SEMI[i] / 12); }
 function ocNames() { var n = String(t('ocNotes')).split('|'); return n.length === 8 ? n : ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C']; }
 
@@ -2662,8 +2662,9 @@ async function ocStart() {
   if (!FRAMED && window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try {
       setSession('play-and-record');
-      // noise suppression would erase the breath itself; echo cancellation keeps the speaker out
-      OC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+      // all processing off: noise suppression would erase the breath, and echo cancellation makes phones
+      // switch to call mode, which chops up the speaker sound (the ocarina's own tone is left out in ocMicLevel)
+      OC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       OC.micOk = true;
     } catch (err) { console.warn('ocarina mic', err); setSession('auto'); }
   }
@@ -2680,7 +2681,7 @@ async function ocStart() {
 }
 function ocStop() {
   grabStop(true, 'ocGrab');
-  OC.live = false; OC.btn = 0; OC.mic = 0; OC.held = [];
+  OC.live = false; OC.btn = 0; OC.mic = 0; OC.held = []; OC.open = false; OC.lowT = 0; OC.ampv = 0;
   if (OC.nodes) { OC.nodes.amp.gain.cancelScheduledValues(ctx.currentTime); OC.nodes.amp.gain.setTargetAtTime(0, ctx.currentTime, 0.03); }
   try { if (OC.src) OC.src.disconnect(); } catch (err) {}
   if (OC.stream) OC.stream.getTracks().forEach(function (tr) { tr.stop(); });
@@ -2708,7 +2709,7 @@ function ocMicLevel() {
   var f0 = ocFreq(OC.note), sum = 0, cnt = 0;
   for (var i = lo; i <= hi; i++) {
     var fr = i * hz, near = false;
-    for (var h = 1; h <= 4 && !near; h++) if (Math.abs(fr - f0 * h) < hz * 3.5) near = true;
+    for (var h = 1; h <= 8 && !near; h++) if (Math.abs(fr - f0 * h) < hz * 4) near = true;
     if (near) continue;
     var v = fb[i]; if (!(v > -160)) v = -160;
     sum += Math.pow(10, v / 10); cnt++;
@@ -2724,12 +2725,19 @@ function ocMicLevel() {
 function ocFrame() {
   if (!OC.nodes || S.screen !== 'oca') return;
   var n = OC.nodes, now = ctx.currentTime;
-  var m = OC.live ? ocMicLevel() : 0;
+  var m = OC.live ? (OC.force !== null ? OC.force : ocMicLevel()) : 0;
   OC.mic = m > OC.mic ? OC.mic + (m - OC.mic) * 0.5 : OC.mic + (m - OC.mic) * 0.3;
   var b = OC.live ? Math.max(OC.mic, OC.btn) : 0;
   OC.b = b;
-  var amp = b < 0.02 ? 0 : 0.25 + 0.75 * Math.pow(b, 1.2);
-  n.amp.gain.setTargetAtTime(amp, now, b > 0.02 ? 0.025 : 0.05);
+  // the sound opens at a clear breath, then stays open until the breath is really gone (no stuttering near the edge);
+  // the louder we are, the more the mic must hear to keep us going, so our own speaker cannot hold the sound open
+  var tms = performance.now();
+  if (!OC.open) { if (b > 0.07 && tms - OC.tSw > 250) { OC.open = true; OC.lowT = 0; OC.tSw = tms; } }
+  else if (b < 0.03 + 0.08 * OC.ampv) { if (!OC.lowT) OC.lowT = tms; else if (tms - OC.lowT > 200 && tms - OC.tSw > 350) { OC.open = false; OC.tSw = tms; } }
+  else OC.lowT = 0;
+  var amp = OC.open ? 0.25 + 0.75 * Math.pow(Math.max(b, 0.05), 1.2) : 0;
+  OC.ampv = amp;
+  n.amp.gain.setTargetAtTime(amp, now, OC.open ? 0.03 : 0.09);
   n.tone.frequency.setTargetAtTime(1100 + 2600 * b, now, 0.05);
   n.ng.gain.setTargetAtTime(0.08 + 0.18 * b, now, 0.05);
   OC.vib *= 0.985;
@@ -2737,7 +2745,7 @@ function ocFrame() {
   n.lfo.frequency.setTargetAtTime(5.4 + OC.vib * 1.6, now, 0.1);
   n.oscs.forEach(function (x) { x.o.detune.setTargetAtTime(14 * b, now, 0.05); });
   var body = $('ocBody');
-  if (body) { body.style.setProperty('--b', b.toFixed(2)); body.style.setProperty('--v', OC.vib.toFixed(2)); body.classList.toggle('sing', b > 0.02); }
+  if (body) { body.style.setProperty('--b', b.toFixed(2)); body.style.setProperty('--v', OC.vib.toFixed(2)); body.classList.toggle('sing', OC.open); }
 }
 window.addEventListener('devicemotion', function (ev) {
   if (S.screen !== 'oca' || !OC.live) return;
