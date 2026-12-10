@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t0FYom0z/JM/1xIcAGcCEKzNxi+1cY88S4MmYB2VTSM='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oc9ZbKMI9DZk6zIEzRyAQ/ACq2smcUxQUF+qr9byse8='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -551,6 +551,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
 @media (max-width:390px){header{gap:2px!important}.tool{width:28px!important;height:28px!important}.tool svg{width:18px;height:18px}.makegrp .tools{gap:0!important}.globe,#helpBtn{width:34px!important;height:34px!important}}
 @media (max-width:430px){.step:not(.makegrp) span:last-child:not(.n){display:none}.step.on{padding-right:4px}.tool{width:31px;height:31px}
   header{gap:3px}.step{padding:0 7px 0 3px}.step.on{padding-right:9px}.synthstep{padding:0 5px;margin-left:1px}.synthstep svg{width:22px;height:22px}.globe{width:36px;height:36px;flex-shrink:0}.globe svg{width:22px;height:22px}}
+@media (max-width:1100px) and (min-width:761px){.tool{width:34px;height:34px}.tool svg{width:21px;height:21px}.mklab{display:none}.mkmain{padding:0 0 0 4px}}
+@media (max-width:960px) and (min-width:761px){.step:not(.makegrp) span:last-child:not(.n){display:none}}
+@media (max-width:380px){.tool{width:25px!important;height:28px!important}.tool svg{width:17px;height:17px}.step{padding:0 4px 0 2px!important}.step .n{margin:0!important}header .arrow{width:18px}.globe,#helpBtn{width:32px!important;height:32px!important}}
 @media (orientation:landscape) and (max-height:520px){
   #s-oca{flex-direction:row;gap:10px}#s-oca .ocside{flex:0 0 24%;flex-direction:column}#s-oca .ocside .sw{height:44px}#s-oca .ocside .bigbtn{min-height:48px;font-size:14px}
   #s-oca .octop{gap:10px}#s-oca .ocnote{height:44px;font-size:24px;border-radius:12px}#s-oca .ochint{font-size:12px;gap:0}#s-oca .ochint svg{width:16px;height:16px}#s-oca .ocstage{padding:4px}
@@ -591,6 +594,63 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
   #s-synth .cheek{display:block;flex-basis:8px}
   #s-synth{--ks:clamp(28px,min(5.4vw,9.6vh),60px)}
 }
+
+/* ---------- handbell ---------- */
+#s-bell{gap:20px}
+.blmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.blstage{--c:#e2412c;flex:1;min-height:0;position:relative;border-radius:26px;background:var(--c);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 58%,color-mix(in srgb,var(--c) 72%,#000) 100%);display:flex;align-items:center;justify-content:center;gap:4%;padding:10px 10px 40px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2);overflow:hidden;transition:background .25s}
+.blbell{--c:#3b2312;flex:0 0 auto;width:min(36%,46vh,300px);background:none;border:0;padding:0;cursor:pointer;touch-action:none}.blbell svg{display:block}
+.blbell svg{width:100%;height:100%;transform-origin:50% 10%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.blbell.swing svg{animation:blswing .8s ease-out}
+@keyframes blswing{0%{transform:rotate(0)}12%{transform:rotate(-24deg)}36%{transform:rotate(15deg)}60%{transform:rotate(-7deg)}82%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+.blname{font-size:clamp(52px,13vmin,150px);font-weight:800;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.25);white-space:nowrap;line-height:1}
+.blhint{position:absolute;left:10px;right:10px;bottom:10px;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:800;font-size:clamp(13px,1.8vw,18px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.blhint svg{flex-shrink:0}
+.blkwrap{flex:0 0 auto;overflow-x:auto;overflow-y:hidden;border-radius:14px;background:#2a1a10;padding:6px 4px 4px;-webkit-overflow-scrolling:touch}
+.blkeys{position:relative;display:flex;height:clamp(96px,19vh,160px);min-width:max(100%,640px)}
+.blk{border:0;padding:0 0 10px;margin:0;font-weight:800;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation}
+.blk b{pointer-events:none;white-space:nowrap}
+.blk.w{flex:1;margin:0 1px;border-radius:0 0 10px 10px;background:#fbf1df;color:#3b2312;font-size:13px;box-shadow:inset 0 -7px 0 var(--c)}
+.blk.b{position:absolute;top:0;width:4.4%;height:60%;z-index:1;border-radius:0 0 8px 8px;background:#1d120b;color:#fbf1df;font-size:10px;box-shadow:inset 0 -6px 0 var(--c)}
+.blk.on{background:var(--c);color:#fff;box-shadow:inset 0 0 0 3px #fff}
+.blside .blshake{min-height:84px;font-size:clamp(16px,2vw,22px)}
+.blside .blshake.on{background:#ffd66b;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3),0 0 0 4px #fff3c4,0 0 26px #ffd66b}
+.blc{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.blctop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.blsong{height:auto!important;min-height:52px;padding:6px 14px!important}.blsong b{font-size:16px}
+.blchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;min-width:0}
+.blchl{color:#f6dc95;font-weight:800;font-size:14px;margin-right:4px}
+.blchip{padding:3px 11px;border-radius:13px;background:var(--c);color:#fff;font-weight:800;font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.blcstage{flex:1;min-height:0;display:flex;gap:14px}
+.blcard{flex:2;min-width:0;border-radius:26px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.22);transition:background .15s}
+.blcard b{font-size:clamp(64px,17vmin,200px);line-height:1;text-shadow:0 5px 0 rgba(0,0,0,.25);white-space:nowrap}
+.blcard b.blmsg{font-size:clamp(36px,8vmin,90px)}
+.blcard small{font-size:clamp(16px,2.4vmin,26px);opacity:.9}
+.blcard.next{flex:1;opacity:.8}.blcard.next b{font-size:clamp(34px,8vmin,96px)}
+.blcard.hit{animation:bump .22s ease-out}
+.blbar{flex:0 0 10px;border-radius:5px;background:rgba(0,0,0,.3);overflow:hidden}.blbar i{display:block;height:100%;width:0;background:#ffd66b;transition:width .2s}
+.bltempo{display:flex;align-items:center;gap:8px}.bltempo .sw{flex:0 0 52px;height:52px;justify-content:center;font-size:26px;padding:0}
+.bltempo span{flex:1;display:flex;flex-direction:column;align-items:center;color:#f6dc95;font-weight:800;line-height:1.1}.bltempo b{font-size:24px}.bltempo small{font-size:12px}
+@media (orientation:portrait),(max-width:760px){
+  #s-bell{flex-direction:column;gap:10px}
+  #s-bell .blside{flex:0 0 auto;flex-direction:row;flex-wrap:wrap;gap:8px}
+  #s-bell .blside>*{flex:1 1 30%;min-width:0}
+  #s-bell .blside .sw{height:48px;font-size:13px;padding:0 8px}
+  #s-bell .blside .bigbtn{min-height:48px;flex-basis:44%;font-size:15px}
+  #s-bell .blside .blshake{flex-basis:100%;min-height:60px;font-size:18px}
+  #s-bell .occyc{flex-direction:column;justify-content:center!important;gap:1px;line-height:1.1}#s-bell .occyc b{font-size:13px;padding:0 8px}#s-bell .ocsw{font-size:12px!important}
+  .blbell{width:min(40%,30vh)}.blname{font-size:clamp(44px,15vw,90px)}
+  #s-bell .bltempo{flex-basis:100%}
+  .blcstage{flex-direction:column}.blcard.next{flex:0 0 28%}
+  .blhint{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #s-bell{flex-direction:row;gap:10px}
+  #s-bell .blside{flex:0 0 24%;flex-direction:column;gap:6px}
+  #s-bell .blside .sw{height:40px}#s-bell .blside .bigbtn{min-height:42px;font-size:14px}#s-bell .blside .blshake{min-height:50px}
+  .blkeys{height:80px}.blstage{padding-bottom:30px}.blhint{font-size:12px;bottom:6px}
+  .bltempo .sw{flex-basis:40px;height:40px}
+}
 </style>
 </head>
 <body class="walnut">
@@ -609,6 +669,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border:0;border-radiu
     <section class="screen" id="s-song"></section>
     <section class="screen" id="s-synth"></section>
     <section class="screen" id="s-oca"></section>
+    <section class="screen" id="s-bell"></section>
     <section class="screen" id="s-doodle"></section>
     <section class="screen" id="s-words"></section>
   </main>
@@ -2891,6 +2952,285 @@ function renderOca() {
   ocUI();
 }
 
+var BL_T = {"ja": {"bell": "ハンドベル", "blHint": "スマホを ふると ベルが なるよ。ベルを タップしても なるよ", "blShakeOn": "ふってね！", "blTone": "おと", "blTones": "ベル|へんな ベル|とったおと", "blOct": "たかさ", "blOcts": "ひくい|ふつう|たかい", "blDamp": "おとを とめる", "blCond": "しきしゃ", "blBack": "ベルに もどる", "blSong": "きょく", "blSongs": "きらきらぼし|かえるのうた|メリーさんのひつじ|よろこびのうた|ジングルベル|でたらめ きょく", "blUse": "つかう ベル", "blNow": "いま", "blNext": "つぎ", "blAuto": "じどうで すすむ", "blStep": "つぎへ すすむ", "blRestart": "はじめから", "blDemo": "おてほんの おと", "blEnd": "おしまい！", "blNoRec": "とったおとが まだ ないよ"}, "en": {"bell": "Handbell", "blHint": "Shake the phone to ring the bell. Tapping the bell works too", "blShakeOn": "Shake it!", "blTone": "Sound", "blTones": "Bell|Silly bell|My sound", "blOct": "Pitch", "blOcts": "Low|Middle|High", "blDamp": "Stop the sound", "blCond": "Conductor", "blBack": "Back to bell", "blSong": "Song", "blSongs": "Twinkle Twinkle|Frog Song|Mary Had a Little Lamb|Ode to Joy|Jingle Bells|Random tune", "blUse": "Bells used", "blNow": "Now", "blNext": "Next", "blAuto": "Play on its own", "blStep": "Next note", "blRestart": "From the start", "blDemo": "Guide sound", "blEnd": "The end!", "blNoRec": "No sounds kept yet"}, "zh": {"bell": "手铃", "blHint": "摇一摇手机，铃就会响。点一下铃也会响", "blShakeOn": "摇吧！", "blTone": "声音", "blTones": "铃|怪怪铃|我的声音", "blOct": "音高", "blOcts": "低|中|高", "blDamp": "停止声音", "blCond": "指挥", "blBack": "回到手铃", "blSong": "歌曲", "blSongs": "小星星|青蛙之歌|玛丽有只小羊羔|欢乐颂|铃儿响叮当|随便曲", "blUse": "要用的铃", "blNow": "现在", "blNext": "下一个", "blAuto": "自动前进", "blStep": "下一个音", "blRestart": "从头开始", "blDemo": "示范声音", "blEnd": "结束啦！", "blNoRec": "还没有收下的声音"}, "ko": {"bell": "핸드벨", "blHint": "스마트폰을 흔들면 벨이 울려. 벨을 톡 눌러도 울려", "blShakeOn": "흔들어 봐!", "blTone": "소리", "blTones": "벨|이상한 벨|내 소리", "blOct": "높이", "blOcts": "낮게|보통|높게", "blDamp": "소리 멈추기", "blCond": "지휘자", "blBack": "벨로 돌아가기", "blSong": "노래", "blSongs": "반짝반짝 작은 별|개구리 노래|메리의 어린 양|환희의 송가|징글벨|엉터리 곡", "blUse": "쓰는 벨", "blNow": "지금", "blNext": "다음", "blAuto": "저절로 진행", "blStep": "다음 음", "blRestart": "처음부터", "blDemo": "본보기 소리", "blEnd": "끝!", "blNoRec": "아직 담은 소리가 없어"}, "uk": {"bell": "Дзвіночок", "blHint": "Потруси телефон — і дзвіночок задзвенить. Можна й торкнутися дзвіночка", "blShakeOn": "Труси!", "blTone": "Звук", "blTones": "Дзвіночок|Чудний дзвін|Мій звук", "blOct": "Висота", "blOcts": "Низько|Посередині|Високо", "blDamp": "Зупинити звук", "blCond": "Диригент", "blBack": "До дзвіночка", "blSong": "Пісня", "blSongs": "Зірочка|Пісня жабки|У Мері є ягнятко|Ода до радості|Jingle Bells|Навмання", "blUse": "Потрібні дзвіночки", "blNow": "Зараз", "blNext": "Далі", "blAuto": "Грати самому", "blStep": "Наступна нота", "blRestart": "Спочатку", "blDemo": "Підказка звуком", "blEnd": "Кінець!", "blNoRec": "Ще немає збережених звуків"}};
+Object.keys(BL_T).forEach(function (l) { Object.keys(BL_T[l]).forEach(function (k) { T[l][k] = BL_T[l][k]; }); });
+var HELP_BELL = {"ja": [["shake", "スマホを ふると、えらんだ ベルの おとが なるよ。つよく ふると おおきな おと"], ["keys", "けんばんで じぶんの ベルを えらんでね（ド〜ド↑↑、♯の おとも あるよ）"], ["hand", "みんなで ちがう ベルを もつと、がっそうが できるよ"], ["play", "「しきしゃ」で きょくを えらぶと、いま ならす ベルと つぎの ベルが いろで でるよ"], ["tape", "「おとを とる」を おしてから ならすと、その おとが「とったおと」に はいるよ"]], "en": [["shake", "Shake the phone to ring your bell. Shake harder for a louder sound"], ["keys", "Pick your bell on the keyboard (C to high C, sharps too)"], ["hand", "Give everyone a different bell and play together"], ["play", "In \"Conductor\", pick a song: the bell to ring now and next shows in colour"], ["tape", "Press \"Keep sound\" and ring. The sound goes into your sounds"]], "zh": [["shake", "摇一摇手机，选好的铃就会响。用力摇声音更大"], ["keys", "在琴键上选你的铃（do到高两个八度的do，也有升音）"], ["hand", "每个人拿不同的铃，就能一起合奏"], ["play", "在“指挥”里选歌，现在和下一个要响的铃会用颜色显示"], ["tape", "按“收下声音”再摇铃，声音会放进你的声音里"]], "ko": [["shake", "스마트폰을 흔들면 고른 벨 소리가 나. 세게 흔들면 큰 소리"], ["keys", "건반에서 내 벨을 골라 (도~높은 도, ♯ 음도 있어)"], ["hand", "다 같이 다른 벨을 들면 합주할 수 있어"], ["play", "\"지휘자\"에서 노래를 고르면 지금 울릴 벨과 다음 벨이 색으로 나와"], ["tape", "\"소리 담기\"를 누르고 울리면 그 소리가 내 소리에 들어가"]], "uk": [["shake", "Потруси телефон — задзвенить твій дзвіночок. Сильніше — гучніше"], ["keys", "Вибери свій дзвіночок на клавішах (від до до високого до, є й дієзи)"], ["hand", "Роздай усім різні дзвіночки — і грайте разом"], ["play", "У «Диригенті» вибери пісню: кольором видно, хто дзвонить зараз і далі"], ["tape", "Натисни «Зберегти звук» і подзвони — звук потрапить у твої звуки"]]};
+Object.keys(HELP_BELL).forEach(function (l) { HELP[l].bell = HELP_BELL[l]; });
+/* =====================================================================
+   ハンドベル — pick your own bell (2 octaves, sharps too) and shake the
+   phone to ring it. Everyone holds a different note, like a real handbell
+   choir, so a group can play together with no network at all.
+   The conductor screen shows which bell rings now and next.
+   ===================================================================== */
+var BL = { n: 0, oct: 1, tone: 0, on: false, last: 0, g: null, gotMotion: 0, voices: [], out: null, mode: 'bell',
+  song: 0, pos: -1, auto: false, demo: true, bpm: 90, timer: null, rand: null };
+var BL_NB = 25;                                          // two octaves, C to C, with the sharps
+IC.bell = 'M21 4h6v9h-6zM24 13c-7 0-10 8-10 19l-4 5h28l-4-5c0-11-3-19-10-19zM20 41a4 4 0 0 0 8 0';
+function blMidi(n) { return 60 + BL.oct * 12 + n; }
+function blFreq(n) { return 440 * Math.pow(2, (blMidi(n) - 69) / 12); }
+function blDark(hex) { var v = parseInt(hex.slice(1), 16); return 'rgb(' + Math.round((v >> 16) * 0.6) + ',' + Math.round(((v >> 8) & 255) * 0.6) + ',' + Math.round((v & 255) * 0.6) + ')'; }
+function blCol(n) { var pc = n % 12, i = OC_NAT.indexOf(pc); return i >= 0 ? OC_COL[i] : blDark(OC_COL[OC_NAT.indexOf(pc - 1)]); }
+function blName(n) { return ocPcName(n % 12) + (n >= 24 ? '↑↑' : n >= 12 ? '↑' : ''); }
+function blIsBlack(n) { return [1, 3, 6, 8, 10].indexOf(n % 12) >= 0; }
+function blList(k, n) { var a = String(t(k)).split('|'); return a.length === n ? a : null; }
+function blRec() { var r = null; S.recs.forEach(function (s) { if (s.id === S.sel) r = s; }); return r || S.recs[0] || null; }
+
+/* ---- the sound: a struck bell, made here (no sound files) ---- */
+// [ratio to the note, loudness, how long it rings (× the bell's ring time)]. Handbells are tuned so the 12th (×3) sings.
+var BL_PARTS = [[1, 1, 1], [1.0025, 0.55, 0.9], [3, 0.5, 0.5], [4.16, 0.24, 0.28], [5.43, 0.16, 0.2], [6.79, 0.1, 0.14], [8.21, 0.06, 0.1]];
+// "へんな ベル": [partials, start pitch ×, glide (s), wobble (Hz), wobble depth (cents)] — one is picked at random each ring
+var BL_ODD = [[[1, 2.4, 3.9], 1.6, 0.14, 7, 70], [[1, 1.48, 2.2, 3.1], 0.5, 0.3, 0, 0], [[1, 3, 5.2], 1, 0, 17, 260]];
+function blOut() {
+  if (BL.out) return BL.out;
+  var ac = ctx;
+  BL.out = ac.createGain(); BL.out.gain.value = 1;
+  var dry = ac.createGain(); dry.gain.value = 0.9;
+  var conv = ac.createConvolver(); conv.buffer = irBuffer(ac, 2.2);
+  var wet = ac.createGain(); wet.gain.value = 0.3;
+  BL.out.connect(dry); dry.connect(master); BL.out.connect(conv); conv.connect(wet); wet.connect(master);
+  return BL.out;
+}
+function blRing(n, vel) {
+  var ac = ensureAudio(); if (!ac) return null;
+  var dest = blOut(), t0 = ac.currentTime + 0.005, f = blFreq(n), v = { g: ac.createGain(), src: [], end: t0 };
+  vel = Math.max(0.15, Math.min(1, vel));
+  v.g.gain.value = 1; v.g.connect(dest);
+  if (BL.tone === 2) {                                   // a sound you recorded, tuned to your bell
+    var snd = blRec();
+    if (snd && snd.buffer) {
+      var s = ac.createBufferSource(); s.buffer = snd.buffer;
+      s.playbackRate.value = Math.max(0.25, Math.min(4, f / 523.25));
+      var sg = ac.createGain(); sg.gain.value = 0.9 * vel; s.connect(sg); sg.connect(v.g); s.start(t0);
+      v.src.push(s); v.end = t0 + snd.buffer.duration / s.playbackRate.value;
+      return blKeep(v);
+    }
+  }
+  var D = Math.max(0.9, Math.min(5, 3.2 * Math.sqrt(523.25 / f))), parts = BL_PARTS, mul = 1, glide = 0, wr = 0, wc = 0, lg = null;
+  if (BL.tone === 1) {
+    var o = BL_ODD[Math.floor(Math.random() * BL_ODD.length)];
+    parts = o[0].map(function (r, i) { return [r, i ? 0.45 / i : 1, i ? 0.5 : 1]; }); mul = o[1]; glide = o[2]; wr = o[3]; wc = o[4];
+  }
+  if (wr) {
+    var lfo = ac.createOscillator(); lfo.frequency.value = wr;
+    lg = ac.createGain(); lg.gain.setValueAtTime(wc, t0); lg.gain.exponentialRampToValueAtTime(wc * 0.2 + 1, t0 + D);
+    lfo.connect(lg); lfo.start(t0); lfo.stop(t0 + D + 0.1); v.src.push(lfo);
+  }
+  var bright = 0.35 + 0.65 * vel, ny = ac.sampleRate * 0.45;
+  parts.forEach(function (p, i) {
+    var fr = f * p[0]; if (fr > ny) return;
+    var os = ac.createOscillator(), g = ac.createGain(), amp = p[1] * (i > 1 ? bright : 1) * vel * 0.22, dec = D * p[2];
+    os.type = 'sine';
+    if (glide) { os.frequency.setValueAtTime(fr * mul, t0); os.frequency.exponentialRampToValueAtTime(fr, t0 + glide); } else os.frequency.setValueAtTime(fr, t0);
+    if (lg) lg.connect(os.detune);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(amp, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dec);
+    os.connect(g); g.connect(v.g); os.start(t0); os.stop(t0 + dec + 0.05); v.src.push(os);
+    v.end = Math.max(v.end, t0 + dec);
+  });
+  var nz = ac.createBufferSource(); nz.buffer = noise(ac);    // the clapper: a short bright tick
+  var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(9000, f * 6); bp.Q.value = 1.2;
+  var ng = ac.createGain(); ng.gain.setValueAtTime(0.0001, t0); ng.gain.exponentialRampToValueAtTime(0.12 * vel, t0 + 0.002); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+  nz.connect(bp); bp.connect(ng); ng.connect(v.g); nz.start(t0); nz.stop(t0 + 0.05); v.src.push(nz);
+  return blKeep(v);
+}
+function blKeep(v) {
+  var now = ctx.currentTime;
+  BL.voices = BL.voices.filter(function (x) { return x.end > now; });
+  BL.voices.push(v);
+  while (BL.voices.length > 8) blKill(BL.voices.shift());
+  DBG.blLast = { voices: BL.voices.length, end: v.end - now };
+  return v;
+}
+function blKill(v) {
+  var now = ctx.currentTime;
+  try { v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(v.g.gain.value, now); v.g.gain.setTargetAtTime(0, now, 0.03); } catch (err) {}
+  setTimeout(function () { v.src.forEach(function (s) { try { s.stop(); } catch (err) {} }); try { v.g.disconnect(); } catch (err) {} }, 400);
+}
+function blDamp() { BL.voices.forEach(blKill); BL.voices = []; var b = $('blBell'); if (b) b.classList.remove('swing'); }
+
+/* ---- ring: shake the phone, or tap the bell ---- */
+function blStrike(vel) {
+  if (!ensureAudio()) return;
+  if (BL.tone === 2 && !blRec()) { toast(t('blNoRec')); BL.tone = 0; blUI(); }
+  blRing(BL.n, vel);
+  var b = $('blBell'); if (b) { b.classList.remove('swing'); void b.offsetWidth; b.classList.add('swing'); }
+}
+async function blShakeToggle() {
+  if (BL.on) { BL.on = false; blUI(); return; }
+  ensureAudio();
+  if (!(await bodyPerm('motion'))) { toast(t('noSensor')); return; }
+  BL.on = true; BL.g = null; var since = BL.gotMotion; blUI();
+  setTimeout(function () { if (BL.on && BL.gotMotion === since) { BL.on = false; blUI(); toast(t('noSensor')); } }, 1500);
+}
+window.addEventListener('devicemotion', function (ev) {
+  BL.gotMotion++;
+  if (!BL.on || S.screen !== 'bell' || BL.mode !== 'bell') return;
+  var a = ev.acceleration, mag;
+  if (a && a.x !== null) mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+  else {
+    var ag = ev.accelerationIncludingGravity; if (!ag || ag.x === null) return;
+    if (!BL.g) BL.g = [ag.x, ag.y, ag.z];
+    for (var i = 0; i < 3; i++) BL.g[i] = BL.g[i] * 0.9 + [ag.x, ag.y, ag.z][i] * 0.1;
+    var dx = ag.x - BL.g[0], dy = ag.y - BL.g[1], dz = ag.z - BL.g[2]; mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+  var now = performance.now();
+  if (mag > 11 && now - BL.last > 280) { BL.last = now; blStrike((mag - 8) / 22); }   // one flick = one ring; harder = louder
+});
+function blStop() {
+  grabStop(true, 'blGrab');
+  clearTimeout(BL.timer); BL.auto = false; BL.on = false;
+}
+
+/* ---- songs for the conductor (all old folk songs and classics) ---- */
+// c..b = the lower octave, C..B = the upper one, # = sharp, r = rest; the number is how many beats
+var BL_SONGS = [
+  'c1 c1 g1 g1 a1 a1 g2 f1 f1 e1 e1 d1 d1 c2 g1 g1 f1 f1 e1 e1 d2 g1 g1 f1 f1 e1 e1 d2 c1 c1 g1 g1 a1 a1 g2 f1 f1 e1 e1 d1 d1 c2',
+  'c1 d1 e1 f1 e1 d1 c2 e1 f1 g1 a1 g1 f1 e2 c2 c2 c2 c2 c.5 c.5 d.5 d.5 e.5 e.5 f.5 f.5 e1 d1 c2',
+  'e1.5 d.5 c1 d1 e1 e1 e2 d1 d1 d2 e1 g1 g2 e1.5 d.5 c1 d1 e1 e1 e1 e1 d1 d1 e1 d1 c4',
+  'e1 e1 f1 g1 g1 f1 e1 d1 c1 c1 d1 e1 e1.5 d.5 d2 e1 e1 f1 g1 g1 f1 e1 d1 c1 c1 d1 e1 d1.5 c.5 c2',
+  'e1 e1 e2 e1 e1 e2 e1 g1 c1.5 d.5 e4 f1 f1 f1.5 f.5 f1 e1 e1 e.5 e.5 e1 d1 d1 e1 d2 g2 e1 e1 e2 e1 e1 e2 e1 g1 c1.5 d.5 e4 f1 f1 f1 f1 f1 e1 e1 e.5 e.5 g1 g1 f1 d1 c4',
+  null                                                   // でたらめ: a new random tune each time
+].map(function (s) {
+  if (!s) return null;
+  return s.split(' ').map(function (tok) {
+    var m = /^([a-gA-Gr])(#?)([\d.]+)$/.exec(tok); if (!m) return [-1, 1];
+    if (m[1] === 'r') return [-1, +m[3]];
+    var l = m[1].toLowerCase(), n = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[l] + (m[1] !== l ? 12 : 0) + (m[2] ? 1 : 0);
+    return [n, +m[3]];
+  });
+});
+function blRandom() {
+  var pool = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16], du = [0.5, 0.5, 1, 1, 1, 2], out = [];
+  for (var i = 0; i < 15; i++) out.push([pool[Math.floor(Math.random() * pool.length)], du[Math.floor(Math.random() * du.length)]]);
+  out.push([0, 2]);
+  return out;
+}
+function blNotes() { if (BL_SONGS[BL.song]) return BL_SONGS[BL.song]; if (!BL.rand) BL.rand = blRandom(); return BL.rand; }
+function blTitle() { var a = blList('blSongs', BL_SONGS.length); return a ? a[BL.song] : String(BL.song + 1); }
+function blStep() {
+  var notes = blNotes();
+  if (BL.pos >= notes.length - 1) { BL.pos = notes.length; BL.auto = false; clearTimeout(BL.timer); blCondUI(); return; }
+  BL.pos++;
+  var x = notes[BL.pos];
+  if (x[0] >= 0 && BL.demo) blRing(x[0], 0.7);
+  blCondUI();
+  var c = $('blNow'); if (c) { c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); }
+  if (BL.auto) BL.timer = setTimeout(blStep, x[1] * 60000 / BL.bpm);
+}
+function blAutoToggle() {
+  clearTimeout(BL.timer);
+  if (BL.auto) { BL.auto = false; blCondUI(); return; }
+  ensureAudio();
+  if (BL.pos >= blNotes().length - 1) BL.pos = -1;
+  BL.auto = true; blCondUI();
+  BL.timer = setTimeout(blStep, BL.pos < 0 ? 120000 / BL.bpm : 0);   // two beats of "ready…" first
+}
+
+/* ---- screens ---- */
+var BELL_SVG = '<svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="blBrass" x1="0" x2="1"><stop offset="0" stop-color="#9a6a12"/><stop offset=".35" stop-color="#ffe08a"/><stop offset=".6" stop-color="#e8b416"/><stop offset="1" stop-color="#8a5a0c"/></linearGradient></defs>' +
+  '<rect x="40" y="2" width="20" height="30" rx="8" fill="var(--c)" stroke="rgba(0,0,0,.35)" stroke-width="2"/>' +
+  '<path d="M50 30c-20 0-27 22-28 52l-12 14q-2 4 3 4h74q5 0 3-4L78 82c-1-30-8-52-28-52z" fill="url(#blBrass)" stroke="#6a4208" stroke-width="2.5" stroke-linejoin="round"/>' +
+  '<path d="M36 48q6-10 16-11" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"/>' +
+  '<circle cx="50" cy="106" r="8" fill="#5a3a10"/></svg>';
+function renderBell() {
+  if (BL.mode === 'cond') { renderBellCond(); return; }
+  var whites = '', blacks = '', wi = 0;
+  for (var n = 0; n < BL_NB; n++) {
+    var lab = '<b>' + esc(blName(n)) + '</b>';
+    if (blIsBlack(n)) blacks += '<button class="blk b" data-bn="' + n + '" style="--c:' + blCol(n) + ';left:calc(' + (wi * 100 / 15).toFixed(3) + '% - 2.2%)" aria-label="' + esc(blName(n)) + '">' + lab + '</button>';
+    else { whites += '<button class="blk w" data-bn="' + n + '" style="--c:' + blCol(n) + '" aria-label="' + esc(blName(n)) + '">' + lab + '</button>'; wi++; }
+  }
+  $('s-bell').innerHTML =
+    '<div class="blmain">' +
+      '<div class="blstage" id="blStage">' +
+        '<button class="blbell press" id="blBell" aria-label="' + esc(t('bell')) + '">' + BELL_SVG + '</button>' +
+        '<div class="blname" id="blName" aria-live="polite"></div>' +
+        '<p class="blhint">' + svg('shake', 22, 3.2) + '<span>' + esc(t('blHint')) + '</span></p>' +
+      '</div>' +
+      '<div class="blkwrap" id="blKWrap"><div class="blkeys" id="blKeys">' + whites + blacks + '</div></div>' +
+    '</div>' +
+    '<div class="ocside blside">' +
+      '<button class="bigbtn brass blshake" id="blShake" aria-pressed="false">' + svg('shake', 30, 3.2) + '<span></span></button>' +
+      '<button class="sw occyc" id="blTone"><span>' + esc(t('blTone')) + '</span><b id="blToneV"></b></button>' +
+      '<button class="sw occyc" id="blOct"><span>' + esc(t('blOct')) + '</span><b id="blOctV"></b></button>' +
+      '<button class="sw occyc" id="blDampB"><span>' + esc(t('blDamp')) + '</span></button>' +
+      '<button class="bigbtn grab" id="blGrab" aria-pressed="false"><span class="recdot" aria-hidden="true"></span><span>' + esc(t('syGrab')) + '</span></button>' +
+      '<button class="bigbtn maple" id="blCondB">' + svg('play', 24, 3) + '<span>' + esc(t('blCond')) + '</span></button>' +
+    '</div>';
+  $('blKeys').addEventListener('pointerdown', function (ev) {
+    var k = ev.target.closest('.blk'); if (!k) return;
+    ev.preventDefault(); BL.n = +k.getAttribute('data-bn'); blUI(); blStrike(0.6);
+  });
+  $('blBell').addEventListener('pointerdown', function (ev) { ev.preventDefault(); blStrike(0.85); });
+  $('blShake').addEventListener('click', blShakeToggle);
+  $('blTone').addEventListener('click', function () { BL.tone = (BL.tone + 1) % 3; if (BL.tone === 2 && !blRec()) { toast(t('blNoRec')); BL.tone = 0; } blUI(); });
+  $('blOct').addEventListener('click', function () { BL.oct = (BL.oct + 1) % 3; blUI(); });
+  $('blDampB').addEventListener('click', blDamp);
+  $('blGrab').addEventListener('click', function () { if (!ensureAudio()) return; grabToggle(blOut(), 'blGrab'); });
+  $('blCondB').addEventListener('click', function () { BL.mode = 'cond'; BL.on = false; grabStop(true, 'blGrab'); renderBell(); });
+  blUI();
+  var on = document.querySelector('#blKeys .blk.on'), w = $('blKWrap');
+  if (on && w && w.scrollWidth > w.clientWidth) w.scrollLeft = on.offsetLeft - w.clientWidth / 2 + on.offsetWidth / 2;
+}
+function blUI() {
+  var c = blCol(BL.n), st = $('blStage');
+  if (st) st.style.setProperty('--c', c);
+  var nm = $('blName'); if (nm) nm.textContent = blName(BL.n);
+  document.querySelectorAll('#blKeys .blk').forEach(function (k) { k.classList.toggle('on', +k.getAttribute('data-bn') === BL.n); });
+  var tn = blList('blTones', 3), oc = blList('blOcts', 3);
+  var a = $('blToneV'); if (a) a.textContent = tn ? tn[BL.tone] : BL.tone + 1;
+  var b = $('blOctV'); if (b) b.textContent = oc ? oc[BL.oct] : BL.oct + 1;
+  var s = $('blShake'); if (s) { s.classList.toggle('on', BL.on); s.setAttribute('aria-pressed', BL.on); s.lastChild.textContent = BL.on ? t('blShakeOn') : t('shake'); }
+  grabUI('blGrab');
+}
+function renderBellCond() {
+  var notes = blNotes(), used = {};
+  notes.forEach(function (x) { if (x[0] >= 0) used[x[0]] = 1; });
+  var chips = Object.keys(used).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
+    return '<span class="blchip" style="--c:' + blCol(n) + '">' + esc(blName(n)) + '</span>';
+  }).join('');
+  $('s-bell').innerHTML =
+    '<div class="blc">' +
+      '<div class="blctop"><button class="sw occyc blsong" id="blSong"><span>' + esc(t('blSong')) + '</span><b>' + esc(blTitle()) + '</b></button>' +
+        '<div class="blchips"><span class="blchl">' + esc(t('blUse')) + '</span>' + chips + '</div></div>' +
+      '<div class="blcstage"><div class="blcard" id="blNow"></div><div class="blcard next" id="blNx"></div></div>' +
+      '<div class="blbar" aria-hidden="true"><i id="blProg"></i></div>' +
+    '</div>' +
+    '<div class="ocside blside">' +
+      '<button class="bigbtn brass" id="blAuto"></button>' +
+      '<button class="bigbtn maple" id="blStepB"><span>' + esc(t('blStep')) + '</span></button>' +
+      '<div class="bltempo"><button class="sw" id="blSlow" aria-label="' + esc(t('slower')) + '">−</button><span><small>' + esc(t('tempo')) + '</small><b id="blBpm"></b></span><button class="sw" id="blFast" aria-label="' + esc(t('faster')) + '">+</button></div>' +
+      '<button class="sw ocsw' + (BL.demo ? ' on' : '') + '" id="blDemo" aria-pressed="' + BL.demo + '"><span class="led"></span><span>' + esc(t('blDemo')) + '</span></button>' +
+      '<button class="sw occyc" id="blRe"><span>' + esc(t('blRestart')) + '</span></button>' +
+      '<button class="sw occyc" id="blBackB"><span>' + esc(t('blBack')) + '</span></button>' +
+    '</div>';
+  $('blSong').addEventListener('click', function () { clearTimeout(BL.timer); BL.auto = false; BL.song = (BL.song + 1) % BL_SONGS.length; BL.rand = null; BL.pos = -1; renderBell(); });
+  $('blAuto').addEventListener('click', blAutoToggle);
+  $('blStepB').addEventListener('click', function () { clearTimeout(BL.timer); BL.auto = false; ensureAudio(); if (BL.pos >= blNotes().length) BL.pos = -1; blStep(); });
+  $('blSlow').addEventListener('click', function () { BL.bpm = Math.max(40, BL.bpm - 10); blCondUI(); });
+  $('blFast').addEventListener('click', function () { BL.bpm = Math.min(180, BL.bpm + 10); blCondUI(); });
+  $('blDemo').addEventListener('click', function () { BL.demo = !BL.demo; this.classList.toggle('on', BL.demo); this.setAttribute('aria-pressed', BL.demo); });
+  $('blRe').addEventListener('click', function () { clearTimeout(BL.timer); BL.auto = false; if (!BL_SONGS[BL.song]) { BL.rand = null; BL.pos = -1; renderBell(); return; } BL.pos = -1; blCondUI(); });
+  $('blBackB').addEventListener('click', function () { clearTimeout(BL.timer); BL.auto = false; BL.mode = 'bell'; renderBell(); });
+  blCondUI();
+}
+function blCondUI() {
+  var notes = blNotes(), p = BL.pos, now = $('blNow'), nx = $('blNx');
+  if (!now) return;
+  function fill(el, x, lab) {
+    if (!x) { el.style.setProperty('--c', '#5a4636'); el.innerHTML = '<small>' + esc(lab) + '</small>'; return; }
+    el.style.setProperty('--c', x[0] >= 0 ? blCol(x[0]) : '#5a4636');
+    el.innerHTML = '<small>' + esc(lab) + '</small><b>' + esc(x[0] >= 0 ? blName(x[0]) : '・') + '</b>';
+  }
+  var nextI = p + 1; while (nextI < notes.length && notes[nextI][0] < 0) nextI++;
+  if (p < 0) { now.style.setProperty('--c', '#5a4636'); now.innerHTML = '<b class="blmsg">' + esc(t('ready')) + '</b>'; }
+  else if (p >= notes.length) { now.style.setProperty('--c', '#5a4636'); now.innerHTML = '<b class="blmsg">' + esc(t('blEnd')) + '</b>'; }
+  else fill(now, notes[p], t('blNow'));
+  fill(nx, nextI < notes.length ? notes[nextI] : null, t('blNext'));
+  var pr = $('blProg'); if (pr) pr.style.width = (Math.max(0, Math.min(1, (p + 1) / notes.length)) * 100).toFixed(1) + '%';
+  var a = $('blAuto'); if (a) { a.classList.toggle('on', BL.auto); a.innerHTML = (BL.auto ? STOP_SVG : PLAY_SVG) + '<span>' + esc(BL.auto ? t('stop') : t('blAuto')) + '</span>'; }
+  var b = $('blBpm'); if (b) b.textContent = BL.bpm;
+}
+
 /* ---------- export ---------- */
 async function saveSong() {
   if (!S.tracks.length) { toast(t('deckEmpty').split('\n')[0]); return; }
@@ -2937,7 +3277,7 @@ function toast(msg) { var el = $('toast'); el.textContent = msg; el.classList.ad
 function waveHTML(peaks, max) { return '<div class="wave" aria-hidden="true">' + peaks.slice(0, max || 22).map(function (p) { return '<i style="height:' + Math.round(4 + p * 24) + 'px"></i>'; }).join('') + '</div>'; }
 function badge(s, size) { return '<div class="badge" style="background:' + s.color + '">' + svg(s.icon, size || 28) + '</div>'; }
 
-var MAKE_TOOLS = [['rec', 'mic'], ['synth', 'keys'], ['oca', 'ocarina'], ['doodle', 'crayon'], ['words', 'words']];
+var MAKE_TOOLS = [['rec', 'mic'], ['synth', 'keys'], ['oca', 'ocarina'], ['bell', 'bell'], ['doodle', 'crayon'], ['words', 'words']];
 var lastMake = 'rec';
 function renderNav() {
   var arrow = '<svg class="arrow" width="30" height="18" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h26M22 4l6 6-6 6"/></svg>';
@@ -3117,13 +3457,14 @@ function toggleSong() {
 }
 
 function go(screen) {
-  if (['rec', 'play', 'song', 'synth', 'oca', 'doodle', 'words'].indexOf(screen) < 0) return;
+  if (['rec', 'play', 'song', 'synth', 'oca', 'bell', 'doodle', 'words'].indexOf(screen) < 0) return;
   if (screen !== 'words') W.playing = false;
   if (screen !== 'doodle') DD.playing = false;
   if (screen === 'synth') BODY.ref = null;
   if (S.screen === 'rec' && screen !== 'rec') releaseMic();
   if (S.screen === 'synth' && screen !== 'synth') syAllOff();
   if (S.screen === 'oca' && screen !== 'oca') ocStop();
+  if (S.screen === 'bell' && screen !== 'bell') blStop();
   cancelTake();
   if (S.screen === 'synth' && screen !== 'synth') syGrabStop(true);
   if (MAKE_TOOLS.some(function (m) { return m[0] === screen; })) lastMake = screen;
@@ -3135,12 +3476,13 @@ function go(screen) {
 function renderAll() {
   renderNav();
   if (S.screen === 'synth') syAllOff();
-  ['rec', 'play', 'song', 'synth', 'oca', 'doodle', 'words'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
+  ['rec', 'play', 'song', 'synth', 'oca', 'bell', 'doodle', 'words'].forEach(function (k) { $('s-' + k).classList.toggle('on', S.screen === k); $('s-' + k).innerHTML = ''; });
   if (S.screen === 'rec') renderRec();
   if (S.screen === 'play') renderPlay();
   if (S.screen === 'song') renderSong();
   if (S.screen === 'synth') renderSynth();
   if (S.screen === 'oca') renderOca();
+  if (S.screen === 'bell') renderBell();
   if (S.screen === 'doodle') { DD.playing = false; renderDoodle(); }
   if (S.screen === 'words') { W.playing = false; renderWords(); }
 }
@@ -3238,7 +3580,7 @@ document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && 
 window.addEventListener('pagehide', releaseMic);
 window.addEventListener('pagehide', function () { ocStop(); });
 window.addEventListener('resize', function () { if (S.screen === 'doodle') { clearTimeout(DD.rt); DD.rt = setTimeout(ddSize, 150); } });
-document.addEventListener('visibilitychange', function () { if (document.hidden) { syGrabStop(true); syAllOff(); ocStop(); DD.playing = false; W.playing = false; if (S.screen === 'words') wUI(); if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { syGrabStop(true); syAllOff(); ocStop(); blStop(); if (S.screen === 'bell') renderBell(); DD.playing = false; W.playing = false; if (S.screen === 'words') wUI(); if (S.screen === 'doodle') ddUI(); releaseMic(); cancelTake(); stopTransport(); S.songPlaying = false; if (S.screen === 'song') renderSong(); } else if (S.screen === 'play') startTransport(true); });
 
 /* ---------- animation loop ---------- */
 var lastStep = -2;
@@ -3313,7 +3655,7 @@ if (location.protocol === 'file:' || (location.hash === '#debug' && /^(localhost
   DBG.state = S; DBG.go = go; DBG.hitPad = hitPad; DBG.starPress = starPress; DBG.addTrack = addTrack; DBG.renderAll = function () { renderAll(); }; Object.defineProperty(DBG, 'take', { get: function () { return take; } }); DBG.curStep = curStep; DBG.saveSong = saveSong;
   Object.defineProperty(DBG, 'T0', { get: function () { return T0; } });
   Object.defineProperty(DBG, 'master', { get: function () { return master; } });
-  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.syGrabToggle = syGrabToggle; DBG.syGrabStop = syGrabStop; DBG.SG = SGget; DBG.grabToggle = grabToggle; DBG.grabStop = grabStop; DBG.W = W; DBG.wBuild = wBuild; DBG.OC = OC; DBG.ocSetMask = ocSetMask; DBG.ocApply = ocApply; DBG.OC_T = OC_T; DBG.ocSemiOf = ocSemiOf; DBG.ocStart = ocStart; DBG.ocStop = ocStop; DBG.ocMicLevel = ocMicLevel; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
+  DBG.LOOP = LOOP; DBG.STEP = STEP; DBG.applyFx = applyFx; DBG.SY = SY; DBG.DD = DD; DBG.ddCompute = ddCompute; DBG.BODY = BODY; DBG.maracaHit = maracaHit; DBG.TT = TT; DBG.syGrabToggle = syGrabToggle; DBG.syGrabStop = syGrabStop; DBG.SG = SGget; DBG.grabToggle = grabToggle; DBG.grabStop = grabStop; DBG.BL = BL; DBG.blStrike = blStrike; DBG.blStep = blStep; DBG.blFreq = blFreq; DBG.W = W; DBG.wBuild = wBuild; DBG.OC = OC; DBG.ocSetMask = ocSetMask; DBG.ocApply = ocApply; DBG.OC_T = OC_T; DBG.ocSemiOf = ocSemiOf; DBG.ocStart = ocStart; DBG.ocStop = ocStop; DBG.ocMicLevel = ocMicLevel; DBG.SYV = SYV; DBG.syMap = syMap; DBG.flush = doPersist;
   window.__okDebug = DBG;
 }
 
