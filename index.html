@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LA/dOXtoUJQntMijvzdd8oQVX8DKPd7Gc+j+Zoq7XlI='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t0FYom0z/JM/1xIcAGcCEKzNxi+1cY88S4MmYB2VTSM='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -2769,7 +2769,7 @@ function ocMicLevel() {
   if (OC.calib < 20) { OC.floor = OC.floor ? Math.min(OC.floor, e) * 0.5 + Math.max(OC.floor, e) * 0.5 : e; OC.calib++; return 0; }
   var floor = Math.max(OC.floor, 1e-11);
   var db = 10 * Math.log10((e + 1e-14) / floor);
-  var lvl = Math.max(0, Math.min(1, (db - 14) / 18));
+  var lvl = Math.max(0, Math.min(1, (db - 26) / 20));   // only a breath right at the mic gets this far above the room
   if (lvl === 0) OC.floor = OC.floor * 0.995 + Math.min(e, OC.floor * 4) * 0.005;   // follow a changing room, slowly
   return lvl;
 }
@@ -2783,7 +2783,7 @@ function ocFrame() {
   // the sound opens at a clear breath, then stays open until the breath is really gone (no stuttering near the edge);
   // the louder we are, the more the mic must hear to keep us going, so our own speaker cannot hold the sound open
   var tms = performance.now();
-  if (!OC.open) { if (b > 0.07 && tms - OC.tSw > 250) { OC.open = true; OC.lowT = 0; OC.tSw = tms; } }
+  if (!OC.open) { if (b > 0.12 && tms - OC.tSw > 250) { OC.open = true; OC.lowT = 0; OC.tSw = tms; } }
   else if (b < 0.03 + 0.08 * OC.ampv) { if (!OC.lowT) OC.lowT = tms; else if (tms - OC.lowT > 200 && tms - OC.tSw > 350) { OC.open = false; OC.tSw = tms; } }
   else OC.lowT = 0;
   var amp = OC.open ? 0.25 + 0.75 * Math.pow(Math.max(b, 0.05), 1.2) : 0;
