@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OTO KOBO おと工房</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oc9ZbKMI9DZk6zIEzRyAQ/ACq2smcUxQUF+qr9byse8='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2zFo+qm2VtS6NtnuLFLW1c8ooQ/RrqEP7yOV04HeJEM='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'none'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#47291a;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -3052,7 +3052,7 @@ function blStrike(vel) {
   if (!ensureAudio()) return;
   if (BL.tone === 2 && !blRec()) { toast(t('blNoRec')); BL.tone = 0; blUI(); }
   blRing(BL.n, vel);
-  var b = $('blBell'); if (b) { b.classList.remove('swing'); void b.offsetWidth; b.classList.add('swing'); }
+  var b = $('blBell'); if (b) { b.classList.remove('swing'); requestAnimationFrame(function () { b.classList.add('swing'); }); }
 }
 async function blShakeToggle() {
   if (BL.on) { BL.on = false; blUI(); return; }
@@ -3073,7 +3073,10 @@ window.addEventListener('devicemotion', function (ev) {
     var dx = ag.x - BL.g[0], dy = ag.y - BL.g[1], dz = ag.z - BL.g[2]; mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
   }
   var now = performance.now();
-  if (mag > 11 && now - BL.last > 280) { BL.last = now; blStrike((mag - 8) / 22); }   // one flick = one ring; harder = louder
+  // one flick = one ring: ring the moment the jolt crosses the line, then wait for it to calm down before the next one.
+  // No long lock-out, so fast shaking rings every flick, without delay. Harder = louder.
+  if (BL.armed !== false && mag > 11 && now - BL.last > 70) { BL.armed = false; BL.last = now; BL.rings = (BL.rings || 0) + 1; blStrike((mag - 6) / 18); }
+  else if (BL.armed === false && (mag < 6 || now - BL.last > 240)) BL.armed = true;
 });
 function blStop() {
   grabStop(true, 'blGrab');
